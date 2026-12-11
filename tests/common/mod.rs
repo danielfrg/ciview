@@ -212,6 +212,10 @@ impl Upstream {
             out.push_str(&format!("content-length: {}\r\n\r\n{body}", body.len()));
             out
         };
+        // GitHub refuses a request that names no client.
+        if header("user-agent").is_empty() {
+            return respond(403, &[], r#"{"message":"Request forbidden by administrative rules"}"#);
+        }
         let Some(route) = found else {
             return respond(404, &[], r#"{"message":"Not Found"}"#);
         };
