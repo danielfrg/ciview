@@ -1,34 +1,47 @@
+# The frontend is the same on every platform, so it is built once, on the build machine.
 FROM --platform=$BUILDPLATFORM node:26.10.0-bookworm-slim@sha256:3ffc19ea878019d9e9ae8971732ad4a03cda44f167107173174b60ed7c65bed3 AS frontend
 WORKDIR /src
 RUN npm install --global pnpm@10.28.0
-COPY frontend/package.json frontend/pnpm-lock.yaml ./
+COPY package.json pnpm-lock.yaml ./
 RUN pnpm install --frozen-lockfile
-COPY frontend/ ./
-RUN pnpm test && pnpm check && pnpm build && test -s dist/index.html
+COPY vite.config.ts tsconfig.json ./
+COPY resources/ ./resources/
+RUN pnpm build && test -s public/build/manifest.json
 
-FROM --platform=$BUILDPLATFORM golang:1.27.3-bookworm@sha256:dc0963f32053e4bc451d24d87e3892d42d01021b61f093e98eb95c0352bb84b0 AS build
+FROM rust:1.100.0-bookworm@sha256:75d26c23c24cc6ea1cdabf0714a6bff8fd7bf3248716043fd7ae86dac7f41b94 AS build
 WORKDIR /src
-ENV CGO_ENABLED=0 GOTOOLCHAIN=local
-COPY go.mod go.sum ./
-RUN go mod download
-COPY cmd/ ./cmd/
-COPY internal/ ./internal/
-COPY ciview.example.toml ./ciview.example.toml
-COPY --from=frontend /src/dist/ ./internal/web/dist/
-RUN test -s internal/web/dist/index.html && go test ./... && go vet ./...
-ARG TARGETOS
-ARG TARGETARCH
-RUN GOOS=$TARGETOS GOARCH=$TARGETARCH go build -trimpath -ldflags="-s -w" -o /out/ciview ./cmd/ciview
+# The dependencies first, against an empty app, so a change to the app does not rebuild them.
+COPY Cargo.toml Cargo.lock ./
+RUN mkdir -p src \
+    && echo 'fn main() {}' > src/main.rs \
+    && touch src/lib.rs \
+    && cargo build --release --locked \
+    && rm -rf src
+COPY src/ ./src/
+RUN touch src/main.rs src/lib.rs && cargo build --release --locked
+RUN mkdir -p /out/app/resources && cp target/release/ciview /out/app/ciview
+COPY resources/views/ /out/app/resources/views/
+COPY ciview.example.toml /out/app/ciview.toml
+COPY --from=frontend /src/public/ /out/app/public/
 
-FROM gcr.io/distroless/static-debian13:nonroot@sha256:e2e927ec666bae08560abb3c55d0659eceabb657f56b6782ab500a9fc7f555e3
-WORKDIR /app
-COPY --from=build /out/ciview /app/ciview
-COPY --from=build /src/ciview.example.toml /app/ciview.toml
+FROM gcr.io/distroless/cc-debian13:nonroot@sha256:147226966a55b5d45e282d5c504872f2b0abcc2ef2a3a7eba44f8e175f872bdd
+COPY --from=build /out/app/ /app/
 ARG VCS_REF
 LABEL org.opencontainers.image.source="https://github.com/danielfrg/ciview" \
       org.opencontainers.image.revision=$VCS_REF \
       org.opencontainers.image.licenses="Apache-2.0"
-ENV CIVIEW_CONFIG=/app/ciview.toml CIVIEW_ADDR=0.0.0.0:8080
+# The app keeps nothing: no volume, no database. Mount a configuration over /app/ciview.toml,
+# or name another file with CIVIEW_CONFIG.
+ENV APP_ENV=production \
+    APP_DEBUG=false \
+    LOG_CHANNEL=stderr \
+    SERVER_HOST=0.0.0.0 \
+    SERVER_PORT=8080 \
+    SESSION_DRIVER=cookie \
+    CACHE_STORE=memory \
+    QUEUE_CONNECTION=sync \
+    CIVIEW_CONFIG=/app/ciview.toml
+WORKDIR /app
 EXPOSE 8080
 USER 65532:65532
 ENTRYPOINT ["/app/ciview"]

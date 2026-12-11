@@ -33,7 +33,7 @@ colors, and controls for triggering or canceling provider runs.
 ## Design Principles
 
 - Group workflows by source and repository with broad horizontal run history.
-- Keep provider links exact and metrics owned by the Go server.
+- Keep provider links exact and metrics owned by the server.
 - Preserve distinct terminal outcomes and unavailable timing.
 - Retain useful rows during outages and explain stale or partial collection.
 - Keep filters in the URL and credentials on the server.

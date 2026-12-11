@@ -1,0 +1,2015 @@
+{
+  "load": [
+    {
+      "name": "defaults",
+      "toml": "\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n",
+      "config": {
+        "Viewer": {
+          "RefreshInterval": "60s",
+          "DiscoveryInterval": "15m",
+          "RunnerInterval": "1m",
+          "HistoryRuns": 30,
+          "HistoryPages": 5,
+          "Branch": "default"
+        },
+        "Sources": [
+          {
+            "ShowDependabotUpdates": false,
+            "ExistingWorkflowsOnly": false,
+            "Name": "github",
+            "Provider": "github",
+            "BaseURL": "",
+            "TokenEnv": "",
+            "TokenFile": "",
+            "Orgs": null,
+            "Users": null,
+            "Repos": [
+              "acme/app"
+            ]
+          }
+        ],
+        "Runners": null
+      },
+      "error": "",
+      "refresh_seconds": 60,
+      "discovery_seconds": 900,
+      "runner_seconds": 60
+    },
+    {
+      "name": "everything set",
+      "toml": "[viewer]\nrefresh_interval = \"10m\"\ndiscovery_interval = \"1h30m\"\nrunner_interval = \"45s\"\nhistory_runs = 100\nhistory_pages = 20\nbranch = \"release/1.x\"\n\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nexisting_workflows_only = true\nshow_dependabot_updates = true\ntoken_env = \"CIVIEW_GITHUB_TOKEN\"\norgs = [\"acme\", \"_under.score-d\"]\nusers = [\"sam\"]\nrepos = [\"acme/app\"]\n\n[[sources]]\nname = \"Forge\"\nprovider = \"forgejo\"\nbase_url = \"https://forgejo.example.net/sub\"\ntoken_file = \"/run/secrets/forgejo-token\"\norgs = [\"org\"]\n\n[[runners]]\nsource = \"github\"\nscope = \"org:acme\"\ntoken_env = \"CIVIEW_RUNNERS_TOKEN\"\n\n[[runners]]\nsource = \"GITHUB\"\nscope = \"repo:acme/app\"\ntoken_file = \"/run/secrets/runners\"\n",
+      "config": {
+        "Viewer": {
+          "RefreshInterval": "10m",
+          "DiscoveryInterval": "1h30m",
+          "RunnerInterval": "45s",
+          "HistoryRuns": 100,
+          "HistoryPages": 20,
+          "Branch": "release/1.x"
+        },
+        "Sources": [
+          {
+            "ShowDependabotUpdates": true,
+            "ExistingWorkflowsOnly": true,
+            "Name": "github",
+            "Provider": "github",
+            "BaseURL": "",
+            "TokenEnv": "CIVIEW_GITHUB_TOKEN",
+            "TokenFile": "",
+            "Orgs": [
+              "acme",
+              "_under.score-d"
+            ],
+            "Users": [
+              "sam"
+            ],
+            "Repos": [
+              "acme/app"
+            ]
+          },
+          {
+            "ShowDependabotUpdates": false,
+            "ExistingWorkflowsOnly": false,
+            "Name": "Forge",
+            "Provider": "forgejo",
+            "BaseURL": "https://forgejo.example.net/sub",
+            "TokenEnv": "",
+            "TokenFile": "/run/secrets/forgejo-token",
+            "Orgs": [
+              "org"
+            ],
+            "Users": null,
+            "Repos": null
+          }
+        ],
+        "Runners": [
+          {
+            "Source": "github",
+            "Scope": "org:acme",
+            "TokenEnv": "CIVIEW_RUNNERS_TOKEN",
+            "TokenFile": ""
+          },
+          {
+            "Source": "GITHUB",
+            "Scope": "repo:acme/app",
+            "TokenEnv": "",
+            "TokenFile": "/run/secrets/runners"
+          }
+        ]
+      },
+      "error": "",
+      "refresh_seconds": 600,
+      "discovery_seconds": 5400,
+      "runner_seconds": 45
+    },
+    {
+      "name": "runner interval ignored without runners",
+      "toml": "[viewer]\nrunner_interval = \"nonsense\"\n\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n",
+      "config": {
+        "Viewer": {
+          "RefreshInterval": "60s",
+          "DiscoveryInterval": "15m",
+          "RunnerInterval": "nonsense",
+          "HistoryRuns": 30,
+          "HistoryPages": 5,
+          "Branch": "default"
+        },
+        "Sources": [
+          {
+            "ShowDependabotUpdates": false,
+            "ExistingWorkflowsOnly": false,
+            "Name": "github",
+            "Provider": "github",
+            "BaseURL": "",
+            "TokenEnv": "",
+            "TokenFile": "",
+            "Orgs": null,
+            "Users": null,
+            "Repos": [
+              "acme/app"
+            ]
+          }
+        ],
+        "Runners": null
+      },
+      "error": "",
+      "refresh_seconds": 60,
+      "discovery_seconds": 900,
+      "runner_seconds": 60
+    },
+    {
+      "name": "runner interval checked with runners",
+      "toml": "[viewer]\nrunner_interval = \"1s\"\n\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n[[runners]]\nsource = \"github\"\nscope = \"org:acme\"\n",
+      "config": null,
+      "error": "runner_interval must be a duration from 5s to 24h",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "empty document",
+      "toml": "",
+      "config": null,
+      "error": "at least one source is required",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "unknown top level field",
+      "toml": "surprise = 1\n\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n",
+      "config": null,
+      "error": "unknown configuration field at line 1, column 1",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "unknown viewer field",
+      "toml": "[viewer]\ntheme = \"dark\"\n\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n",
+      "config": null,
+      "error": "unknown configuration field at line 2, column 1",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "unknown source field",
+      "toml": "\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\ntoken = \"ghp_secret_value\"\n",
+      "config": null,
+      "error": "unknown configuration field at line 6, column 1",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "unknown runner field",
+      "toml": "\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n[[runners]]\nsource = \"github\"\nscope = \"org:acme\"\nlabels = [\"x\"]\n",
+      "config": null,
+      "error": "unknown configuration field at line 9, column 1",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "syntax error",
+      "toml": "[viewer\nbranch = \"main\"\n\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n",
+      "config": null,
+      "error": "invalid TOML at line 1, column 8",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "wrong type",
+      "toml": "[viewer]\nhistory_runs = \"many\"\n\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n",
+      "config": null,
+      "error": "invalid TOML at line 2, column 16",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "wrong type for a list",
+      "toml": "\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\norgs = \"acme\"\n",
+      "config": null,
+      "error": "invalid TOML at line 6, column 8",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "duplicate key",
+      "toml": "[viewer]\nbranch = \"a\"\nbranch = \"b\"\n\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n",
+      "config": null,
+      "error": "invalid TOML at line 3, column 1",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "float for an integer",
+      "toml": "[viewer]\nhistory_runs = 3.5\n\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n",
+      "config": null,
+      "error": "invalid TOML at line 2, column 16",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "sources is a table",
+      "toml": "[sources]\nname = \"github\"\n",
+      "config": null,
+      "error": "sources[0].provider must be github or forgejo",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "viewer refresh_interval = \"4s\"",
+      "toml": "[viewer]\nrefresh_interval = \"4s\"\n\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n",
+      "config": null,
+      "error": "refresh_interval must be a duration from 5s to 24h",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "viewer refresh_interval = \"5s\"",
+      "toml": "[viewer]\nrefresh_interval = \"5s\"\n\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n",
+      "config": {
+        "Viewer": {
+          "RefreshInterval": "5s",
+          "DiscoveryInterval": "15m",
+          "RunnerInterval": "1m",
+          "HistoryRuns": 30,
+          "HistoryPages": 5,
+          "Branch": "default"
+        },
+        "Sources": [
+          {
+            "ShowDependabotUpdates": false,
+            "ExistingWorkflowsOnly": false,
+            "Name": "github",
+            "Provider": "github",
+            "BaseURL": "",
+            "TokenEnv": "",
+            "TokenFile": "",
+            "Orgs": null,
+            "Users": null,
+            "Repos": [
+              "acme/app"
+            ]
+          }
+        ],
+        "Runners": null
+      },
+      "error": "",
+      "refresh_seconds": 5,
+      "discovery_seconds": 900,
+      "runner_seconds": 60
+    },
+    {
+      "name": "viewer refresh_interval = \"24h\"",
+      "toml": "[viewer]\nrefresh_interval = \"24h\"\n\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n",
+      "config": {
+        "Viewer": {
+          "RefreshInterval": "24h",
+          "DiscoveryInterval": "15m",
+          "RunnerInterval": "1m",
+          "HistoryRuns": 30,
+          "HistoryPages": 5,
+          "Branch": "default"
+        },
+        "Sources": [
+          {
+            "ShowDependabotUpdates": false,
+            "ExistingWorkflowsOnly": false,
+            "Name": "github",
+            "Provider": "github",
+            "BaseURL": "",
+            "TokenEnv": "",
+            "TokenFile": "",
+            "Orgs": null,
+            "Users": null,
+            "Repos": [
+              "acme/app"
+            ]
+          }
+        ],
+        "Runners": null
+      },
+      "error": "",
+      "refresh_seconds": 86400,
+      "discovery_seconds": 900,
+      "runner_seconds": 60
+    },
+    {
+      "name": "viewer refresh_interval = \"24h1s\"",
+      "toml": "[viewer]\nrefresh_interval = \"24h1s\"\n\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n",
+      "config": null,
+      "error": "refresh_interval must be a duration from 5s to 24h",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "viewer refresh_interval = \"soon\"",
+      "toml": "[viewer]\nrefresh_interval = \"soon\"\n\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n",
+      "config": null,
+      "error": "refresh_interval must be a duration from 5s to 24h",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "viewer refresh_interval = \"90\"",
+      "toml": "[viewer]\nrefresh_interval = \"90\"\n\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n",
+      "config": null,
+      "error": "refresh_interval must be a duration from 5s to 24h",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "viewer refresh_interval = \"\"",
+      "toml": "[viewer]\nrefresh_interval = \"\"\n\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n",
+      "config": null,
+      "error": "refresh_interval must be a duration from 5s to 24h",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "viewer refresh_interval = \"1h2m3.5s\"",
+      "toml": "[viewer]\nrefresh_interval = \"1h2m3.5s\"\n\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n",
+      "config": {
+        "Viewer": {
+          "RefreshInterval": "1h2m3.5s",
+          "DiscoveryInterval": "15m",
+          "RunnerInterval": "1m",
+          "HistoryRuns": 30,
+          "HistoryPages": 5,
+          "Branch": "default"
+        },
+        "Sources": [
+          {
+            "ShowDependabotUpdates": false,
+            "ExistingWorkflowsOnly": false,
+            "Name": "github",
+            "Provider": "github",
+            "BaseURL": "",
+            "TokenEnv": "",
+            "TokenFile": "",
+            "Orgs": null,
+            "Users": null,
+            "Repos": [
+              "acme/app"
+            ]
+          }
+        ],
+        "Runners": null
+      },
+      "error": "",
+      "refresh_seconds": 3723.5,
+      "discovery_seconds": 900,
+      "runner_seconds": 60
+    },
+    {
+      "name": "viewer refresh_interval = \"1500ms\"",
+      "toml": "[viewer]\nrefresh_interval = \"1500ms\"\n\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n",
+      "config": null,
+      "error": "refresh_interval must be a duration from 5s to 24h",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "viewer refresh_interval = \"-10m\"",
+      "toml": "[viewer]\nrefresh_interval = \"-10m\"\n\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n",
+      "config": null,
+      "error": "refresh_interval must be a duration from 5s to 24h",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "viewer refresh_interval = \"1d\"",
+      "toml": "[viewer]\nrefresh_interval = \"1d\"\n\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n",
+      "config": null,
+      "error": "refresh_interval must be a duration from 5s to 24h",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "viewer refresh_interval = \"0.5h\"",
+      "toml": "[viewer]\nrefresh_interval = \"0.5h\"\n\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n",
+      "config": {
+        "Viewer": {
+          "RefreshInterval": "0.5h",
+          "DiscoveryInterval": "15m",
+          "RunnerInterval": "1m",
+          "HistoryRuns": 30,
+          "HistoryPages": 5,
+          "Branch": "default"
+        },
+        "Sources": [
+          {
+            "ShowDependabotUpdates": false,
+            "ExistingWorkflowsOnly": false,
+            "Name": "github",
+            "Provider": "github",
+            "BaseURL": "",
+            "TokenEnv": "",
+            "TokenFile": "",
+            "Orgs": null,
+            "Users": null,
+            "Repos": [
+              "acme/app"
+            ]
+          }
+        ],
+        "Runners": null
+      },
+      "error": "",
+      "refresh_seconds": 1800,
+      "discovery_seconds": 900,
+      "runner_seconds": 60
+    },
+    {
+      "name": "viewer refresh_interval = \"10 m\"",
+      "toml": "[viewer]\nrefresh_interval = \"10 m\"\n\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n",
+      "config": null,
+      "error": "refresh_interval must be a duration from 5s to 24h",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "viewer refresh_interval = \"600000000us\"",
+      "toml": "[viewer]\nrefresh_interval = \"600000000us\"\n\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n",
+      "config": {
+        "Viewer": {
+          "RefreshInterval": "600000000us",
+          "DiscoveryInterval": "15m",
+          "RunnerInterval": "1m",
+          "HistoryRuns": 30,
+          "HistoryPages": 5,
+          "Branch": "default"
+        },
+        "Sources": [
+          {
+            "ShowDependabotUpdates": false,
+            "ExistingWorkflowsOnly": false,
+            "Name": "github",
+            "Provider": "github",
+            "BaseURL": "",
+            "TokenEnv": "",
+            "TokenFile": "",
+            "Orgs": null,
+            "Users": null,
+            "Repos": [
+              "acme/app"
+            ]
+          }
+        ],
+        "Runners": null
+      },
+      "error": "",
+      "refresh_seconds": 600,
+      "discovery_seconds": 900,
+      "runner_seconds": 60
+    },
+    {
+      "name": "viewer refresh_interval = \"+10m\"",
+      "toml": "[viewer]\nrefresh_interval = \"+10m\"\n\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n",
+      "config": {
+        "Viewer": {
+          "RefreshInterval": "+10m",
+          "DiscoveryInterval": "15m",
+          "RunnerInterval": "1m",
+          "HistoryRuns": 30,
+          "HistoryPages": 5,
+          "Branch": "default"
+        },
+        "Sources": [
+          {
+            "ShowDependabotUpdates": false,
+            "ExistingWorkflowsOnly": false,
+            "Name": "github",
+            "Provider": "github",
+            "BaseURL": "",
+            "TokenEnv": "",
+            "TokenFile": "",
+            "Orgs": null,
+            "Users": null,
+            "Repos": [
+              "acme/app"
+            ]
+          }
+        ],
+        "Runners": null
+      },
+      "error": "",
+      "refresh_seconds": 600,
+      "discovery_seconds": 900,
+      "runner_seconds": 60
+    },
+    {
+      "name": "viewer refresh_interval = \".5m\"",
+      "toml": "[viewer]\nrefresh_interval = \".5m\"\n\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n",
+      "config": {
+        "Viewer": {
+          "RefreshInterval": ".5m",
+          "DiscoveryInterval": "15m",
+          "RunnerInterval": "1m",
+          "HistoryRuns": 30,
+          "HistoryPages": 5,
+          "Branch": "default"
+        },
+        "Sources": [
+          {
+            "ShowDependabotUpdates": false,
+            "ExistingWorkflowsOnly": false,
+            "Name": "github",
+            "Provider": "github",
+            "BaseURL": "",
+            "TokenEnv": "",
+            "TokenFile": "",
+            "Orgs": null,
+            "Users": null,
+            "Repos": [
+              "acme/app"
+            ]
+          }
+        ],
+        "Runners": null
+      },
+      "error": "",
+      "refresh_seconds": 30,
+      "discovery_seconds": 900,
+      "runner_seconds": 60
+    },
+    {
+      "name": "viewer refresh_interval = \"5.m\"",
+      "toml": "[viewer]\nrefresh_interval = \"5.m\"\n\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n",
+      "config": {
+        "Viewer": {
+          "RefreshInterval": "5.m",
+          "DiscoveryInterval": "15m",
+          "RunnerInterval": "1m",
+          "HistoryRuns": 30,
+          "HistoryPages": 5,
+          "Branch": "default"
+        },
+        "Sources": [
+          {
+            "ShowDependabotUpdates": false,
+            "ExistingWorkflowsOnly": false,
+            "Name": "github",
+            "Provider": "github",
+            "BaseURL": "",
+            "TokenEnv": "",
+            "TokenFile": "",
+            "Orgs": null,
+            "Users": null,
+            "Repos": [
+              "acme/app"
+            ]
+          }
+        ],
+        "Runners": null
+      },
+      "error": "",
+      "refresh_seconds": 300,
+      "discovery_seconds": 900,
+      "runner_seconds": 60
+    },
+    {
+      "name": "viewer refresh_interval = \"1m 1s\"",
+      "toml": "[viewer]\nrefresh_interval = \"1m 1s\"\n\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n",
+      "config": null,
+      "error": "refresh_interval must be a duration from 5s to 24h",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "viewer discovery_interval = \"1s\"",
+      "toml": "[viewer]\ndiscovery_interval = \"1s\"\n\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n",
+      "config": null,
+      "error": "discovery_interval must be a duration from 5s to 24h",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "viewer history_runs = 0",
+      "toml": "[viewer]\nhistory_runs = 0\n\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n",
+      "config": null,
+      "error": "history_runs must be from 1 to 100",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "viewer history_runs = 1",
+      "toml": "[viewer]\nhistory_runs = 1\n\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n",
+      "config": {
+        "Viewer": {
+          "RefreshInterval": "60s",
+          "DiscoveryInterval": "15m",
+          "RunnerInterval": "1m",
+          "HistoryRuns": 1,
+          "HistoryPages": 5,
+          "Branch": "default"
+        },
+        "Sources": [
+          {
+            "ShowDependabotUpdates": false,
+            "ExistingWorkflowsOnly": false,
+            "Name": "github",
+            "Provider": "github",
+            "BaseURL": "",
+            "TokenEnv": "",
+            "TokenFile": "",
+            "Orgs": null,
+            "Users": null,
+            "Repos": [
+              "acme/app"
+            ]
+          }
+        ],
+        "Runners": null
+      },
+      "error": "",
+      "refresh_seconds": 60,
+      "discovery_seconds": 900,
+      "runner_seconds": 60
+    },
+    {
+      "name": "viewer history_runs = 101",
+      "toml": "[viewer]\nhistory_runs = 101\n\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n",
+      "config": null,
+      "error": "history_runs must be from 1 to 100",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "viewer history_runs = -1",
+      "toml": "[viewer]\nhistory_runs = -1\n\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n",
+      "config": null,
+      "error": "history_runs must be from 1 to 100",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "viewer history_pages = 0",
+      "toml": "[viewer]\nhistory_pages = 0\n\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n",
+      "config": null,
+      "error": "history_pages must be from 1 to 20",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "viewer history_pages = 21",
+      "toml": "[viewer]\nhistory_pages = 21\n\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n",
+      "config": null,
+      "error": "history_pages must be from 1 to 20",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "viewer history_pages = 20",
+      "toml": "[viewer]\nhistory_pages = 20\n\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n",
+      "config": {
+        "Viewer": {
+          "RefreshInterval": "60s",
+          "DiscoveryInterval": "15m",
+          "RunnerInterval": "1m",
+          "HistoryRuns": 30,
+          "HistoryPages": 20,
+          "Branch": "default"
+        },
+        "Sources": [
+          {
+            "ShowDependabotUpdates": false,
+            "ExistingWorkflowsOnly": false,
+            "Name": "github",
+            "Provider": "github",
+            "BaseURL": "",
+            "TokenEnv": "",
+            "TokenFile": "",
+            "Orgs": null,
+            "Users": null,
+            "Repos": [
+              "acme/app"
+            ]
+          }
+        ],
+        "Runners": null
+      },
+      "error": "",
+      "refresh_seconds": 60,
+      "discovery_seconds": 900,
+      "runner_seconds": 60
+    },
+    {
+      "name": "viewer branch = \"\"",
+      "toml": "[viewer]\nbranch = \"\"\n\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n",
+      "config": null,
+      "error": "branch must be default, all, or a valid branch name",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "viewer branch = \"all\"",
+      "toml": "[viewer]\nbranch = \"all\"\n\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n",
+      "config": {
+        "Viewer": {
+          "RefreshInterval": "60s",
+          "DiscoveryInterval": "15m",
+          "RunnerInterval": "1m",
+          "HistoryRuns": 30,
+          "HistoryPages": 5,
+          "Branch": "all"
+        },
+        "Sources": [
+          {
+            "ShowDependabotUpdates": false,
+            "ExistingWorkflowsOnly": false,
+            "Name": "github",
+            "Provider": "github",
+            "BaseURL": "",
+            "TokenEnv": "",
+            "TokenFile": "",
+            "Orgs": null,
+            "Users": null,
+            "Repos": [
+              "acme/app"
+            ]
+          }
+        ],
+        "Runners": null
+      },
+      "error": "",
+      "refresh_seconds": 60,
+      "discovery_seconds": 900,
+      "runner_seconds": 60
+    },
+    {
+      "name": "viewer branch = \"main\"",
+      "toml": "[viewer]\nbranch = \"main\"\n\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n",
+      "config": {
+        "Viewer": {
+          "RefreshInterval": "60s",
+          "DiscoveryInterval": "15m",
+          "RunnerInterval": "1m",
+          "HistoryRuns": 30,
+          "HistoryPages": 5,
+          "Branch": "main"
+        },
+        "Sources": [
+          {
+            "ShowDependabotUpdates": false,
+            "ExistingWorkflowsOnly": false,
+            "Name": "github",
+            "Provider": "github",
+            "BaseURL": "",
+            "TokenEnv": "",
+            "TokenFile": "",
+            "Orgs": null,
+            "Users": null,
+            "Repos": [
+              "acme/app"
+            ]
+          }
+        ],
+        "Runners": null
+      },
+      "error": "",
+      "refresh_seconds": 60,
+      "discovery_seconds": 900,
+      "runner_seconds": 60
+    },
+    {
+      "name": "viewer branch = \" main\"",
+      "toml": "[viewer]\nbranch = \" main\"\n\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n",
+      "config": null,
+      "error": "branch must be default, all, or a valid branch name",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "viewer branch = \"-x\"",
+      "toml": "[viewer]\nbranch = \"-x\"\n\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n",
+      "config": null,
+      "error": "branch must be default, all, or a valid branch name",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "viewer branch = \"/x\"",
+      "toml": "[viewer]\nbranch = \"/x\"\n\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n",
+      "config": null,
+      "error": "branch must be default, all, or a valid branch name",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "viewer branch = \"x/\"",
+      "toml": "[viewer]\nbranch = \"x/\"\n\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n",
+      "config": null,
+      "error": "branch must be default, all, or a valid branch name",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "viewer branch = \"x.\"",
+      "toml": "[viewer]\nbranch = \"x.\"\n\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n",
+      "config": null,
+      "error": "branch must be default, all, or a valid branch name",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "viewer branch = \"a..b\"",
+      "toml": "[viewer]\nbranch = \"a..b\"\n\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n",
+      "config": null,
+      "error": "branch must be default, all, or a valid branch name",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "viewer branch = \"a//b\"",
+      "toml": "[viewer]\nbranch = \"a//b\"\n\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n",
+      "config": null,
+      "error": "branch must be default, all, or a valid branch name",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "viewer branch = \"a@{b\"",
+      "toml": "[viewer]\nbranch = \"a@{b\"\n\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n",
+      "config": null,
+      "error": "branch must be default, all, or a valid branch name",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "viewer branch = \"a\\\\b\"",
+      "toml": "[viewer]\nbranch = \"a\\\\b\"\n\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n",
+      "config": null,
+      "error": "branch must be default, all, or a valid branch name",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "viewer branch = \"x.lock\"",
+      "toml": "[viewer]\nbranch = \"x.lock\"\n\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n",
+      "config": null,
+      "error": "branch must be default, all, or a valid branch name",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "viewer branch = \"a/.b\"",
+      "toml": "[viewer]\nbranch = \"a/.b\"\n\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n",
+      "config": null,
+      "error": "branch must be default, all, or a valid branch name",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "viewer branch = \"a.lock/b\"",
+      "toml": "[viewer]\nbranch = \"a.lock/b\"\n\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n",
+      "config": null,
+      "error": "branch must be default, all, or a valid branch name",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "viewer branch = \"a b\"",
+      "toml": "[viewer]\nbranch = \"a b\"\n\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n",
+      "config": null,
+      "error": "branch must be default, all, or a valid branch name",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "viewer branch = \"a~b\"",
+      "toml": "[viewer]\nbranch = \"a~b\"\n\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n",
+      "config": null,
+      "error": "branch must be default, all, or a valid branch name",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "viewer branch = \"a^b\"",
+      "toml": "[viewer]\nbranch = \"a^b\"\n\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n",
+      "config": null,
+      "error": "branch must be default, all, or a valid branch name",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "viewer branch = \"a:b\"",
+      "toml": "[viewer]\nbranch = \"a:b\"\n\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n",
+      "config": null,
+      "error": "branch must be default, all, or a valid branch name",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "viewer branch = \"a?b\"",
+      "toml": "[viewer]\nbranch = \"a?b\"\n\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n",
+      "config": null,
+      "error": "branch must be default, all, or a valid branch name",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "viewer branch = \"a*b\"",
+      "toml": "[viewer]\nbranch = \"a*b\"\n\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n",
+      "config": null,
+      "error": "branch must be default, all, or a valid branch name",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "viewer branch = \"a[b\"",
+      "toml": "[viewer]\nbranch = \"a[b\"\n\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n",
+      "config": null,
+      "error": "branch must be default, all, or a valid branch name",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "viewer branch = \"feature/é\"",
+      "toml": "[viewer]\nbranch = \"feature/é\"\n\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n",
+      "config": {
+        "Viewer": {
+          "RefreshInterval": "60s",
+          "DiscoveryInterval": "15m",
+          "RunnerInterval": "1m",
+          "HistoryRuns": 30,
+          "HistoryPages": 5,
+          "Branch": "feature/é"
+        },
+        "Sources": [
+          {
+            "ShowDependabotUpdates": false,
+            "ExistingWorkflowsOnly": false,
+            "Name": "github",
+            "Provider": "github",
+            "BaseURL": "",
+            "TokenEnv": "",
+            "TokenFile": "",
+            "Orgs": null,
+            "Users": null,
+            "Repos": [
+              "acme/app"
+            ]
+          }
+        ],
+        "Runners": null
+      },
+      "error": "",
+      "refresh_seconds": 60,
+      "discovery_seconds": 900,
+      "runner_seconds": 60
+    },
+    {
+      "name": "viewer branch = \"a\\u007fb\"",
+      "toml": "[viewer]\nbranch = \"a\\u007fb\"\n\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n",
+      "config": null,
+      "error": "branch must be default, all, or a valid branch name",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "viewer branch = \"@\"",
+      "toml": "[viewer]\nbranch = \"@\"\n\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n",
+      "config": {
+        "Viewer": {
+          "RefreshInterval": "60s",
+          "DiscoveryInterval": "15m",
+          "RunnerInterval": "1m",
+          "HistoryRuns": 30,
+          "HistoryPages": 5,
+          "Branch": "@"
+        },
+        "Sources": [
+          {
+            "ShowDependabotUpdates": false,
+            "ExistingWorkflowsOnly": false,
+            "Name": "github",
+            "Provider": "github",
+            "BaseURL": "",
+            "TokenEnv": "",
+            "TokenFile": "",
+            "Orgs": null,
+            "Users": null,
+            "Repos": [
+              "acme/app"
+            ]
+          }
+        ],
+        "Runners": null
+      },
+      "error": "",
+      "refresh_seconds": 60,
+      "discovery_seconds": 900,
+      "runner_seconds": 60
+    },
+    {
+      "name": "viewer branch = \"a]b\"",
+      "toml": "[viewer]\nbranch = \"a]b\"\n\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n",
+      "config": {
+        "Viewer": {
+          "RefreshInterval": "60s",
+          "DiscoveryInterval": "15m",
+          "RunnerInterval": "1m",
+          "HistoryRuns": 30,
+          "HistoryPages": 5,
+          "Branch": "a]b"
+        },
+        "Sources": [
+          {
+            "ShowDependabotUpdates": false,
+            "ExistingWorkflowsOnly": false,
+            "Name": "github",
+            "Provider": "github",
+            "BaseURL": "",
+            "TokenEnv": "",
+            "TokenFile": "",
+            "Orgs": null,
+            "Users": null,
+            "Repos": [
+              "acme/app"
+            ]
+          }
+        ],
+        "Runners": null
+      },
+      "error": "",
+      "refresh_seconds": 60,
+      "discovery_seconds": 900,
+      "runner_seconds": 60
+    },
+    {
+      "name": "source ",
+      "toml": "[[sources]]\n\n",
+      "config": null,
+      "error": "sources[0].name must not be blank",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "source name = \"  \"; provider = \"github\"; repos = [\"a/b\"]",
+      "toml": "[[sources]]\nname = \"  \"\nprovider = \"github\"\nrepos = [\"a/b\"]\n",
+      "config": null,
+      "error": "sources[0].name must not be blank",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "source name = \"x\"",
+      "toml": "[[sources]]\nname = \"x\"\n",
+      "config": null,
+      "error": "sources[0].provider must be github or forgejo",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "source name = \"x\"; provider = \"gitlab\"; repos = [\"a/b\"]",
+      "toml": "[[sources]]\nname = \"x\"\nprovider = \"gitlab\"\nrepos = [\"a/b\"]\n",
+      "config": null,
+      "error": "sources[0].provider must be github or forgejo",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "source name = \"x\"; provider = \"forgejo\"; repos = [\"a/b\"]",
+      "toml": "[[sources]]\nname = \"x\"\nprovider = \"forgejo\"\nrepos = [\"a/b\"]\n",
+      "config": null,
+      "error": "sources[0].base_url is required for forgejo",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "source name = \"x\"; provider = \"github\"",
+      "toml": "[[sources]]\nname = \"x\"\nprovider = \"github\"\n",
+      "config": null,
+      "error": "sources[0] must select a user, organization, or repository",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "source name = \"x\"; provider = \"github\"; orgs = [\"a/b\"]",
+      "toml": "[[sources]]\nname = \"x\"\nprovider = \"github\"\norgs = [\"a/b\"]\n",
+      "config": null,
+      "error": "sources[0].orgs contains an invalid organization",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "source name = \"x\"; provider = \"github\"; orgs = [\"..\"]",
+      "toml": "[[sources]]\nname = \"x\"\nprovider = \"github\"\norgs = [\"..\"]\n",
+      "config": null,
+      "error": "sources[0].orgs contains an invalid organization",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "source name = \"x\"; provider = \"github\"; orgs = [\"a..b\"]",
+      "toml": "[[sources]]\nname = \"x\"\nprovider = \"github\"\norgs = [\"a..b\"]\n",
+      "config": null,
+      "error": "sources[0].orgs contains an invalid organization",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "source name = \"x\"; provider = \"github\"; orgs = [\"-a\"]",
+      "toml": "[[sources]]\nname = \"x\"\nprovider = \"github\"\norgs = [\"-a\"]\n",
+      "config": null,
+      "error": "sources[0].orgs contains an invalid organization",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "source name = \"x\"; provider = \"github\"; users = [\"a b\"]",
+      "toml": "[[sources]]\nname = \"x\"\nprovider = \"github\"\nusers = [\"a b\"]\n",
+      "config": null,
+      "error": "sources[0].users contains an invalid user",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "source name = \"x\"; provider = \"github\"; users = [\"\"]",
+      "toml": "[[sources]]\nname = \"x\"\nprovider = \"github\"\nusers = [\"\"]\n",
+      "config": null,
+      "error": "sources[0].users contains an invalid user",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "source name = \"x\"; provider = \"github\"; repos = [\"a\"]",
+      "toml": "[[sources]]\nname = \"x\"\nprovider = \"github\"\nrepos = [\"a\"]\n",
+      "config": null,
+      "error": "sources[0].repos must use owner/name syntax",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "source name = \"x\"; provider = \"github\"; repos = [\"a/b/c\"]",
+      "toml": "[[sources]]\nname = \"x\"\nprovider = \"github\"\nrepos = [\"a/b/c\"]\n",
+      "config": null,
+      "error": "sources[0].repos must use owner/name syntax",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "source name = \"x\"; provider = \"github\"; repos = [\"a/.\"]",
+      "toml": "[[sources]]\nname = \"x\"\nprovider = \"github\"\nrepos = [\"a/.\"]\n",
+      "config": null,
+      "error": "sources[0].repos must use owner/name syntax",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "source name = \"x\"; provider = \"github\"; repos = [\"a/b.c_d-e\"]",
+      "toml": "[[sources]]\nname = \"x\"\nprovider = \"github\"\nrepos = [\"a/b.c_d-e\"]\n",
+      "config": {
+        "Viewer": {
+          "RefreshInterval": "60s",
+          "DiscoveryInterval": "15m",
+          "RunnerInterval": "1m",
+          "HistoryRuns": 30,
+          "HistoryPages": 5,
+          "Branch": "default"
+        },
+        "Sources": [
+          {
+            "ShowDependabotUpdates": false,
+            "ExistingWorkflowsOnly": false,
+            "Name": "x",
+            "Provider": "github",
+            "BaseURL": "",
+            "TokenEnv": "",
+            "TokenFile": "",
+            "Orgs": null,
+            "Users": null,
+            "Repos": [
+              "a/b.c_d-e"
+            ]
+          }
+        ],
+        "Runners": null
+      },
+      "error": "",
+      "refresh_seconds": 60,
+      "discovery_seconds": 900,
+      "runner_seconds": 60
+    },
+    {
+      "name": "source name = \"x\"; provider = \"github\"; repos = [\"a/b\"]; token_env = \"A\"; token_file = \"/x\"",
+      "toml": "[[sources]]\nname = \"x\"\nprovider = \"github\"\nrepos = [\"a/b\"]\ntoken_env = \"A\"\ntoken_file = \"/x\"\n",
+      "config": null,
+      "error": "sources[0] must use only one credential reference",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "source name = \"x\"; provider = \"github\"; repos = [\"a/b\"]; token_env = \"1BAD\"",
+      "toml": "[[sources]]\nname = \"x\"\nprovider = \"github\"\nrepos = [\"a/b\"]\ntoken_env = \"1BAD\"\n",
+      "config": null,
+      "error": "sources[0].token_env must name an environment variable",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "source name = \"x\"; provider = \"github\"; repos = [\"a/b\"]; token_env = \"has space\"",
+      "toml": "[[sources]]\nname = \"x\"\nprovider = \"github\"\nrepos = [\"a/b\"]\ntoken_env = \"has space\"\n",
+      "config": null,
+      "error": "sources[0].token_env must name an environment variable",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "source name = \"x\"; provider = \"github\"; repos = [\"a/b\"]; token_file = \"   \"",
+      "toml": "[[sources]]\nname = \"x\"\nprovider = \"github\"\nrepos = [\"a/b\"]\ntoken_file = \"   \"\n",
+      "config": null,
+      "error": "sources[0].token_file must not be blank",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "base url https://forgejo.example.net",
+      "toml": "[[sources]]\nname = \"x\"\nprovider = \"forgejo\"\nbase_url = \"https://forgejo.example.net\"\norgs = [\"org\"]\n",
+      "config": {
+        "Viewer": {
+          "RefreshInterval": "60s",
+          "DiscoveryInterval": "15m",
+          "RunnerInterval": "1m",
+          "HistoryRuns": 30,
+          "HistoryPages": 5,
+          "Branch": "default"
+        },
+        "Sources": [
+          {
+            "ShowDependabotUpdates": false,
+            "ExistingWorkflowsOnly": false,
+            "Name": "x",
+            "Provider": "forgejo",
+            "BaseURL": "https://forgejo.example.net",
+            "TokenEnv": "",
+            "TokenFile": "",
+            "Orgs": [
+              "org"
+            ],
+            "Users": null,
+            "Repos": null
+          }
+        ],
+        "Runners": null
+      },
+      "error": "",
+      "refresh_seconds": 60,
+      "discovery_seconds": 900,
+      "runner_seconds": 60
+    },
+    {
+      "name": "base url http://192.0.2.10:3000/",
+      "toml": "[[sources]]\nname = \"x\"\nprovider = \"forgejo\"\nbase_url = \"http://192.0.2.10:3000/\"\norgs = [\"org\"]\n",
+      "config": {
+        "Viewer": {
+          "RefreshInterval": "60s",
+          "DiscoveryInterval": "15m",
+          "RunnerInterval": "1m",
+          "HistoryRuns": 30,
+          "HistoryPages": 5,
+          "Branch": "default"
+        },
+        "Sources": [
+          {
+            "ShowDependabotUpdates": false,
+            "ExistingWorkflowsOnly": false,
+            "Name": "x",
+            "Provider": "forgejo",
+            "BaseURL": "http://192.0.2.10:3000/",
+            "TokenEnv": "",
+            "TokenFile": "",
+            "Orgs": [
+              "org"
+            ],
+            "Users": null,
+            "Repos": null
+          }
+        ],
+        "Runners": null
+      },
+      "error": "",
+      "refresh_seconds": 60,
+      "discovery_seconds": 900,
+      "runner_seconds": 60
+    },
+    {
+      "name": "base url https://forgejo.example.net/sub/path",
+      "toml": "[[sources]]\nname = \"x\"\nprovider = \"forgejo\"\nbase_url = \"https://forgejo.example.net/sub/path\"\norgs = [\"org\"]\n",
+      "config": {
+        "Viewer": {
+          "RefreshInterval": "60s",
+          "DiscoveryInterval": "15m",
+          "RunnerInterval": "1m",
+          "HistoryRuns": 30,
+          "HistoryPages": 5,
+          "Branch": "default"
+        },
+        "Sources": [
+          {
+            "ShowDependabotUpdates": false,
+            "ExistingWorkflowsOnly": false,
+            "Name": "x",
+            "Provider": "forgejo",
+            "BaseURL": "https://forgejo.example.net/sub/path",
+            "TokenEnv": "",
+            "TokenFile": "",
+            "Orgs": [
+              "org"
+            ],
+            "Users": null,
+            "Repos": null
+          }
+        ],
+        "Runners": null
+      },
+      "error": "",
+      "refresh_seconds": 60,
+      "discovery_seconds": 900,
+      "runner_seconds": 60
+    },
+    {
+      "name": "base url ftp://forgejo.example.net",
+      "toml": "[[sources]]\nname = \"x\"\nprovider = \"forgejo\"\nbase_url = \"ftp://forgejo.example.net\"\norgs = [\"org\"]\n",
+      "config": null,
+      "error": "sources[0].base_url must be an HTTP(S) instance URL without credentials, query, or fragment",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "base url forgejo.example.net",
+      "toml": "[[sources]]\nname = \"x\"\nprovider = \"forgejo\"\nbase_url = \"forgejo.example.net\"\norgs = [\"org\"]\n",
+      "config": null,
+      "error": "sources[0].base_url must be an HTTP(S) instance URL without credentials, query, or fragment",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "base url https://user:pw@forgejo.example.net",
+      "toml": "[[sources]]\nname = \"x\"\nprovider = \"forgejo\"\nbase_url = \"https://user:pw@forgejo.example.net\"\norgs = [\"org\"]\n",
+      "config": null,
+      "error": "sources[0].base_url must be an HTTP(S) instance URL without credentials, query, or fragment",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "base url https://forgejo.example.net?x=1",
+      "toml": "[[sources]]\nname = \"x\"\nprovider = \"forgejo\"\nbase_url = \"https://forgejo.example.net?x=1\"\norgs = [\"org\"]\n",
+      "config": null,
+      "error": "sources[0].base_url must be an HTTP(S) instance URL without credentials, query, or fragment",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "base url https://forgejo.example.net#x",
+      "toml": "[[sources]]\nname = \"x\"\nprovider = \"forgejo\"\nbase_url = \"https://forgejo.example.net#x\"\norgs = [\"org\"]\n",
+      "config": null,
+      "error": "sources[0].base_url must be an HTTP(S) instance URL without credentials, query, or fragment",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "base url https://",
+      "toml": "[[sources]]\nname = \"x\"\nprovider = \"forgejo\"\nbase_url = \"https://\"\norgs = [\"org\"]\n",
+      "config": null,
+      "error": "sources[0].base_url must be an HTTP(S) instance URL without credentials, query, or fragment",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "base url mailto:x@example.net",
+      "toml": "[[sources]]\nname = \"x\"\nprovider = \"forgejo\"\nbase_url = \"mailto:x@example.net\"\norgs = [\"org\"]\n",
+      "config": null,
+      "error": "sources[0].base_url must be an HTTP(S) instance URL without credentials, query, or fragment",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "base url https://forgejo.example.net/a b",
+      "toml": "[[sources]]\nname = \"x\"\nprovider = \"forgejo\"\nbase_url = \"https://forgejo.example.net/a b\"\norgs = [\"org\"]\n",
+      "config": {
+        "Viewer": {
+          "RefreshInterval": "60s",
+          "DiscoveryInterval": "15m",
+          "RunnerInterval": "1m",
+          "HistoryRuns": 30,
+          "HistoryPages": 5,
+          "Branch": "default"
+        },
+        "Sources": [
+          {
+            "ShowDependabotUpdates": false,
+            "ExistingWorkflowsOnly": false,
+            "Name": "x",
+            "Provider": "forgejo",
+            "BaseURL": "https://forgejo.example.net/a b",
+            "TokenEnv": "",
+            "TokenFile": "",
+            "Orgs": [
+              "org"
+            ],
+            "Users": null,
+            "Repos": null
+          }
+        ],
+        "Runners": null
+      },
+      "error": "",
+      "refresh_seconds": 60,
+      "discovery_seconds": 900,
+      "runner_seconds": 60
+    },
+    {
+      "name": "base url ://bad",
+      "toml": "[[sources]]\nname = \"x\"\nprovider = \"forgejo\"\nbase_url = \"://bad\"\norgs = [\"org\"]\n",
+      "config": null,
+      "error": "sources[0].base_url must be an HTTP(S) instance URL without credentials, query, or fragment",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "base url https://[2001:db8::1]:3000",
+      "toml": "[[sources]]\nname = \"x\"\nprovider = \"forgejo\"\nbase_url = \"https://[2001:db8::1]:3000\"\norgs = [\"org\"]\n",
+      "config": {
+        "Viewer": {
+          "RefreshInterval": "60s",
+          "DiscoveryInterval": "15m",
+          "RunnerInterval": "1m",
+          "HistoryRuns": 30,
+          "HistoryPages": 5,
+          "Branch": "default"
+        },
+        "Sources": [
+          {
+            "ShowDependabotUpdates": false,
+            "ExistingWorkflowsOnly": false,
+            "Name": "x",
+            "Provider": "forgejo",
+            "BaseURL": "https://[2001:db8::1]:3000",
+            "TokenEnv": "",
+            "TokenFile": "",
+            "Orgs": [
+              "org"
+            ],
+            "Users": null,
+            "Repos": null
+          }
+        ],
+        "Runners": null
+      },
+      "error": "",
+      "refresh_seconds": 60,
+      "discovery_seconds": 900,
+      "runner_seconds": 60
+    },
+    {
+      "name": "base url HTTPS://Forgejo.Example.net",
+      "toml": "[[sources]]\nname = \"x\"\nprovider = \"forgejo\"\nbase_url = \"HTTPS://Forgejo.Example.net\"\norgs = [\"org\"]\n",
+      "config": {
+        "Viewer": {
+          "RefreshInterval": "60s",
+          "DiscoveryInterval": "15m",
+          "RunnerInterval": "1m",
+          "HistoryRuns": 30,
+          "HistoryPages": 5,
+          "Branch": "default"
+        },
+        "Sources": [
+          {
+            "ShowDependabotUpdates": false,
+            "ExistingWorkflowsOnly": false,
+            "Name": "x",
+            "Provider": "forgejo",
+            "BaseURL": "HTTPS://Forgejo.Example.net",
+            "TokenEnv": "",
+            "TokenFile": "",
+            "Orgs": [
+              "org"
+            ],
+            "Users": null,
+            "Repos": null
+          }
+        ],
+        "Runners": null
+      },
+      "error": "",
+      "refresh_seconds": 60,
+      "discovery_seconds": 900,
+      "runner_seconds": 60
+    },
+    {
+      "name": "base url https://forgejo.example.net?",
+      "toml": "[[sources]]\nname = \"x\"\nprovider = \"forgejo\"\nbase_url = \"https://forgejo.example.net?\"\norgs = [\"org\"]\n",
+      "config": {
+        "Viewer": {
+          "RefreshInterval": "60s",
+          "DiscoveryInterval": "15m",
+          "RunnerInterval": "1m",
+          "HistoryRuns": 30,
+          "HistoryPages": 5,
+          "Branch": "default"
+        },
+        "Sources": [
+          {
+            "ShowDependabotUpdates": false,
+            "ExistingWorkflowsOnly": false,
+            "Name": "x",
+            "Provider": "forgejo",
+            "BaseURL": "https://forgejo.example.net?",
+            "TokenEnv": "",
+            "TokenFile": "",
+            "Orgs": [
+              "org"
+            ],
+            "Users": null,
+            "Repos": null
+          }
+        ],
+        "Runners": null
+      },
+      "error": "",
+      "refresh_seconds": 60,
+      "discovery_seconds": 900,
+      "runner_seconds": 60
+    },
+    {
+      "name": "base url https://forgejo.example.net/%zz",
+      "toml": "[[sources]]\nname = \"x\"\nprovider = \"forgejo\"\nbase_url = \"https://forgejo.example.net/%zz\"\norgs = [\"org\"]\n",
+      "config": null,
+      "error": "sources[0].base_url must be an HTTP(S) instance URL without credentials, query, or fragment",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "duplicate source names",
+      "toml": "\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n[[sources]]\nname = \" GitHub \"\nprovider = \"github\"\nrepos = [\"a/b\"]\n",
+      "config": null,
+      "error": "duplicate source name \"GitHub\"",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "no sources",
+      "toml": "[viewer]\nbranch = \"main\"\n",
+      "config": null,
+      "error": "at least one source is required",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "runner source = \"nope\"; scope = \"org:acme\"",
+      "toml": "\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n[[sources]]\nname = \"forge\"\nprovider = \"forgejo\"\nbase_url = \"https://forgejo.example.net\"\norgs = [\"org\"]\n[[runners]]\nsource = \"nope\"\nscope = \"org:acme\"\n",
+      "config": null,
+      "error": "runners[0].source must name a configured source",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "runner source = \"forge\"; scope = \"org:acme\"",
+      "toml": "\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n[[sources]]\nname = \"forge\"\nprovider = \"forgejo\"\nbase_url = \"https://forgejo.example.net\"\norgs = [\"org\"]\n[[runners]]\nsource = \"forge\"\nscope = \"org:acme\"\n",
+      "config": null,
+      "error": "runners[0].source must be a github source",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "runner source = \"github\"; scope = \"team:acme\"",
+      "toml": "\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n[[sources]]\nname = \"forge\"\nprovider = \"forgejo\"\nbase_url = \"https://forgejo.example.net\"\norgs = [\"org\"]\n[[runners]]\nsource = \"github\"\nscope = \"team:acme\"\n",
+      "config": null,
+      "error": "runners[0].scope must be org:\u003cname\u003e or repo:\u003cowner\u003e/\u003cname\u003e",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "runner source = \"github\"; scope = \"repo:acme\"",
+      "toml": "\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n[[sources]]\nname = \"forge\"\nprovider = \"forgejo\"\nbase_url = \"https://forgejo.example.net\"\norgs = [\"org\"]\n[[runners]]\nsource = \"github\"\nscope = \"repo:acme\"\n",
+      "config": null,
+      "error": "runners[0].scope must be org:\u003cname\u003e or repo:\u003cowner\u003e/\u003cname\u003e",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "runner scope = \"org:acme\"",
+      "toml": "\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n[[sources]]\nname = \"forge\"\nprovider = \"forgejo\"\nbase_url = \"https://forgejo.example.net\"\norgs = [\"org\"]\n[[runners]]\nscope = \"org:acme\"\n",
+      "config": null,
+      "error": "runners[0].source must name a configured source",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "runner source = \"github\"; scope = \"org:acme\"; token_env = \"A\"; token_file = \"/x\"",
+      "toml": "\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n[[sources]]\nname = \"forge\"\nprovider = \"forgejo\"\nbase_url = \"https://forgejo.example.net\"\norgs = [\"org\"]\n[[runners]]\nsource = \"github\"\nscope = \"org:acme\"\ntoken_env = \"A\"\ntoken_file = \"/x\"\n",
+      "config": null,
+      "error": "runners[0] must use only one credential reference",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "runner source = \"github\"; scope = \"org:acme\"; token_env = \"bad-name\"",
+      "toml": "\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n[[sources]]\nname = \"forge\"\nprovider = \"forgejo\"\nbase_url = \"https://forgejo.example.net\"\norgs = [\"org\"]\n[[runners]]\nsource = \"github\"\nscope = \"org:acme\"\ntoken_env = \"bad-name\"\n",
+      "config": null,
+      "error": "runners[0].token_env must name an environment variable",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "runner source = \" GitHub \"; scope = \"org:acme\"",
+      "toml": "\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n[[sources]]\nname = \"forge\"\nprovider = \"forgejo\"\nbase_url = \"https://forgejo.example.net\"\norgs = [\"org\"]\n[[runners]]\nsource = \" GitHub \"\nscope = \"org:acme\"\n",
+      "config": {
+        "Viewer": {
+          "RefreshInterval": "60s",
+          "DiscoveryInterval": "15m",
+          "RunnerInterval": "1m",
+          "HistoryRuns": 30,
+          "HistoryPages": 5,
+          "Branch": "default"
+        },
+        "Sources": [
+          {
+            "ShowDependabotUpdates": false,
+            "ExistingWorkflowsOnly": false,
+            "Name": "github",
+            "Provider": "github",
+            "BaseURL": "",
+            "TokenEnv": "",
+            "TokenFile": "",
+            "Orgs": null,
+            "Users": null,
+            "Repos": [
+              "acme/app"
+            ]
+          },
+          {
+            "ShowDependabotUpdates": false,
+            "ExistingWorkflowsOnly": false,
+            "Name": "forge",
+            "Provider": "forgejo",
+            "BaseURL": "https://forgejo.example.net",
+            "TokenEnv": "",
+            "TokenFile": "",
+            "Orgs": [
+              "org"
+            ],
+            "Users": null,
+            "Repos": null
+          }
+        ],
+        "Runners": [
+          {
+            "Source": " GitHub ",
+            "Scope": "org:acme",
+            "TokenEnv": "",
+            "TokenFile": ""
+          }
+        ]
+      },
+      "error": "",
+      "refresh_seconds": 60,
+      "discovery_seconds": 900,
+      "runner_seconds": 60
+    },
+    {
+      "name": "runner source = \"github\"; scope = \"org:acme\"; ; [[runners]]; source = \"GITHUB\"; scope = \"ORG:acme\"",
+      "toml": "\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n[[sources]]\nname = \"forge\"\nprovider = \"forgejo\"\nbase_url = \"https://forgejo.example.net\"\norgs = [\"org\"]\n[[runners]]\nsource = \"github\"\nscope = \"org:acme\"\n\n[[runners]]\nsource = \"GITHUB\"\nscope = \"ORG:acme\"\n",
+      "config": null,
+      "error": "runners[1].scope must be org:\u003cname\u003e or repo:\u003cowner\u003e/\u003cname\u003e",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "runner source = \"github\"; scope = \"org:acme\"; ; [[runners]]; source = \"GitHub\"; scope = \"org:ACME\"",
+      "toml": "\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n[[sources]]\nname = \"forge\"\nprovider = \"forgejo\"\nbase_url = \"https://forgejo.example.net\"\norgs = [\"org\"]\n[[runners]]\nsource = \"github\"\nscope = \"org:acme\"\n\n[[runners]]\nsource = \"GitHub\"\nscope = \"org:ACME\"\n",
+      "config": null,
+      "error": "duplicate runner scope \"org:ACME\"",
+      "refresh_seconds": 0,
+      "discovery_seconds": 0,
+      "runner_seconds": 0
+    },
+    {
+      "name": "runner source = \"github\"; scope = \"org:acme\"; ; [[runners]]; source = \"github\"; scope = \"repo:acme/app\"",
+      "toml": "\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n[[sources]]\nname = \"forge\"\nprovider = \"forgejo\"\nbase_url = \"https://forgejo.example.net\"\norgs = [\"org\"]\n[[runners]]\nsource = \"github\"\nscope = \"org:acme\"\n\n[[runners]]\nsource = \"github\"\nscope = \"repo:acme/app\"\n",
+      "config": {
+        "Viewer": {
+          "RefreshInterval": "60s",
+          "DiscoveryInterval": "15m",
+          "RunnerInterval": "1m",
+          "HistoryRuns": 30,
+          "HistoryPages": 5,
+          "Branch": "default"
+        },
+        "Sources": [
+          {
+            "ShowDependabotUpdates": false,
+            "ExistingWorkflowsOnly": false,
+            "Name": "github",
+            "Provider": "github",
+            "BaseURL": "",
+            "TokenEnv": "",
+            "TokenFile": "",
+            "Orgs": null,
+            "Users": null,
+            "Repos": [
+              "acme/app"
+            ]
+          },
+          {
+            "ShowDependabotUpdates": false,
+            "ExistingWorkflowsOnly": false,
+            "Name": "forge",
+            "Provider": "forgejo",
+            "BaseURL": "https://forgejo.example.net",
+            "TokenEnv": "",
+            "TokenFile": "",
+            "Orgs": [
+              "org"
+            ],
+            "Users": null,
+            "Repos": null
+          }
+        ],
+        "Runners": [
+          {
+            "Source": "github",
+            "Scope": "org:acme",
+            "TokenEnv": "",
+            "TokenFile": ""
+          },
+          {
+            "Source": "github",
+            "Scope": "repo:acme/app",
+            "TokenEnv": "",
+            "TokenFile": ""
+          }
+        ]
+      },
+      "error": "",
+      "refresh_seconds": 60,
+      "discovery_seconds": 900,
+      "runner_seconds": 60
+    }
+  ],
+  "missing_file_prefix": "open configuration",
+  "startup": [
+    {
+      "name": "no credentials",
+      "toml": "[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n\n",
+      "env": null,
+      "files": null,
+      "allowed_hosts": "",
+      "error": ""
+    },
+    {
+      "name": "token from the environment",
+      "toml": "[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\ntoken_env = \"CIVIEW_TEST_TOKEN\"\n",
+      "env": {
+        "CIVIEW_TEST_TOKEN": "ghp_example"
+      },
+      "files": null,
+      "allowed_hosts": "",
+      "error": ""
+    },
+    {
+      "name": "token variable unset",
+      "toml": "[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\ntoken_env = \"CIVIEW_TEST_UNSET_TOKEN\"\n",
+      "env": null,
+      "files": null,
+      "allowed_hosts": "",
+      "error": "source \"github\" token environment variable is missing or empty"
+    },
+    {
+      "name": "token variable blank",
+      "toml": "[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\ntoken_env = \"CIVIEW_TEST_TOKEN\"\n",
+      "env": {
+        "CIVIEW_TEST_TOKEN": "  \n"
+      },
+      "files": null,
+      "allowed_hosts": "",
+      "error": "source \"github\" token environment variable is missing or empty"
+    },
+    {
+      "name": "token from a file",
+      "toml": "[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\ntoken_file = \"{dir}/token\"\n",
+      "env": null,
+      "files": {
+        "token": "ghp_example\n"
+      },
+      "allowed_hosts": "",
+      "error": ""
+    },
+    {
+      "name": "token file missing",
+      "toml": "[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\ntoken_file = \"{dir}/missing\"\n",
+      "env": null,
+      "files": null,
+      "allowed_hosts": "",
+      "error": "source \"github\" token file is unreadable"
+    },
+    {
+      "name": "token file empty",
+      "toml": "[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\ntoken_file = \"{dir}/token\"\n",
+      "env": null,
+      "files": {
+        "token": " \n"
+      },
+      "allowed_hosts": "",
+      "error": "source \"github\" token file is empty"
+    },
+    {
+      "name": "allowed hosts with a scheme",
+      "toml": "[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n\n",
+      "env": null,
+      "files": null,
+      "allowed_hosts": "https://ci.example.net",
+      "error": "MCP allowed hosts must contain exact hostnames or IP addresses"
+    },
+    {
+      "name": "allowed hosts are checked before the configuration",
+      "toml": "nonsense",
+      "env": null,
+      "files": null,
+      "allowed_hosts": "a,,b",
+      "error": "MCP allowed hosts must contain exact hostnames or IP addresses"
+    },
+    {
+      "name": "allowed hosts",
+      "toml": "[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n\n",
+      "env": null,
+      "files": null,
+      "allowed_hosts": "ci.example.net, 192.0.2.10",
+      "error": ""
+    },
+    {
+      "name": "invalid configuration",
+      "toml": "[viewer]\nhistory_runs = 0\n[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n\n",
+      "env": null,
+      "files": null,
+      "allowed_hosts": "",
+      "error": "history_runs must be from 1 to 100"
+    },
+    {
+      "name": "a base url the provider refuses",
+      "toml": "[[sources]]\nname = \"github\"\nprovider = \"github\"\nbase_url = \"https://github.example.net/a/../b\"\nrepos = [\"acme/app\"]\n",
+      "env": null,
+      "files": null,
+      "allowed_hosts": "",
+      "error": "Unable to configure source provider"
+    },
+    {
+      "name": "a base url with an encoded slash",
+      "toml": "[[sources]]\nname = \"forge\"\nprovider = \"forgejo\"\nbase_url = \"https://forgejo.example.net/a%2Fb\"\nrepos = [\"acme/app\"]\n",
+      "env": null,
+      "files": null,
+      "allowed_hosts": "",
+      "error": "Unable to configure source provider"
+    },
+    {
+      "name": "runner scope with the source token",
+      "toml": "[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\ntoken_env = \"CIVIEW_TEST_TOKEN\"\n[[runners]]\nsource = \"github\"\nscope = \"org:acme\"\n",
+      "env": {
+        "CIVIEW_TEST_TOKEN": "ghp_example"
+      },
+      "files": null,
+      "allowed_hosts": "",
+      "error": ""
+    },
+    {
+      "name": "runner scope token unset",
+      "toml": "[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n\n[[runners]]\nsource = \"github\"\nscope = \"org:acme\"\ntoken_env = \"CIVIEW_TEST_UNSET_TOKEN\"\n",
+      "env": null,
+      "files": null,
+      "allowed_hosts": "",
+      "error": "source \"org:acme\" token environment variable is missing or empty"
+    },
+    {
+      "name": "runner scope token file missing",
+      "toml": "[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n\n[[runners]]\nsource = \"github\"\nscope = \"repo:acme/app\"\ntoken_file = \"{dir}/missing\"\n",
+      "env": null,
+      "files": null,
+      "allowed_hosts": "",
+      "error": "source \"repo:acme/app\" token file is unreadable"
+    },
+    {
+      "name": "runner scope token file",
+      "toml": "[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n\n[[runners]]\nsource = \"github\"\nscope = \"repo:acme/app\"\ntoken_file = \"{dir}/token\"\n",
+      "env": null,
+      "files": {
+        "token": "ghp_runners"
+      },
+      "allowed_hosts": "",
+      "error": ""
+    },
+    {
+      "name": "runner source named in another case",
+      "toml": "[[sources]]\nname = \"github\"\nprovider = \"github\"\nrepos = [\"acme/app\"]\n\n[[runners]]\nsource = \"GitHub\"\nscope = \"org:acme\"\n",
+      "env": null,
+      "files": null,
+      "allowed_hosts": "",
+      "error": "Unable to configure runner scope"
+    }
+  ]
+}

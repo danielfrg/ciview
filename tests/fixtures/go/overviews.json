@@ -1,0 +1,4663 @@
+[
+  {
+    "name": "active inventory and honest sample metrics",
+    "history_runs": 5,
+    "branch": "default",
+    "refresh_seconds": 60,
+    "inventory": {
+      "sources": [
+        {
+          "name": "github",
+          "provider": "github",
+          "state": "partial",
+          "repositories": [
+            "github/12",
+            "loading",
+            "github/12"
+          ],
+          "issues": [
+            {
+              "repository": "acme/private",
+              "kind": "unavailable",
+              "message": "Permission denied"
+            }
+          ],
+          "last_discovery_at": "2026-10-14T14:00:00+02:00"
+        }
+      ]
+    },
+    "snapshots": [
+      {
+        "repository": {
+          "key": "github/12",
+          "source": "github",
+          "provider": "github",
+          "id": "12",
+          "owner": "acme",
+          "name": "app",
+          "full_name": "acme/app",
+          "default_branch": "main",
+          "url": "https://github.example.test/acme/app"
+        },
+        "runs": [
+          {
+            "id": "1",
+            "workflow_id": "wf",
+            "workflow_name": "checks",
+            "title": "",
+            "branch": "main",
+            "event": "",
+            "url": "",
+            "attempt": 0,
+            "state": "success",
+            "terminal": true,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "2026-10-14T13:00:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": 9100,
+            "duration_kind": "execution"
+          },
+          {
+            "id": "2",
+            "workflow_id": "wf",
+            "workflow_name": "checks",
+            "title": "",
+            "branch": "main",
+            "event": "",
+            "url": "",
+            "attempt": 0,
+            "state": "canceled",
+            "terminal": true,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "2026-10-14T14:00:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": null,
+            "duration_kind": ""
+          },
+          {
+            "id": "3",
+            "workflow_id": "wf",
+            "workflow_name": "checks",
+            "title": "",
+            "branch": "main",
+            "event": "",
+            "url": "",
+            "attempt": 0,
+            "state": "failure",
+            "terminal": true,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "2026-10-14T15:00:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": null,
+            "duration_kind": ""
+          },
+          {
+            "id": "4",
+            "workflow_id": "wf",
+            "workflow_name": "checks",
+            "title": "",
+            "branch": "main",
+            "event": "",
+            "url": "",
+            "attempt": 0,
+            "state": "running",
+            "terminal": false,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "2026-10-14T16:00:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": null,
+            "duration_kind": ""
+          },
+          {
+            "id": "5",
+            "workflow_id": "wf",
+            "workflow_name": "checks",
+            "title": "",
+            "branch": "feature",
+            "event": "",
+            "url": "",
+            "attempt": 0,
+            "state": "success",
+            "terminal": true,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "2026-10-14T17:00:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": null,
+            "duration_kind": ""
+          },
+          {
+            "id": "6",
+            "workflow_id": "wf",
+            "workflow_name": "checks",
+            "title": "",
+            "branch": "main",
+            "event": "",
+            "url": "",
+            "attempt": 0,
+            "state": "success",
+            "terminal": true,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "2026-10-14T18:00:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": null,
+            "duration_kind": ""
+          },
+          {
+            "id": "6",
+            "workflow_id": "wf",
+            "workflow_name": "checks",
+            "title": "",
+            "branch": "main",
+            "event": "",
+            "url": "",
+            "attempt": 2,
+            "state": "running",
+            "terminal": false,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "2026-10-14T18:00:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": null,
+            "duration_kind": ""
+          }
+        ],
+        "coverage": {
+          "partial": true,
+          "fetched_runs": 7,
+          "oldest_fetched_at": "2026-10-14T13:00:00Z"
+        },
+        "health": {
+          "state": "stale",
+          "message": "provider unavailable",
+          "last_attempt_at": "2026-10-14T18:40:00Z",
+          "last_success_at": "2026-10-14T17:00:00Z",
+          "retry_at": "2026-10-14T19:40:00Z"
+        },
+        "workflow_names": null,
+        "workflow_files": null,
+        "workflow_files_branch": ""
+      },
+      {
+        "repository": {
+          "key": "removed",
+          "source": "github",
+          "provider": "",
+          "id": "",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "",
+          "url": ""
+        },
+        "runs": [
+          {
+            "id": "old",
+            "workflow_id": "old",
+            "workflow_name": "",
+            "title": "",
+            "branch": "",
+            "event": "",
+            "url": "",
+            "attempt": 0,
+            "state": "",
+            "terminal": false,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "0001-01-01T00:00:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": null,
+            "duration_kind": ""
+          }
+        ],
+        "coverage": {
+          "partial": false,
+          "fetched_runs": 0,
+          "oldest_fetched_at": null
+        },
+        "health": {
+          "state": "",
+          "message": "",
+          "last_attempt_at": "0001-01-01T00:00:00Z",
+          "last_success_at": null,
+          "retry_at": null
+        },
+        "workflow_names": null,
+        "workflow_files": null,
+        "workflow_files_branch": ""
+      }
+    ],
+    "runners": null,
+    "has_runners": false,
+    "overview": {
+      "workflows": [
+        {
+          "file_exists": null,
+          "key": "9:github/122:wf",
+          "repository": {
+            "key": "github/12",
+            "source": "github",
+            "provider": "github",
+            "id": "12",
+            "owner": "acme",
+            "name": "app",
+            "full_name": "acme/app",
+            "default_branch": "main",
+            "url": "https://github.example.test/acme/app"
+          },
+          "workflow_id": "wf",
+          "workflow_url": "",
+          "name": "checks",
+          "branch_scope": "main",
+          "runs": [
+            {
+              "id": "1",
+              "workflow_id": "wf",
+              "workflow_name": "checks",
+              "title": "",
+              "branch": "main",
+              "event": "",
+              "url": "",
+              "attempt": 0,
+              "state": "success",
+              "terminal": true,
+              "raw_status": "",
+              "raw_conclusion": "",
+              "created_at": "2026-10-14T13:00:00Z",
+              "started_at": null,
+              "finished_at": null,
+              "duration_ms": 9100,
+              "duration_kind": "execution"
+            },
+            {
+              "id": "2",
+              "workflow_id": "wf",
+              "workflow_name": "checks",
+              "title": "",
+              "branch": "main",
+              "event": "",
+              "url": "",
+              "attempt": 0,
+              "state": "canceled",
+              "terminal": true,
+              "raw_status": "",
+              "raw_conclusion": "",
+              "created_at": "2026-10-14T14:00:00Z",
+              "started_at": null,
+              "finished_at": null,
+              "duration_ms": null,
+              "duration_kind": ""
+            },
+            {
+              "id": "3",
+              "workflow_id": "wf",
+              "workflow_name": "checks",
+              "title": "",
+              "branch": "main",
+              "event": "",
+              "url": "",
+              "attempt": 0,
+              "state": "failure",
+              "terminal": true,
+              "raw_status": "",
+              "raw_conclusion": "",
+              "created_at": "2026-10-14T15:00:00Z",
+              "started_at": null,
+              "finished_at": null,
+              "duration_ms": null,
+              "duration_kind": ""
+            },
+            {
+              "id": "4",
+              "workflow_id": "wf",
+              "workflow_name": "checks",
+              "title": "",
+              "branch": "main",
+              "event": "",
+              "url": "",
+              "attempt": 0,
+              "state": "running",
+              "terminal": false,
+              "raw_status": "",
+              "raw_conclusion": "",
+              "created_at": "2026-10-14T16:00:00Z",
+              "started_at": null,
+              "finished_at": null,
+              "duration_ms": null,
+              "duration_kind": ""
+            },
+            {
+              "id": "6",
+              "workflow_id": "wf",
+              "workflow_name": "checks",
+              "title": "",
+              "branch": "main",
+              "event": "",
+              "url": "",
+              "attempt": 2,
+              "state": "running",
+              "terminal": false,
+              "raw_status": "",
+              "raw_conclusion": "",
+              "created_at": "2026-10-14T18:00:00Z",
+              "started_at": null,
+              "finished_at": null,
+              "duration_ms": null,
+              "duration_kind": ""
+            }
+          ],
+          "latest_run": {
+            "id": "6",
+            "workflow_id": "wf",
+            "workflow_name": "checks",
+            "title": "",
+            "branch": "main",
+            "event": "",
+            "url": "",
+            "attempt": 2,
+            "state": "running",
+            "terminal": false,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "2026-10-14T18:00:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": null,
+            "duration_kind": ""
+          },
+          "last_completed_duration_ms": null,
+          "duration_kind": "",
+          "success_rate": 0.5,
+          "eligible_runs": 2,
+          "coverage": {
+            "partial": true,
+            "fetched_runs": 7,
+            "oldest_fetched_at": "2026-10-14T13:00:00Z"
+          },
+          "health": {
+            "state": "stale",
+            "message": "provider unavailable",
+            "last_attempt_at": "2026-10-14T18:40:00Z",
+            "last_success_at": "2026-10-14T17:00:00Z",
+            "retry_at": "2026-10-14T19:40:00Z"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "name": "github",
+          "provider": "github",
+          "state": "partial",
+          "repositories": [
+            "github/12",
+            "loading",
+            "github/12"
+          ],
+          "issues": [
+            {
+              "repository": "acme/private",
+              "kind": "unavailable",
+              "message": "Permission denied"
+            },
+            {
+              "repository": "loading",
+              "kind": "loading",
+              "message": "Waiting for initial scan"
+            }
+          ],
+          "last_discovery_at": "2026-10-14T12:00:00Z"
+        }
+      ],
+      "runners": [],
+      "generated_at": "2026-11-20T12:00:00Z",
+      "poll_interval_seconds": 60
+    }
+  },
+  {
+    "name": "same repository name in two sources",
+    "history_runs": 30,
+    "branch": "all",
+    "refresh_seconds": 90,
+    "inventory": {
+      "sources": [
+        {
+          "name": "b",
+          "provider": "",
+          "state": "",
+          "repositories": [
+            "source-b/repo"
+          ],
+          "issues": [],
+          "last_discovery_at": null
+        },
+        {
+          "name": "a",
+          "provider": "",
+          "state": "",
+          "repositories": [
+            "source-a/repo"
+          ],
+          "issues": [],
+          "last_discovery_at": null
+        }
+      ]
+    },
+    "snapshots": [
+      {
+        "repository": {
+          "key": "source-a/repo",
+          "source": "a",
+          "provider": "",
+          "id": "",
+          "owner": "",
+          "name": "",
+          "full_name": "same/app",
+          "default_branch": "main",
+          "url": ""
+        },
+        "runs": [
+          {
+            "id": "1",
+            "workflow_id": "wf",
+            "workflow_name": "build",
+            "title": "",
+            "branch": "main",
+            "event": "",
+            "url": "",
+            "attempt": 0,
+            "state": "skipped",
+            "terminal": true,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "2026-10-14T12:00:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": null,
+            "duration_kind": ""
+          }
+        ],
+        "coverage": {
+          "partial": false,
+          "fetched_runs": 0,
+          "oldest_fetched_at": null
+        },
+        "health": {
+          "state": "",
+          "message": "",
+          "last_attempt_at": "0001-01-01T00:00:00Z",
+          "last_success_at": null,
+          "retry_at": null
+        },
+        "workflow_names": null,
+        "workflow_files": null,
+        "workflow_files_branch": ""
+      },
+      {
+        "repository": {
+          "key": "source-b/repo",
+          "source": "b",
+          "provider": "",
+          "id": "",
+          "owner": "",
+          "name": "",
+          "full_name": "same/app",
+          "default_branch": "main",
+          "url": ""
+        },
+        "runs": [
+          {
+            "id": "1",
+            "workflow_id": "wf",
+            "workflow_name": "build",
+            "title": "",
+            "branch": "main",
+            "event": "",
+            "url": "",
+            "attempt": 0,
+            "state": "skipped",
+            "terminal": true,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "2026-10-14T12:00:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": null,
+            "duration_kind": ""
+          }
+        ],
+        "coverage": {
+          "partial": false,
+          "fetched_runs": 0,
+          "oldest_fetched_at": null
+        },
+        "health": {
+          "state": "",
+          "message": "",
+          "last_attempt_at": "0001-01-01T00:00:00Z",
+          "last_success_at": null,
+          "retry_at": null
+        },
+        "workflow_names": null,
+        "workflow_files": null,
+        "workflow_files_branch": ""
+      }
+    ],
+    "runners": null,
+    "has_runners": false,
+    "overview": {
+      "workflows": [
+        {
+          "file_exists": null,
+          "key": "13:source-a/repo2:wf",
+          "repository": {
+            "key": "source-a/repo",
+            "source": "a",
+            "provider": "",
+            "id": "",
+            "owner": "",
+            "name": "",
+            "full_name": "same/app",
+            "default_branch": "main",
+            "url": ""
+          },
+          "workflow_id": "wf",
+          "workflow_url": "",
+          "name": "build",
+          "branch_scope": "all",
+          "runs": [
+            {
+              "id": "1",
+              "workflow_id": "wf",
+              "workflow_name": "build",
+              "title": "",
+              "branch": "main",
+              "event": "",
+              "url": "",
+              "attempt": 0,
+              "state": "skipped",
+              "terminal": true,
+              "raw_status": "",
+              "raw_conclusion": "",
+              "created_at": "2026-10-14T12:00:00Z",
+              "started_at": null,
+              "finished_at": null,
+              "duration_ms": null,
+              "duration_kind": ""
+            }
+          ],
+          "latest_run": {
+            "id": "1",
+            "workflow_id": "wf",
+            "workflow_name": "build",
+            "title": "",
+            "branch": "main",
+            "event": "",
+            "url": "",
+            "attempt": 0,
+            "state": "skipped",
+            "terminal": true,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "2026-10-14T12:00:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": null,
+            "duration_kind": ""
+          },
+          "last_completed_duration_ms": null,
+          "duration_kind": "",
+          "success_rate": null,
+          "eligible_runs": 0,
+          "coverage": {
+            "partial": false,
+            "fetched_runs": 0,
+            "oldest_fetched_at": null
+          },
+          "health": {
+            "state": "",
+            "message": "",
+            "last_attempt_at": "0001-01-01T00:00:00Z",
+            "last_success_at": null,
+            "retry_at": null
+          }
+        },
+        {
+          "file_exists": null,
+          "key": "13:source-b/repo2:wf",
+          "repository": {
+            "key": "source-b/repo",
+            "source": "b",
+            "provider": "",
+            "id": "",
+            "owner": "",
+            "name": "",
+            "full_name": "same/app",
+            "default_branch": "main",
+            "url": ""
+          },
+          "workflow_id": "wf",
+          "workflow_url": "",
+          "name": "build",
+          "branch_scope": "all",
+          "runs": [
+            {
+              "id": "1",
+              "workflow_id": "wf",
+              "workflow_name": "build",
+              "title": "",
+              "branch": "main",
+              "event": "",
+              "url": "",
+              "attempt": 0,
+              "state": "skipped",
+              "terminal": true,
+              "raw_status": "",
+              "raw_conclusion": "",
+              "created_at": "2026-10-14T12:00:00Z",
+              "started_at": null,
+              "finished_at": null,
+              "duration_ms": null,
+              "duration_kind": ""
+            }
+          ],
+          "latest_run": {
+            "id": "1",
+            "workflow_id": "wf",
+            "workflow_name": "build",
+            "title": "",
+            "branch": "main",
+            "event": "",
+            "url": "",
+            "attempt": 0,
+            "state": "skipped",
+            "terminal": true,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "2026-10-14T12:00:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": null,
+            "duration_kind": ""
+          },
+          "last_completed_duration_ms": null,
+          "duration_kind": "",
+          "success_rate": null,
+          "eligible_runs": 0,
+          "coverage": {
+            "partial": false,
+            "fetched_runs": 0,
+            "oldest_fetched_at": null
+          },
+          "health": {
+            "state": "",
+            "message": "",
+            "last_attempt_at": "0001-01-01T00:00:00Z",
+            "last_success_at": null,
+            "retry_at": null
+          }
+        }
+      ],
+      "sources": [
+        {
+          "name": "b",
+          "provider": "",
+          "state": "",
+          "repositories": [
+            "source-b/repo"
+          ],
+          "issues": [],
+          "last_discovery_at": null
+        },
+        {
+          "name": "a",
+          "provider": "",
+          "state": "",
+          "repositories": [
+            "source-a/repo"
+          ],
+          "issues": [],
+          "last_discovery_at": null
+        }
+      ],
+      "runners": [],
+      "generated_at": "2026-11-20T12:00:00Z",
+      "poll_interval_seconds": 90
+    }
+  },
+  {
+    "name": "workflow url uses the newest known in its group",
+    "history_runs": 3,
+    "branch": "all",
+    "refresh_seconds": 60,
+    "inventory": {
+      "sources": [
+        {
+          "name": "github",
+          "provider": "github",
+          "state": "healthy",
+          "repositories": [
+            "github/12"
+          ],
+          "issues": [],
+          "last_discovery_at": null
+        }
+      ]
+    },
+    "snapshots": [
+      {
+        "repository": {
+          "key": "github/12",
+          "source": "github",
+          "provider": "github",
+          "id": "12",
+          "owner": "acme",
+          "name": "app",
+          "full_name": "acme/app",
+          "default_branch": "main",
+          "url": "https://github.example.test/acme/app"
+        },
+        "runs": [
+          {
+            "id": "old",
+            "workflow_id": "checks",
+            "workflow_name": "",
+            "workflow_url": "https://github.example.test/acme/app/actions/workflows/old.yml",
+            "title": "",
+            "branch": "",
+            "event": "",
+            "url": "",
+            "attempt": 0,
+            "state": "",
+            "terminal": false,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "2026-10-14T12:00:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": null,
+            "duration_kind": ""
+          },
+          {
+            "id": "known",
+            "workflow_id": "checks",
+            "workflow_name": "",
+            "workflow_url": "https://github.example.test/acme/app/actions/workflows/check.yml",
+            "title": "",
+            "branch": "",
+            "event": "",
+            "url": "",
+            "attempt": 0,
+            "state": "",
+            "terminal": false,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "2026-10-14T12:01:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": null,
+            "duration_kind": ""
+          },
+          {
+            "id": "latest",
+            "workflow_id": "checks",
+            "workflow_name": "",
+            "title": "",
+            "branch": "",
+            "event": "",
+            "url": "https://github.example.test/acme/app/actions/runs/9",
+            "attempt": 0,
+            "state": "",
+            "terminal": false,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "2026-10-14T12:02:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": null,
+            "duration_kind": ""
+          },
+          {
+            "id": "other",
+            "workflow_id": "other",
+            "workflow_name": "Zeta",
+            "workflow_url": "https://github.example.test/acme/app/actions/workflows/other.yml",
+            "title": "",
+            "branch": "",
+            "event": "",
+            "url": "",
+            "attempt": 0,
+            "state": "",
+            "terminal": false,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "2026-10-14T12:03:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": null,
+            "duration_kind": ""
+          },
+          {
+            "id": "unknown",
+            "workflow_id": "unknown",
+            "workflow_name": "",
+            "title": "",
+            "branch": "",
+            "event": "",
+            "url": "https://github.example.test/acme/app/actions/runs/10",
+            "attempt": 0,
+            "state": "",
+            "terminal": false,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "2026-10-14T12:04:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": null,
+            "duration_kind": ""
+          },
+          {
+            "id": "b",
+            "workflow_id": "ties",
+            "workflow_name": "",
+            "title": "",
+            "branch": "",
+            "event": "",
+            "url": "",
+            "attempt": 0,
+            "state": "skipped",
+            "terminal": true,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "2026-10-14T12:05:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": null,
+            "duration_kind": ""
+          },
+          {
+            "id": "a",
+            "workflow_id": "ties",
+            "workflow_name": "",
+            "title": "",
+            "branch": "",
+            "event": "",
+            "url": "",
+            "attempt": 0,
+            "state": "neutral",
+            "terminal": true,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "2026-10-14T12:05:00Z",
+            "started_at": "2026-10-14T14:05:00+02:00",
+            "finished_at": "2026-10-14T12:06:00Z",
+            "duration_ms": null,
+            "duration_kind": ""
+          }
+        ],
+        "coverage": {
+          "partial": false,
+          "fetched_runs": 0,
+          "oldest_fetched_at": null
+        },
+        "health": {
+          "state": "healthy",
+          "message": "",
+          "last_attempt_at": "2026-10-14T18:40:00Z",
+          "last_success_at": "2026-10-14T18:40:00Z",
+          "retry_at": null
+        },
+        "workflow_names": null,
+        "workflow_files": null,
+        "workflow_files_branch": ""
+      }
+    ],
+    "runners": null,
+    "has_runners": false,
+    "overview": {
+      "workflows": [
+        {
+          "file_exists": null,
+          "key": "9:github/125:other",
+          "repository": {
+            "key": "github/12",
+            "source": "github",
+            "provider": "github",
+            "id": "12",
+            "owner": "acme",
+            "name": "app",
+            "full_name": "acme/app",
+            "default_branch": "main",
+            "url": "https://github.example.test/acme/app"
+          },
+          "workflow_id": "other",
+          "workflow_url": "https://github.example.test/acme/app/actions/workflows/other.yml",
+          "name": "Zeta",
+          "branch_scope": "all",
+          "runs": [
+            {
+              "id": "other",
+              "workflow_id": "other",
+              "workflow_name": "Zeta",
+              "workflow_url": "https://github.example.test/acme/app/actions/workflows/other.yml",
+              "title": "",
+              "branch": "",
+              "event": "",
+              "url": "",
+              "attempt": 0,
+              "state": "",
+              "terminal": false,
+              "raw_status": "",
+              "raw_conclusion": "",
+              "created_at": "2026-10-14T12:03:00Z",
+              "started_at": null,
+              "finished_at": null,
+              "duration_ms": null,
+              "duration_kind": ""
+            }
+          ],
+          "latest_run": {
+            "id": "other",
+            "workflow_id": "other",
+            "workflow_name": "Zeta",
+            "workflow_url": "https://github.example.test/acme/app/actions/workflows/other.yml",
+            "title": "",
+            "branch": "",
+            "event": "",
+            "url": "",
+            "attempt": 0,
+            "state": "",
+            "terminal": false,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "2026-10-14T12:03:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": null,
+            "duration_kind": ""
+          },
+          "last_completed_duration_ms": null,
+          "duration_kind": "",
+          "success_rate": null,
+          "eligible_runs": 0,
+          "coverage": {
+            "partial": false,
+            "fetched_runs": 0,
+            "oldest_fetched_at": null
+          },
+          "health": {
+            "state": "healthy",
+            "message": "",
+            "last_attempt_at": "2026-10-14T18:40:00Z",
+            "last_success_at": "2026-10-14T18:40:00Z",
+            "retry_at": null
+          }
+        },
+        {
+          "file_exists": null,
+          "key": "9:github/126:checks",
+          "repository": {
+            "key": "github/12",
+            "source": "github",
+            "provider": "github",
+            "id": "12",
+            "owner": "acme",
+            "name": "app",
+            "full_name": "acme/app",
+            "default_branch": "main",
+            "url": "https://github.example.test/acme/app"
+          },
+          "workflow_id": "checks",
+          "workflow_url": "https://github.example.test/acme/app/actions/workflows/check.yml",
+          "name": "checks",
+          "branch_scope": "all",
+          "runs": [
+            {
+              "id": "old",
+              "workflow_id": "checks",
+              "workflow_name": "",
+              "workflow_url": "https://github.example.test/acme/app/actions/workflows/old.yml",
+              "title": "",
+              "branch": "",
+              "event": "",
+              "url": "",
+              "attempt": 0,
+              "state": "",
+              "terminal": false,
+              "raw_status": "",
+              "raw_conclusion": "",
+              "created_at": "2026-10-14T12:00:00Z",
+              "started_at": null,
+              "finished_at": null,
+              "duration_ms": null,
+              "duration_kind": ""
+            },
+            {
+              "id": "known",
+              "workflow_id": "checks",
+              "workflow_name": "",
+              "workflow_url": "https://github.example.test/acme/app/actions/workflows/check.yml",
+              "title": "",
+              "branch": "",
+              "event": "",
+              "url": "",
+              "attempt": 0,
+              "state": "",
+              "terminal": false,
+              "raw_status": "",
+              "raw_conclusion": "",
+              "created_at": "2026-10-14T12:01:00Z",
+              "started_at": null,
+              "finished_at": null,
+              "duration_ms": null,
+              "duration_kind": ""
+            },
+            {
+              "id": "latest",
+              "workflow_id": "checks",
+              "workflow_name": "",
+              "title": "",
+              "branch": "",
+              "event": "",
+              "url": "https://github.example.test/acme/app/actions/runs/9",
+              "attempt": 0,
+              "state": "",
+              "terminal": false,
+              "raw_status": "",
+              "raw_conclusion": "",
+              "created_at": "2026-10-14T12:02:00Z",
+              "started_at": null,
+              "finished_at": null,
+              "duration_ms": null,
+              "duration_kind": ""
+            }
+          ],
+          "latest_run": {
+            "id": "latest",
+            "workflow_id": "checks",
+            "workflow_name": "",
+            "title": "",
+            "branch": "",
+            "event": "",
+            "url": "https://github.example.test/acme/app/actions/runs/9",
+            "attempt": 0,
+            "state": "",
+            "terminal": false,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "2026-10-14T12:02:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": null,
+            "duration_kind": ""
+          },
+          "last_completed_duration_ms": null,
+          "duration_kind": "",
+          "success_rate": null,
+          "eligible_runs": 0,
+          "coverage": {
+            "partial": false,
+            "fetched_runs": 0,
+            "oldest_fetched_at": null
+          },
+          "health": {
+            "state": "healthy",
+            "message": "",
+            "last_attempt_at": "2026-10-14T18:40:00Z",
+            "last_success_at": "2026-10-14T18:40:00Z",
+            "retry_at": null
+          }
+        },
+        {
+          "file_exists": null,
+          "key": "9:github/124:ties",
+          "repository": {
+            "key": "github/12",
+            "source": "github",
+            "provider": "github",
+            "id": "12",
+            "owner": "acme",
+            "name": "app",
+            "full_name": "acme/app",
+            "default_branch": "main",
+            "url": "https://github.example.test/acme/app"
+          },
+          "workflow_id": "ties",
+          "workflow_url": "",
+          "name": "ties",
+          "branch_scope": "all",
+          "runs": [
+            {
+              "id": "a",
+              "workflow_id": "ties",
+              "workflow_name": "",
+              "title": "",
+              "branch": "",
+              "event": "",
+              "url": "",
+              "attempt": 0,
+              "state": "neutral",
+              "terminal": true,
+              "raw_status": "",
+              "raw_conclusion": "",
+              "created_at": "2026-10-14T12:05:00Z",
+              "started_at": "2026-10-14T12:05:00Z",
+              "finished_at": "2026-10-14T12:06:00Z",
+              "duration_ms": null,
+              "duration_kind": ""
+            },
+            {
+              "id": "b",
+              "workflow_id": "ties",
+              "workflow_name": "",
+              "title": "",
+              "branch": "",
+              "event": "",
+              "url": "",
+              "attempt": 0,
+              "state": "skipped",
+              "terminal": true,
+              "raw_status": "",
+              "raw_conclusion": "",
+              "created_at": "2026-10-14T12:05:00Z",
+              "started_at": null,
+              "finished_at": null,
+              "duration_ms": null,
+              "duration_kind": ""
+            }
+          ],
+          "latest_run": {
+            "id": "b",
+            "workflow_id": "ties",
+            "workflow_name": "",
+            "title": "",
+            "branch": "",
+            "event": "",
+            "url": "",
+            "attempt": 0,
+            "state": "skipped",
+            "terminal": true,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "2026-10-14T12:05:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": null,
+            "duration_kind": ""
+          },
+          "last_completed_duration_ms": null,
+          "duration_kind": "",
+          "success_rate": null,
+          "eligible_runs": 0,
+          "coverage": {
+            "partial": false,
+            "fetched_runs": 0,
+            "oldest_fetched_at": null
+          },
+          "health": {
+            "state": "healthy",
+            "message": "",
+            "last_attempt_at": "2026-10-14T18:40:00Z",
+            "last_success_at": "2026-10-14T18:40:00Z",
+            "retry_at": null
+          }
+        },
+        {
+          "file_exists": null,
+          "key": "9:github/127:unknown",
+          "repository": {
+            "key": "github/12",
+            "source": "github",
+            "provider": "github",
+            "id": "12",
+            "owner": "acme",
+            "name": "app",
+            "full_name": "acme/app",
+            "default_branch": "main",
+            "url": "https://github.example.test/acme/app"
+          },
+          "workflow_id": "unknown",
+          "workflow_url": "",
+          "name": "unknown",
+          "branch_scope": "all",
+          "runs": [
+            {
+              "id": "unknown",
+              "workflow_id": "unknown",
+              "workflow_name": "",
+              "title": "",
+              "branch": "",
+              "event": "",
+              "url": "https://github.example.test/acme/app/actions/runs/10",
+              "attempt": 0,
+              "state": "",
+              "terminal": false,
+              "raw_status": "",
+              "raw_conclusion": "",
+              "created_at": "2026-10-14T12:04:00Z",
+              "started_at": null,
+              "finished_at": null,
+              "duration_ms": null,
+              "duration_kind": ""
+            }
+          ],
+          "latest_run": {
+            "id": "unknown",
+            "workflow_id": "unknown",
+            "workflow_name": "",
+            "title": "",
+            "branch": "",
+            "event": "",
+            "url": "https://github.example.test/acme/app/actions/runs/10",
+            "attempt": 0,
+            "state": "",
+            "terminal": false,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "2026-10-14T12:04:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": null,
+            "duration_kind": ""
+          },
+          "last_completed_duration_ms": null,
+          "duration_kind": "",
+          "success_rate": null,
+          "eligible_runs": 0,
+          "coverage": {
+            "partial": false,
+            "fetched_runs": 0,
+            "oldest_fetched_at": null
+          },
+          "health": {
+            "state": "healthy",
+            "message": "",
+            "last_attempt_at": "2026-10-14T18:40:00Z",
+            "last_success_at": "2026-10-14T18:40:00Z",
+            "retry_at": null
+          }
+        }
+      ],
+      "sources": [
+        {
+          "name": "github",
+          "provider": "github",
+          "state": "healthy",
+          "repositories": [
+            "github/12"
+          ],
+          "issues": [],
+          "last_discovery_at": null
+        }
+      ],
+      "runners": [],
+      "generated_at": "2026-11-20T12:00:00Z",
+      "poll_interval_seconds": 60
+    }
+  },
+  {
+    "name": "no history limit",
+    "history_runs": 0,
+    "branch": "all",
+    "refresh_seconds": 1,
+    "inventory": {
+      "sources": [
+        {
+          "name": "github",
+          "provider": "github",
+          "state": "healthy",
+          "repositories": [
+            "github/12"
+          ],
+          "issues": [],
+          "last_discovery_at": null
+        }
+      ]
+    },
+    "snapshots": [
+      {
+        "repository": {
+          "key": "github/12",
+          "source": "github",
+          "provider": "github",
+          "id": "12",
+          "owner": "acme",
+          "name": "app",
+          "full_name": "acme/app",
+          "default_branch": "main",
+          "url": "https://github.example.test/acme/app"
+        },
+        "runs": [
+          {
+            "id": "1",
+            "workflow_id": "wf",
+            "workflow_name": "checks",
+            "title": "",
+            "branch": "main",
+            "event": "",
+            "url": "",
+            "attempt": 0,
+            "state": "success",
+            "terminal": true,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "2026-10-14T13:00:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": 9100,
+            "duration_kind": "execution"
+          },
+          {
+            "id": "2",
+            "workflow_id": "wf",
+            "workflow_name": "checks",
+            "title": "",
+            "branch": "main",
+            "event": "",
+            "url": "",
+            "attempt": 0,
+            "state": "canceled",
+            "terminal": true,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "2026-10-14T14:00:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": null,
+            "duration_kind": ""
+          },
+          {
+            "id": "3",
+            "workflow_id": "wf",
+            "workflow_name": "checks",
+            "title": "",
+            "branch": "main",
+            "event": "",
+            "url": "",
+            "attempt": 0,
+            "state": "failure",
+            "terminal": true,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "2026-10-14T15:00:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": null,
+            "duration_kind": ""
+          },
+          {
+            "id": "4",
+            "workflow_id": "wf",
+            "workflow_name": "checks",
+            "title": "",
+            "branch": "main",
+            "event": "",
+            "url": "",
+            "attempt": 0,
+            "state": "running",
+            "terminal": false,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "2026-10-14T16:00:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": null,
+            "duration_kind": ""
+          },
+          {
+            "id": "5",
+            "workflow_id": "wf",
+            "workflow_name": "checks",
+            "title": "",
+            "branch": "feature",
+            "event": "",
+            "url": "",
+            "attempt": 0,
+            "state": "success",
+            "terminal": true,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "2026-10-14T17:00:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": null,
+            "duration_kind": ""
+          },
+          {
+            "id": "6",
+            "workflow_id": "wf",
+            "workflow_name": "checks",
+            "title": "",
+            "branch": "main",
+            "event": "",
+            "url": "",
+            "attempt": 0,
+            "state": "success",
+            "terminal": true,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "2026-10-14T18:00:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": null,
+            "duration_kind": ""
+          },
+          {
+            "id": "6",
+            "workflow_id": "wf",
+            "workflow_name": "checks",
+            "title": "",
+            "branch": "main",
+            "event": "",
+            "url": "",
+            "attempt": 2,
+            "state": "running",
+            "terminal": false,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "2026-10-14T18:00:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": null,
+            "duration_kind": ""
+          }
+        ],
+        "coverage": {
+          "partial": false,
+          "fetched_runs": 0,
+          "oldest_fetched_at": null
+        },
+        "health": {
+          "state": "healthy",
+          "message": "",
+          "last_attempt_at": "2026-10-14T18:40:00Z",
+          "last_success_at": "2026-10-14T18:40:00Z",
+          "retry_at": null
+        },
+        "workflow_names": null,
+        "workflow_files": null,
+        "workflow_files_branch": ""
+      }
+    ],
+    "runners": null,
+    "has_runners": false,
+    "overview": {
+      "workflows": [
+        {
+          "file_exists": null,
+          "key": "9:github/122:wf",
+          "repository": {
+            "key": "github/12",
+            "source": "github",
+            "provider": "github",
+            "id": "12",
+            "owner": "acme",
+            "name": "app",
+            "full_name": "acme/app",
+            "default_branch": "main",
+            "url": "https://github.example.test/acme/app"
+          },
+          "workflow_id": "wf",
+          "workflow_url": "",
+          "name": "checks",
+          "branch_scope": "all",
+          "runs": [
+            {
+              "id": "1",
+              "workflow_id": "wf",
+              "workflow_name": "checks",
+              "title": "",
+              "branch": "main",
+              "event": "",
+              "url": "",
+              "attempt": 0,
+              "state": "success",
+              "terminal": true,
+              "raw_status": "",
+              "raw_conclusion": "",
+              "created_at": "2026-10-14T13:00:00Z",
+              "started_at": null,
+              "finished_at": null,
+              "duration_ms": 9100,
+              "duration_kind": "execution"
+            },
+            {
+              "id": "2",
+              "workflow_id": "wf",
+              "workflow_name": "checks",
+              "title": "",
+              "branch": "main",
+              "event": "",
+              "url": "",
+              "attempt": 0,
+              "state": "canceled",
+              "terminal": true,
+              "raw_status": "",
+              "raw_conclusion": "",
+              "created_at": "2026-10-14T14:00:00Z",
+              "started_at": null,
+              "finished_at": null,
+              "duration_ms": null,
+              "duration_kind": ""
+            },
+            {
+              "id": "3",
+              "workflow_id": "wf",
+              "workflow_name": "checks",
+              "title": "",
+              "branch": "main",
+              "event": "",
+              "url": "",
+              "attempt": 0,
+              "state": "failure",
+              "terminal": true,
+              "raw_status": "",
+              "raw_conclusion": "",
+              "created_at": "2026-10-14T15:00:00Z",
+              "started_at": null,
+              "finished_at": null,
+              "duration_ms": null,
+              "duration_kind": ""
+            },
+            {
+              "id": "4",
+              "workflow_id": "wf",
+              "workflow_name": "checks",
+              "title": "",
+              "branch": "main",
+              "event": "",
+              "url": "",
+              "attempt": 0,
+              "state": "running",
+              "terminal": false,
+              "raw_status": "",
+              "raw_conclusion": "",
+              "created_at": "2026-10-14T16:00:00Z",
+              "started_at": null,
+              "finished_at": null,
+              "duration_ms": null,
+              "duration_kind": ""
+            },
+            {
+              "id": "5",
+              "workflow_id": "wf",
+              "workflow_name": "checks",
+              "title": "",
+              "branch": "feature",
+              "event": "",
+              "url": "",
+              "attempt": 0,
+              "state": "success",
+              "terminal": true,
+              "raw_status": "",
+              "raw_conclusion": "",
+              "created_at": "2026-10-14T17:00:00Z",
+              "started_at": null,
+              "finished_at": null,
+              "duration_ms": null,
+              "duration_kind": ""
+            },
+            {
+              "id": "6",
+              "workflow_id": "wf",
+              "workflow_name": "checks",
+              "title": "",
+              "branch": "main",
+              "event": "",
+              "url": "",
+              "attempt": 2,
+              "state": "running",
+              "terminal": false,
+              "raw_status": "",
+              "raw_conclusion": "",
+              "created_at": "2026-10-14T18:00:00Z",
+              "started_at": null,
+              "finished_at": null,
+              "duration_ms": null,
+              "duration_kind": ""
+            }
+          ],
+          "latest_run": {
+            "id": "6",
+            "workflow_id": "wf",
+            "workflow_name": "checks",
+            "title": "",
+            "branch": "main",
+            "event": "",
+            "url": "",
+            "attempt": 2,
+            "state": "running",
+            "terminal": false,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "2026-10-14T18:00:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": null,
+            "duration_kind": ""
+          },
+          "last_completed_duration_ms": null,
+          "duration_kind": "",
+          "success_rate": 0.6666666666666666,
+          "eligible_runs": 3,
+          "coverage": {
+            "partial": false,
+            "fetched_runs": 0,
+            "oldest_fetched_at": null
+          },
+          "health": {
+            "state": "healthy",
+            "message": "",
+            "last_attempt_at": "2026-10-14T18:40:00Z",
+            "last_success_at": "2026-10-14T18:40:00Z",
+            "retry_at": null
+          }
+        }
+      ],
+      "sources": [
+        {
+          "name": "github",
+          "provider": "github",
+          "state": "healthy",
+          "repositories": [
+            "github/12"
+          ],
+          "issues": [],
+          "last_discovery_at": null
+        }
+      ],
+      "runners": [],
+      "generated_at": "2026-11-20T12:00:00Z",
+      "poll_interval_seconds": 1
+    }
+  },
+  {
+    "name": "forgejo titles on the default branch",
+    "history_runs": 30,
+    "branch": "default",
+    "refresh_seconds": 60,
+    "inventory": {
+      "sources": [
+        {
+          "name": "forge",
+          "provider": "forgejo",
+          "state": "",
+          "repositories": [
+            "forge/repo"
+          ],
+          "issues": [],
+          "last_discovery_at": null
+        }
+      ]
+    },
+    "snapshots": [
+      {
+        "repository": {
+          "key": "forge/repo",
+          "source": "forge",
+          "provider": "forgejo",
+          "id": "3",
+          "owner": "org",
+          "name": "site",
+          "full_name": "org/site",
+          "default_branch": "main",
+          "url": ""
+        },
+        "runs": [
+          {
+            "id": "1",
+            "workflow_id": "docker.yml",
+            "workflow_name": "docker.yml",
+            "workflow_file": "docker.yml",
+            "title": "",
+            "branch": "main",
+            "event": "",
+            "url": "http://forgejo.example.test/org/site/actions/runs/1",
+            "attempt": 0,
+            "state": "success",
+            "terminal": true,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "0001-01-01T00:00:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": null,
+            "duration_kind": ""
+          },
+          {
+            "id": "2",
+            "workflow_id": "other.yml",
+            "workflow_name": "other.yml",
+            "workflow_file": "other.yml",
+            "title": "",
+            "branch": "main",
+            "event": "",
+            "url": "http://forgejo.example.test/org/site/actions/runs/1",
+            "attempt": 0,
+            "state": "success",
+            "terminal": true,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "0001-01-01T00:00:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": null,
+            "duration_kind": ""
+          },
+          {
+            "id": "3",
+            "workflow_id": "removed.yml",
+            "workflow_name": "removed.yml",
+            "workflow_file": "removed.yml",
+            "title": "",
+            "branch": "main",
+            "event": "",
+            "url": "http://forgejo.example.test/org/site/actions/runs/1",
+            "attempt": 0,
+            "state": "success",
+            "terminal": true,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "0001-01-01T00:00:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": null,
+            "duration_kind": ""
+          }
+        ],
+        "coverage": {
+          "partial": false,
+          "fetched_runs": 0,
+          "oldest_fetched_at": null
+        },
+        "health": {
+          "state": "",
+          "message": "",
+          "last_attempt_at": "0001-01-01T00:00:00Z",
+          "last_success_at": null,
+          "retry_at": null
+        },
+        "workflow_names": {
+          "docker.yml": "Docker",
+          "other.yml": "Docker"
+        },
+        "workflow_files": [
+          "docker.yml",
+          "other.yml"
+        ],
+        "workflow_files_branch": "main"
+      }
+    ],
+    "runners": null,
+    "has_runners": false,
+    "overview": {
+      "workflows": [
+        {
+          "file_exists": true,
+          "key": "10:forge/repo10:docker.yml",
+          "repository": {
+            "key": "forge/repo",
+            "source": "forge",
+            "provider": "forgejo",
+            "id": "3",
+            "owner": "org",
+            "name": "site",
+            "full_name": "org/site",
+            "default_branch": "main",
+            "url": ""
+          },
+          "workflow_id": "docker.yml",
+          "workflow_url": "",
+          "name": "Docker",
+          "branch_scope": "main",
+          "runs": [
+            {
+              "id": "1",
+              "workflow_id": "docker.yml",
+              "workflow_name": "docker.yml",
+              "workflow_file": "docker.yml",
+              "title": "",
+              "branch": "main",
+              "event": "",
+              "url": "http://forgejo.example.test/org/site/actions/runs/1",
+              "attempt": 0,
+              "state": "success",
+              "terminal": true,
+              "raw_status": "",
+              "raw_conclusion": "",
+              "created_at": "0001-01-01T00:00:00Z",
+              "started_at": null,
+              "finished_at": null,
+              "duration_ms": null,
+              "duration_kind": ""
+            }
+          ],
+          "latest_run": {
+            "id": "1",
+            "workflow_id": "docker.yml",
+            "workflow_name": "docker.yml",
+            "workflow_file": "docker.yml",
+            "title": "",
+            "branch": "main",
+            "event": "",
+            "url": "http://forgejo.example.test/org/site/actions/runs/1",
+            "attempt": 0,
+            "state": "success",
+            "terminal": true,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "0001-01-01T00:00:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": null,
+            "duration_kind": ""
+          },
+          "last_completed_duration_ms": null,
+          "duration_kind": "",
+          "success_rate": 1,
+          "eligible_runs": 1,
+          "coverage": {
+            "partial": false,
+            "fetched_runs": 0,
+            "oldest_fetched_at": null
+          },
+          "health": {
+            "state": "",
+            "message": "",
+            "last_attempt_at": "0001-01-01T00:00:00Z",
+            "last_success_at": null,
+            "retry_at": null
+          }
+        },
+        {
+          "file_exists": true,
+          "key": "10:forge/repo9:other.yml",
+          "repository": {
+            "key": "forge/repo",
+            "source": "forge",
+            "provider": "forgejo",
+            "id": "3",
+            "owner": "org",
+            "name": "site",
+            "full_name": "org/site",
+            "default_branch": "main",
+            "url": ""
+          },
+          "workflow_id": "other.yml",
+          "workflow_url": "",
+          "name": "Docker",
+          "branch_scope": "main",
+          "runs": [
+            {
+              "id": "2",
+              "workflow_id": "other.yml",
+              "workflow_name": "other.yml",
+              "workflow_file": "other.yml",
+              "title": "",
+              "branch": "main",
+              "event": "",
+              "url": "http://forgejo.example.test/org/site/actions/runs/1",
+              "attempt": 0,
+              "state": "success",
+              "terminal": true,
+              "raw_status": "",
+              "raw_conclusion": "",
+              "created_at": "0001-01-01T00:00:00Z",
+              "started_at": null,
+              "finished_at": null,
+              "duration_ms": null,
+              "duration_kind": ""
+            }
+          ],
+          "latest_run": {
+            "id": "2",
+            "workflow_id": "other.yml",
+            "workflow_name": "other.yml",
+            "workflow_file": "other.yml",
+            "title": "",
+            "branch": "main",
+            "event": "",
+            "url": "http://forgejo.example.test/org/site/actions/runs/1",
+            "attempt": 0,
+            "state": "success",
+            "terminal": true,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "0001-01-01T00:00:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": null,
+            "duration_kind": ""
+          },
+          "last_completed_duration_ms": null,
+          "duration_kind": "",
+          "success_rate": 1,
+          "eligible_runs": 1,
+          "coverage": {
+            "partial": false,
+            "fetched_runs": 0,
+            "oldest_fetched_at": null
+          },
+          "health": {
+            "state": "",
+            "message": "",
+            "last_attempt_at": "0001-01-01T00:00:00Z",
+            "last_success_at": null,
+            "retry_at": null
+          }
+        },
+        {
+          "file_exists": false,
+          "key": "10:forge/repo11:removed.yml",
+          "repository": {
+            "key": "forge/repo",
+            "source": "forge",
+            "provider": "forgejo",
+            "id": "3",
+            "owner": "org",
+            "name": "site",
+            "full_name": "org/site",
+            "default_branch": "main",
+            "url": ""
+          },
+          "workflow_id": "removed.yml",
+          "workflow_url": "",
+          "name": "removed.yml",
+          "branch_scope": "main",
+          "runs": [
+            {
+              "id": "3",
+              "workflow_id": "removed.yml",
+              "workflow_name": "removed.yml",
+              "workflow_file": "removed.yml",
+              "title": "",
+              "branch": "main",
+              "event": "",
+              "url": "http://forgejo.example.test/org/site/actions/runs/1",
+              "attempt": 0,
+              "state": "success",
+              "terminal": true,
+              "raw_status": "",
+              "raw_conclusion": "",
+              "created_at": "0001-01-01T00:00:00Z",
+              "started_at": null,
+              "finished_at": null,
+              "duration_ms": null,
+              "duration_kind": ""
+            }
+          ],
+          "latest_run": {
+            "id": "3",
+            "workflow_id": "removed.yml",
+            "workflow_name": "removed.yml",
+            "workflow_file": "removed.yml",
+            "title": "",
+            "branch": "main",
+            "event": "",
+            "url": "http://forgejo.example.test/org/site/actions/runs/1",
+            "attempt": 0,
+            "state": "success",
+            "terminal": true,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "0001-01-01T00:00:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": null,
+            "duration_kind": ""
+          },
+          "last_completed_duration_ms": null,
+          "duration_kind": "",
+          "success_rate": 1,
+          "eligible_runs": 1,
+          "coverage": {
+            "partial": false,
+            "fetched_runs": 0,
+            "oldest_fetched_at": null
+          },
+          "health": {
+            "state": "",
+            "message": "",
+            "last_attempt_at": "0001-01-01T00:00:00Z",
+            "last_success_at": null,
+            "retry_at": null
+          }
+        }
+      ],
+      "sources": [
+        {
+          "name": "forge",
+          "provider": "forgejo",
+          "state": "",
+          "repositories": [
+            "forge/repo"
+          ],
+          "issues": [],
+          "last_discovery_at": null
+        }
+      ],
+      "runners": [],
+      "generated_at": "2026-11-20T12:00:00Z",
+      "poll_interval_seconds": 60
+    }
+  },
+  {
+    "name": "forgejo titles on another branch",
+    "history_runs": 30,
+    "branch": "release",
+    "refresh_seconds": 60,
+    "inventory": {
+      "sources": [
+        {
+          "name": "forge",
+          "provider": "forgejo",
+          "state": "",
+          "repositories": [
+            "forge/repo"
+          ],
+          "issues": [],
+          "last_discovery_at": null
+        }
+      ]
+    },
+    "snapshots": [
+      {
+        "repository": {
+          "key": "forge/repo",
+          "source": "forge",
+          "provider": "forgejo",
+          "id": "3",
+          "owner": "org",
+          "name": "site",
+          "full_name": "org/site",
+          "default_branch": "main",
+          "url": ""
+        },
+        "runs": [
+          {
+            "id": "1",
+            "workflow_id": "docker.yml",
+            "workflow_name": "docker.yml",
+            "workflow_file": "docker.yml",
+            "title": "",
+            "branch": "main",
+            "event": "",
+            "url": "http://forgejo.example.test/org/site/actions/runs/1",
+            "attempt": 0,
+            "state": "success",
+            "terminal": true,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "0001-01-01T00:00:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": null,
+            "duration_kind": ""
+          },
+          {
+            "id": "2",
+            "workflow_id": "other.yml",
+            "workflow_name": "other.yml",
+            "workflow_file": "other.yml",
+            "title": "",
+            "branch": "main",
+            "event": "",
+            "url": "http://forgejo.example.test/org/site/actions/runs/1",
+            "attempt": 0,
+            "state": "success",
+            "terminal": true,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "0001-01-01T00:00:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": null,
+            "duration_kind": ""
+          },
+          {
+            "id": "3",
+            "workflow_id": "removed.yml",
+            "workflow_name": "removed.yml",
+            "workflow_file": "removed.yml",
+            "title": "",
+            "branch": "main",
+            "event": "",
+            "url": "http://forgejo.example.test/org/site/actions/runs/1",
+            "attempt": 0,
+            "state": "success",
+            "terminal": true,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "0001-01-01T00:00:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": null,
+            "duration_kind": ""
+          }
+        ],
+        "coverage": {
+          "partial": false,
+          "fetched_runs": 0,
+          "oldest_fetched_at": null
+        },
+        "health": {
+          "state": "",
+          "message": "",
+          "last_attempt_at": "0001-01-01T00:00:00Z",
+          "last_success_at": null,
+          "retry_at": null
+        },
+        "workflow_names": {
+          "docker.yml": "Docker",
+          "other.yml": "Docker"
+        },
+        "workflow_files": [
+          "docker.yml",
+          "other.yml"
+        ],
+        "workflow_files_branch": "main"
+      }
+    ],
+    "runners": null,
+    "has_runners": false,
+    "overview": {
+      "workflows": [],
+      "sources": [
+        {
+          "name": "forge",
+          "provider": "forgejo",
+          "state": "",
+          "repositories": [
+            "forge/repo"
+          ],
+          "issues": [],
+          "last_discovery_at": null
+        }
+      ],
+      "runners": [],
+      "generated_at": "2026-11-20T12:00:00Z",
+      "poll_interval_seconds": 60
+    }
+  },
+  {
+    "name": "forgejo titles on all branches",
+    "history_runs": 30,
+    "branch": "all",
+    "refresh_seconds": 60,
+    "inventory": {
+      "sources": [
+        {
+          "name": "forge",
+          "provider": "forgejo",
+          "state": "",
+          "repositories": [
+            "forge/repo"
+          ],
+          "issues": [],
+          "last_discovery_at": null
+        }
+      ]
+    },
+    "snapshots": [
+      {
+        "repository": {
+          "key": "forge/repo",
+          "source": "forge",
+          "provider": "forgejo",
+          "id": "3",
+          "owner": "org",
+          "name": "site",
+          "full_name": "org/site",
+          "default_branch": "main",
+          "url": ""
+        },
+        "runs": [
+          {
+            "id": "1",
+            "workflow_id": "docker.yml",
+            "workflow_name": "docker.yml",
+            "workflow_file": "docker.yml",
+            "title": "",
+            "branch": "main",
+            "event": "",
+            "url": "http://forgejo.example.test/org/site/actions/runs/1",
+            "attempt": 0,
+            "state": "success",
+            "terminal": true,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "0001-01-01T00:00:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": null,
+            "duration_kind": ""
+          },
+          {
+            "id": "2",
+            "workflow_id": "other.yml",
+            "workflow_name": "other.yml",
+            "workflow_file": "other.yml",
+            "title": "",
+            "branch": "main",
+            "event": "",
+            "url": "http://forgejo.example.test/org/site/actions/runs/1",
+            "attempt": 0,
+            "state": "success",
+            "terminal": true,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "0001-01-01T00:00:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": null,
+            "duration_kind": ""
+          },
+          {
+            "id": "3",
+            "workflow_id": "removed.yml",
+            "workflow_name": "removed.yml",
+            "workflow_file": "removed.yml",
+            "title": "",
+            "branch": "main",
+            "event": "",
+            "url": "http://forgejo.example.test/org/site/actions/runs/1",
+            "attempt": 0,
+            "state": "success",
+            "terminal": true,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "0001-01-01T00:00:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": null,
+            "duration_kind": ""
+          }
+        ],
+        "coverage": {
+          "partial": false,
+          "fetched_runs": 0,
+          "oldest_fetched_at": null
+        },
+        "health": {
+          "state": "",
+          "message": "",
+          "last_attempt_at": "0001-01-01T00:00:00Z",
+          "last_success_at": null,
+          "retry_at": null
+        },
+        "workflow_names": {
+          "docker.yml": "Docker",
+          "other.yml": "Docker"
+        },
+        "workflow_files": [
+          "docker.yml",
+          "other.yml"
+        ],
+        "workflow_files_branch": "main"
+      }
+    ],
+    "runners": null,
+    "has_runners": false,
+    "overview": {
+      "workflows": [
+        {
+          "file_exists": null,
+          "key": "10:forge/repo10:docker.yml",
+          "repository": {
+            "key": "forge/repo",
+            "source": "forge",
+            "provider": "forgejo",
+            "id": "3",
+            "owner": "org",
+            "name": "site",
+            "full_name": "org/site",
+            "default_branch": "main",
+            "url": ""
+          },
+          "workflow_id": "docker.yml",
+          "workflow_url": "",
+          "name": "docker.yml",
+          "branch_scope": "all",
+          "runs": [
+            {
+              "id": "1",
+              "workflow_id": "docker.yml",
+              "workflow_name": "docker.yml",
+              "workflow_file": "docker.yml",
+              "title": "",
+              "branch": "main",
+              "event": "",
+              "url": "http://forgejo.example.test/org/site/actions/runs/1",
+              "attempt": 0,
+              "state": "success",
+              "terminal": true,
+              "raw_status": "",
+              "raw_conclusion": "",
+              "created_at": "0001-01-01T00:00:00Z",
+              "started_at": null,
+              "finished_at": null,
+              "duration_ms": null,
+              "duration_kind": ""
+            }
+          ],
+          "latest_run": {
+            "id": "1",
+            "workflow_id": "docker.yml",
+            "workflow_name": "docker.yml",
+            "workflow_file": "docker.yml",
+            "title": "",
+            "branch": "main",
+            "event": "",
+            "url": "http://forgejo.example.test/org/site/actions/runs/1",
+            "attempt": 0,
+            "state": "success",
+            "terminal": true,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "0001-01-01T00:00:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": null,
+            "duration_kind": ""
+          },
+          "last_completed_duration_ms": null,
+          "duration_kind": "",
+          "success_rate": 1,
+          "eligible_runs": 1,
+          "coverage": {
+            "partial": false,
+            "fetched_runs": 0,
+            "oldest_fetched_at": null
+          },
+          "health": {
+            "state": "",
+            "message": "",
+            "last_attempt_at": "0001-01-01T00:00:00Z",
+            "last_success_at": null,
+            "retry_at": null
+          }
+        },
+        {
+          "file_exists": null,
+          "key": "10:forge/repo9:other.yml",
+          "repository": {
+            "key": "forge/repo",
+            "source": "forge",
+            "provider": "forgejo",
+            "id": "3",
+            "owner": "org",
+            "name": "site",
+            "full_name": "org/site",
+            "default_branch": "main",
+            "url": ""
+          },
+          "workflow_id": "other.yml",
+          "workflow_url": "",
+          "name": "other.yml",
+          "branch_scope": "all",
+          "runs": [
+            {
+              "id": "2",
+              "workflow_id": "other.yml",
+              "workflow_name": "other.yml",
+              "workflow_file": "other.yml",
+              "title": "",
+              "branch": "main",
+              "event": "",
+              "url": "http://forgejo.example.test/org/site/actions/runs/1",
+              "attempt": 0,
+              "state": "success",
+              "terminal": true,
+              "raw_status": "",
+              "raw_conclusion": "",
+              "created_at": "0001-01-01T00:00:00Z",
+              "started_at": null,
+              "finished_at": null,
+              "duration_ms": null,
+              "duration_kind": ""
+            }
+          ],
+          "latest_run": {
+            "id": "2",
+            "workflow_id": "other.yml",
+            "workflow_name": "other.yml",
+            "workflow_file": "other.yml",
+            "title": "",
+            "branch": "main",
+            "event": "",
+            "url": "http://forgejo.example.test/org/site/actions/runs/1",
+            "attempt": 0,
+            "state": "success",
+            "terminal": true,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "0001-01-01T00:00:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": null,
+            "duration_kind": ""
+          },
+          "last_completed_duration_ms": null,
+          "duration_kind": "",
+          "success_rate": 1,
+          "eligible_runs": 1,
+          "coverage": {
+            "partial": false,
+            "fetched_runs": 0,
+            "oldest_fetched_at": null
+          },
+          "health": {
+            "state": "",
+            "message": "",
+            "last_attempt_at": "0001-01-01T00:00:00Z",
+            "last_success_at": null,
+            "retry_at": null
+          }
+        },
+        {
+          "file_exists": null,
+          "key": "10:forge/repo11:removed.yml",
+          "repository": {
+            "key": "forge/repo",
+            "source": "forge",
+            "provider": "forgejo",
+            "id": "3",
+            "owner": "org",
+            "name": "site",
+            "full_name": "org/site",
+            "default_branch": "main",
+            "url": ""
+          },
+          "workflow_id": "removed.yml",
+          "workflow_url": "",
+          "name": "removed.yml",
+          "branch_scope": "all",
+          "runs": [
+            {
+              "id": "3",
+              "workflow_id": "removed.yml",
+              "workflow_name": "removed.yml",
+              "workflow_file": "removed.yml",
+              "title": "",
+              "branch": "main",
+              "event": "",
+              "url": "http://forgejo.example.test/org/site/actions/runs/1",
+              "attempt": 0,
+              "state": "success",
+              "terminal": true,
+              "raw_status": "",
+              "raw_conclusion": "",
+              "created_at": "0001-01-01T00:00:00Z",
+              "started_at": null,
+              "finished_at": null,
+              "duration_ms": null,
+              "duration_kind": ""
+            }
+          ],
+          "latest_run": {
+            "id": "3",
+            "workflow_id": "removed.yml",
+            "workflow_name": "removed.yml",
+            "workflow_file": "removed.yml",
+            "title": "",
+            "branch": "main",
+            "event": "",
+            "url": "http://forgejo.example.test/org/site/actions/runs/1",
+            "attempt": 0,
+            "state": "success",
+            "terminal": true,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "0001-01-01T00:00:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": null,
+            "duration_kind": ""
+          },
+          "last_completed_duration_ms": null,
+          "duration_kind": "",
+          "success_rate": 1,
+          "eligible_runs": 1,
+          "coverage": {
+            "partial": false,
+            "fetched_runs": 0,
+            "oldest_fetched_at": null
+          },
+          "health": {
+            "state": "",
+            "message": "",
+            "last_attempt_at": "0001-01-01T00:00:00Z",
+            "last_success_at": null,
+            "retry_at": null
+          }
+        }
+      ],
+      "sources": [
+        {
+          "name": "forge",
+          "provider": "forgejo",
+          "state": "",
+          "repositories": [
+            "forge/repo"
+          ],
+          "issues": [],
+          "last_discovery_at": null
+        }
+      ],
+      "runners": [],
+      "generated_at": "2026-11-20T12:00:00Z",
+      "poll_interval_seconds": 60
+    }
+  },
+  {
+    "name": "runners and no sources",
+    "history_runs": 30,
+    "branch": "default",
+    "refresh_seconds": 600,
+    "inventory": {
+      "sources": []
+    },
+    "snapshots": null,
+    "runners": [
+      {
+        "scope": "org:acme",
+        "source": "github",
+        "state": "healthy",
+        "kind": "",
+        "message": "",
+        "as_of": "2026-10-14T20:20:00Z",
+        "last_attempt_at": "2026-10-14T20:20:00Z",
+        "runners": [
+          {
+            "id": "7",
+            "name": "r1",
+            "os": "",
+            "status": "online",
+            "busy": true,
+            "labels": [],
+            "version": ""
+          }
+        ]
+      },
+      {
+        "scope": "repo:acme/app",
+        "source": "github",
+        "state": "loading",
+        "kind": "",
+        "message": "",
+        "as_of": null,
+        "last_attempt_at": null,
+        "runners": []
+      }
+    ],
+    "has_runners": true,
+    "overview": {
+      "workflows": [],
+      "sources": [],
+      "runners": [
+        {
+          "scope": "org:acme",
+          "source": "github",
+          "state": "healthy",
+          "kind": "",
+          "message": "",
+          "as_of": "2026-10-14T20:20:00Z",
+          "last_attempt_at": "2026-10-14T20:20:00Z",
+          "runners": [
+            {
+              "id": "7",
+              "name": "r1",
+              "os": "",
+              "status": "online",
+              "busy": true,
+              "labels": [],
+              "version": ""
+            }
+          ]
+        },
+        {
+          "scope": "repo:acme/app",
+          "source": "github",
+          "state": "loading",
+          "kind": "",
+          "message": "",
+          "as_of": null,
+          "last_attempt_at": null,
+          "runners": []
+        }
+      ],
+      "generated_at": "2026-11-20T12:00:00Z",
+      "poll_interval_seconds": 600
+    }
+  },
+  {
+    "name": "a runner reader with nothing configured",
+    "history_runs": 30,
+    "branch": "default",
+    "refresh_seconds": 600,
+    "inventory": {
+      "sources": []
+    },
+    "snapshots": null,
+    "runners": null,
+    "has_runners": true,
+    "overview": {
+      "workflows": [],
+      "sources": [],
+      "runners": [],
+      "generated_at": "2026-11-20T12:00:00Z",
+      "poll_interval_seconds": 600
+    }
+  },
+  {
+    "name": "nothing at all",
+    "history_runs": 30,
+    "branch": "default",
+    "refresh_seconds": 600,
+    "inventory": {
+      "sources": []
+    },
+    "snapshots": null,
+    "runners": null,
+    "has_runners": false,
+    "overview": {
+      "workflows": [],
+      "sources": [],
+      "runners": [],
+      "generated_at": "2026-11-20T12:00:00Z",
+      "poll_interval_seconds": 600
+    }
+  },
+  {
+    "name": "pull request provenance in scope default",
+    "history_runs": 10,
+    "branch": "default",
+    "refresh_seconds": 60,
+    "inventory": {
+      "sources": [
+        {
+          "name": "github",
+          "provider": "github",
+          "state": "healthy",
+          "repositories": [
+            "github/12"
+          ],
+          "issues": [],
+          "last_discovery_at": null
+        }
+      ]
+    },
+    "snapshots": [
+      {
+        "repository": {
+          "key": "github/12",
+          "source": "github",
+          "provider": "github",
+          "id": "12",
+          "owner": "acme",
+          "name": "app",
+          "full_name": "acme/app",
+          "default_branch": "main",
+          "url": "https://github.example.test/acme/app"
+        },
+        "runs": [
+          {
+            "id": "push",
+            "workflow_id": "checks",
+            "workflow_name": "",
+            "title": "",
+            "branch": "main",
+            "event": "push",
+            "url": "",
+            "attempt": 0,
+            "state": "success",
+            "terminal": true,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "2026-10-14T12:00:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": 500,
+            "duration_kind": "job_span"
+          },
+          {
+            "id": "local-pr",
+            "workflow_id": "checks",
+            "workflow_name": "",
+            "title": "",
+            "branch": "main",
+            "head_repository_id": "12",
+            "event": "pull_request",
+            "url": "",
+            "attempt": 0,
+            "state": "success",
+            "terminal": true,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "2026-10-14T12:01:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": 1000,
+            "duration_kind": "job_span"
+          },
+          {
+            "id": "fork-pr",
+            "workflow_id": "checks",
+            "workflow_name": "",
+            "title": "",
+            "branch": "main",
+            "head_repository_id": "99",
+            "event": "pull_request",
+            "url": "https://github.example.test/acme/app/actions/runs/3",
+            "attempt": 0,
+            "state": "failure",
+            "terminal": true,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "2026-10-14T12:02:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": 9000,
+            "duration_kind": "job_span"
+          },
+          {
+            "id": "unknown-pr",
+            "workflow_id": "checks",
+            "workflow_name": "",
+            "title": "",
+            "branch": "main",
+            "event": "pull_request",
+            "url": "",
+            "attempt": 0,
+            "state": "attention",
+            "terminal": true,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "2026-10-14T12:03:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": null,
+            "duration_kind": ""
+          }
+        ],
+        "coverage": {
+          "partial": false,
+          "fetched_runs": 0,
+          "oldest_fetched_at": null
+        },
+        "health": {
+          "state": "healthy",
+          "message": "",
+          "last_attempt_at": "2026-10-14T18:40:00Z",
+          "last_success_at": "2026-10-14T18:40:00Z",
+          "retry_at": null
+        },
+        "workflow_names": null,
+        "workflow_files": null,
+        "workflow_files_branch": ""
+      }
+    ],
+    "runners": null,
+    "has_runners": false,
+    "overview": {
+      "workflows": [
+        {
+          "file_exists": null,
+          "key": "9:github/126:checks",
+          "repository": {
+            "key": "github/12",
+            "source": "github",
+            "provider": "github",
+            "id": "12",
+            "owner": "acme",
+            "name": "app",
+            "full_name": "acme/app",
+            "default_branch": "main",
+            "url": "https://github.example.test/acme/app"
+          },
+          "workflow_id": "checks",
+          "workflow_url": "",
+          "name": "checks",
+          "branch_scope": "main",
+          "runs": [
+            {
+              "id": "push",
+              "workflow_id": "checks",
+              "workflow_name": "",
+              "title": "",
+              "branch": "main",
+              "event": "push",
+              "url": "",
+              "attempt": 0,
+              "state": "success",
+              "terminal": true,
+              "raw_status": "",
+              "raw_conclusion": "",
+              "created_at": "2026-10-14T12:00:00Z",
+              "started_at": null,
+              "finished_at": null,
+              "duration_ms": 500,
+              "duration_kind": "job_span"
+            },
+            {
+              "id": "local-pr",
+              "workflow_id": "checks",
+              "workflow_name": "",
+              "title": "",
+              "branch": "main",
+              "head_repository_id": "12",
+              "event": "pull_request",
+              "url": "",
+              "attempt": 0,
+              "state": "success",
+              "terminal": true,
+              "raw_status": "",
+              "raw_conclusion": "",
+              "created_at": "2026-10-14T12:01:00Z",
+              "started_at": null,
+              "finished_at": null,
+              "duration_ms": 1000,
+              "duration_kind": "job_span"
+            }
+          ],
+          "latest_run": {
+            "id": "local-pr",
+            "workflow_id": "checks",
+            "workflow_name": "",
+            "title": "",
+            "branch": "main",
+            "head_repository_id": "12",
+            "event": "pull_request",
+            "url": "",
+            "attempt": 0,
+            "state": "success",
+            "terminal": true,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "2026-10-14T12:01:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": 1000,
+            "duration_kind": "job_span"
+          },
+          "last_completed_duration_ms": 1000,
+          "duration_kind": "job_span",
+          "success_rate": 1,
+          "eligible_runs": 2,
+          "coverage": {
+            "partial": false,
+            "fetched_runs": 0,
+            "oldest_fetched_at": null
+          },
+          "health": {
+            "state": "healthy",
+            "message": "",
+            "last_attempt_at": "2026-10-14T18:40:00Z",
+            "last_success_at": "2026-10-14T18:40:00Z",
+            "retry_at": null
+          }
+        }
+      ],
+      "sources": [
+        {
+          "name": "github",
+          "provider": "github",
+          "state": "healthy",
+          "repositories": [
+            "github/12"
+          ],
+          "issues": [],
+          "last_discovery_at": null
+        }
+      ],
+      "runners": [],
+      "generated_at": "2026-11-20T12:00:00Z",
+      "poll_interval_seconds": 60
+    }
+  },
+  {
+    "name": "pull request provenance in scope release",
+    "history_runs": 10,
+    "branch": "release",
+    "refresh_seconds": 60,
+    "inventory": {
+      "sources": [
+        {
+          "name": "github",
+          "provider": "github",
+          "state": "healthy",
+          "repositories": [
+            "github/12"
+          ],
+          "issues": [],
+          "last_discovery_at": null
+        }
+      ]
+    },
+    "snapshots": [
+      {
+        "repository": {
+          "key": "github/12",
+          "source": "github",
+          "provider": "github",
+          "id": "12",
+          "owner": "acme",
+          "name": "app",
+          "full_name": "acme/app",
+          "default_branch": "main",
+          "url": "https://github.example.test/acme/app"
+        },
+        "runs": [
+          {
+            "id": "push",
+            "workflow_id": "checks",
+            "workflow_name": "",
+            "title": "",
+            "branch": "release",
+            "event": "push",
+            "url": "",
+            "attempt": 0,
+            "state": "success",
+            "terminal": true,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "2026-10-14T12:00:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": 500,
+            "duration_kind": "job_span"
+          },
+          {
+            "id": "local-pr",
+            "workflow_id": "checks",
+            "workflow_name": "",
+            "title": "",
+            "branch": "release",
+            "head_repository_id": "12",
+            "event": "pull_request",
+            "url": "",
+            "attempt": 0,
+            "state": "success",
+            "terminal": true,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "2026-10-14T12:01:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": 1000,
+            "duration_kind": "job_span"
+          },
+          {
+            "id": "fork-pr",
+            "workflow_id": "checks",
+            "workflow_name": "",
+            "title": "",
+            "branch": "release",
+            "head_repository_id": "99",
+            "event": "pull_request",
+            "url": "https://github.example.test/acme/app/actions/runs/3",
+            "attempt": 0,
+            "state": "failure",
+            "terminal": true,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "2026-10-14T12:02:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": 9000,
+            "duration_kind": "job_span"
+          },
+          {
+            "id": "unknown-pr",
+            "workflow_id": "checks",
+            "workflow_name": "",
+            "title": "",
+            "branch": "release",
+            "event": "pull_request",
+            "url": "",
+            "attempt": 0,
+            "state": "attention",
+            "terminal": true,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "2026-10-14T12:03:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": null,
+            "duration_kind": ""
+          }
+        ],
+        "coverage": {
+          "partial": false,
+          "fetched_runs": 0,
+          "oldest_fetched_at": null
+        },
+        "health": {
+          "state": "healthy",
+          "message": "",
+          "last_attempt_at": "2026-10-14T18:40:00Z",
+          "last_success_at": "2026-10-14T18:40:00Z",
+          "retry_at": null
+        },
+        "workflow_names": null,
+        "workflow_files": null,
+        "workflow_files_branch": ""
+      }
+    ],
+    "runners": null,
+    "has_runners": false,
+    "overview": {
+      "workflows": [
+        {
+          "file_exists": null,
+          "key": "9:github/126:checks",
+          "repository": {
+            "key": "github/12",
+            "source": "github",
+            "provider": "github",
+            "id": "12",
+            "owner": "acme",
+            "name": "app",
+            "full_name": "acme/app",
+            "default_branch": "main",
+            "url": "https://github.example.test/acme/app"
+          },
+          "workflow_id": "checks",
+          "workflow_url": "",
+          "name": "checks",
+          "branch_scope": "release",
+          "runs": [
+            {
+              "id": "push",
+              "workflow_id": "checks",
+              "workflow_name": "",
+              "title": "",
+              "branch": "release",
+              "event": "push",
+              "url": "",
+              "attempt": 0,
+              "state": "success",
+              "terminal": true,
+              "raw_status": "",
+              "raw_conclusion": "",
+              "created_at": "2026-10-14T12:00:00Z",
+              "started_at": null,
+              "finished_at": null,
+              "duration_ms": 500,
+              "duration_kind": "job_span"
+            },
+            {
+              "id": "local-pr",
+              "workflow_id": "checks",
+              "workflow_name": "",
+              "title": "",
+              "branch": "release",
+              "head_repository_id": "12",
+              "event": "pull_request",
+              "url": "",
+              "attempt": 0,
+              "state": "success",
+              "terminal": true,
+              "raw_status": "",
+              "raw_conclusion": "",
+              "created_at": "2026-10-14T12:01:00Z",
+              "started_at": null,
+              "finished_at": null,
+              "duration_ms": 1000,
+              "duration_kind": "job_span"
+            }
+          ],
+          "latest_run": {
+            "id": "local-pr",
+            "workflow_id": "checks",
+            "workflow_name": "",
+            "title": "",
+            "branch": "release",
+            "head_repository_id": "12",
+            "event": "pull_request",
+            "url": "",
+            "attempt": 0,
+            "state": "success",
+            "terminal": true,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "2026-10-14T12:01:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": 1000,
+            "duration_kind": "job_span"
+          },
+          "last_completed_duration_ms": 1000,
+          "duration_kind": "job_span",
+          "success_rate": 1,
+          "eligible_runs": 2,
+          "coverage": {
+            "partial": false,
+            "fetched_runs": 0,
+            "oldest_fetched_at": null
+          },
+          "health": {
+            "state": "healthy",
+            "message": "",
+            "last_attempt_at": "2026-10-14T18:40:00Z",
+            "last_success_at": "2026-10-14T18:40:00Z",
+            "retry_at": null
+          }
+        }
+      ],
+      "sources": [
+        {
+          "name": "github",
+          "provider": "github",
+          "state": "healthy",
+          "repositories": [
+            "github/12"
+          ],
+          "issues": [],
+          "last_discovery_at": null
+        }
+      ],
+      "runners": [],
+      "generated_at": "2026-11-20T12:00:00Z",
+      "poll_interval_seconds": 60
+    }
+  },
+  {
+    "name": "pull request provenance in scope all",
+    "history_runs": 10,
+    "branch": "all",
+    "refresh_seconds": 60,
+    "inventory": {
+      "sources": [
+        {
+          "name": "github",
+          "provider": "github",
+          "state": "healthy",
+          "repositories": [
+            "github/12"
+          ],
+          "issues": [],
+          "last_discovery_at": null
+        }
+      ]
+    },
+    "snapshots": [
+      {
+        "repository": {
+          "key": "github/12",
+          "source": "github",
+          "provider": "github",
+          "id": "12",
+          "owner": "acme",
+          "name": "app",
+          "full_name": "acme/app",
+          "default_branch": "main",
+          "url": "https://github.example.test/acme/app"
+        },
+        "runs": [
+          {
+            "id": "push",
+            "workflow_id": "checks",
+            "workflow_name": "",
+            "title": "",
+            "branch": "main",
+            "event": "push",
+            "url": "",
+            "attempt": 0,
+            "state": "success",
+            "terminal": true,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "2026-10-14T12:00:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": 500,
+            "duration_kind": "job_span"
+          },
+          {
+            "id": "local-pr",
+            "workflow_id": "checks",
+            "workflow_name": "",
+            "title": "",
+            "branch": "main",
+            "head_repository_id": "12",
+            "event": "pull_request",
+            "url": "",
+            "attempt": 0,
+            "state": "success",
+            "terminal": true,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "2026-10-14T12:01:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": 1000,
+            "duration_kind": "job_span"
+          },
+          {
+            "id": "fork-pr",
+            "workflow_id": "checks",
+            "workflow_name": "",
+            "title": "",
+            "branch": "main",
+            "head_repository_id": "99",
+            "event": "pull_request",
+            "url": "https://github.example.test/acme/app/actions/runs/3",
+            "attempt": 0,
+            "state": "failure",
+            "terminal": true,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "2026-10-14T12:02:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": 9000,
+            "duration_kind": "job_span"
+          },
+          {
+            "id": "unknown-pr",
+            "workflow_id": "checks",
+            "workflow_name": "",
+            "title": "",
+            "branch": "main",
+            "event": "pull_request",
+            "url": "",
+            "attempt": 0,
+            "state": "attention",
+            "terminal": true,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "2026-10-14T12:03:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": null,
+            "duration_kind": ""
+          }
+        ],
+        "coverage": {
+          "partial": false,
+          "fetched_runs": 0,
+          "oldest_fetched_at": null
+        },
+        "health": {
+          "state": "healthy",
+          "message": "",
+          "last_attempt_at": "2026-10-14T18:40:00Z",
+          "last_success_at": "2026-10-14T18:40:00Z",
+          "retry_at": null
+        },
+        "workflow_names": null,
+        "workflow_files": null,
+        "workflow_files_branch": ""
+      }
+    ],
+    "runners": null,
+    "has_runners": false,
+    "overview": {
+      "workflows": [
+        {
+          "file_exists": null,
+          "key": "9:github/126:checks",
+          "repository": {
+            "key": "github/12",
+            "source": "github",
+            "provider": "github",
+            "id": "12",
+            "owner": "acme",
+            "name": "app",
+            "full_name": "acme/app",
+            "default_branch": "main",
+            "url": "https://github.example.test/acme/app"
+          },
+          "workflow_id": "checks",
+          "workflow_url": "",
+          "name": "checks",
+          "branch_scope": "all",
+          "runs": [
+            {
+              "id": "push",
+              "workflow_id": "checks",
+              "workflow_name": "",
+              "title": "",
+              "branch": "main",
+              "event": "push",
+              "url": "",
+              "attempt": 0,
+              "state": "success",
+              "terminal": true,
+              "raw_status": "",
+              "raw_conclusion": "",
+              "created_at": "2026-10-14T12:00:00Z",
+              "started_at": null,
+              "finished_at": null,
+              "duration_ms": 500,
+              "duration_kind": "job_span"
+            },
+            {
+              "id": "local-pr",
+              "workflow_id": "checks",
+              "workflow_name": "",
+              "title": "",
+              "branch": "main",
+              "head_repository_id": "12",
+              "event": "pull_request",
+              "url": "",
+              "attempt": 0,
+              "state": "success",
+              "terminal": true,
+              "raw_status": "",
+              "raw_conclusion": "",
+              "created_at": "2026-10-14T12:01:00Z",
+              "started_at": null,
+              "finished_at": null,
+              "duration_ms": 1000,
+              "duration_kind": "job_span"
+            },
+            {
+              "id": "fork-pr",
+              "workflow_id": "checks",
+              "workflow_name": "",
+              "title": "",
+              "branch": "main",
+              "head_repository_id": "99",
+              "event": "pull_request",
+              "url": "https://github.example.test/acme/app/actions/runs/3",
+              "attempt": 0,
+              "state": "failure",
+              "terminal": true,
+              "raw_status": "",
+              "raw_conclusion": "",
+              "created_at": "2026-10-14T12:02:00Z",
+              "started_at": null,
+              "finished_at": null,
+              "duration_ms": 9000,
+              "duration_kind": "job_span"
+            },
+            {
+              "id": "unknown-pr",
+              "workflow_id": "checks",
+              "workflow_name": "",
+              "title": "",
+              "branch": "main",
+              "event": "pull_request",
+              "url": "",
+              "attempt": 0,
+              "state": "attention",
+              "terminal": true,
+              "raw_status": "",
+              "raw_conclusion": "",
+              "created_at": "2026-10-14T12:03:00Z",
+              "started_at": null,
+              "finished_at": null,
+              "duration_ms": null,
+              "duration_kind": ""
+            }
+          ],
+          "latest_run": {
+            "id": "unknown-pr",
+            "workflow_id": "checks",
+            "workflow_name": "",
+            "title": "",
+            "branch": "main",
+            "event": "pull_request",
+            "url": "",
+            "attempt": 0,
+            "state": "attention",
+            "terminal": true,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "2026-10-14T12:03:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": null,
+            "duration_kind": ""
+          },
+          "last_completed_duration_ms": null,
+          "duration_kind": "",
+          "success_rate": 0.6666666666666666,
+          "eligible_runs": 3,
+          "coverage": {
+            "partial": false,
+            "fetched_runs": 0,
+            "oldest_fetched_at": null
+          },
+          "health": {
+            "state": "healthy",
+            "message": "",
+            "last_attempt_at": "2026-10-14T18:40:00Z",
+            "last_success_at": "2026-10-14T18:40:00Z",
+            "retry_at": null
+          }
+        }
+      ],
+      "sources": [
+        {
+          "name": "github",
+          "provider": "github",
+          "state": "healthy",
+          "repositories": [
+            "github/12"
+          ],
+          "issues": [],
+          "last_discovery_at": null
+        }
+      ],
+      "runners": [],
+      "generated_at": "2026-11-20T12:00:00Z",
+      "poll_interval_seconds": 60
+    }
+  },
+  {
+    "name": "workflow file present",
+    "history_runs": 30,
+    "branch": "default",
+    "refresh_seconds": 60,
+    "inventory": {
+      "sources": [
+        {
+          "name": "github",
+          "provider": "github",
+          "state": "healthy",
+          "repositories": [
+            "github/12"
+          ],
+          "issues": [],
+          "last_discovery_at": null
+        }
+      ]
+    },
+    "snapshots": [
+      {
+        "repository": {
+          "key": "github/12",
+          "source": "github",
+          "provider": "github",
+          "id": "12",
+          "owner": "acme",
+          "name": "app",
+          "full_name": "acme/app",
+          "default_branch": "main",
+          "url": "https://github.example.test/acme/app"
+        },
+        "runs": [
+          {
+            "id": "1",
+            "workflow_id": "test",
+            "workflow_name": "",
+            "workflow_file": ".github/workflows/test.yml",
+            "title": "",
+            "branch": "main",
+            "event": "",
+            "url": "",
+            "attempt": 0,
+            "state": "success",
+            "terminal": true,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "0001-01-01T00:00:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": null,
+            "duration_kind": ""
+          }
+        ],
+        "coverage": {
+          "partial": false,
+          "fetched_runs": 0,
+          "oldest_fetched_at": null
+        },
+        "health": {
+          "state": "healthy",
+          "message": "",
+          "last_attempt_at": "2026-10-14T18:40:00Z",
+          "last_success_at": "2026-10-14T18:40:00Z",
+          "retry_at": null
+        },
+        "workflow_names": null,
+        "workflow_files": [
+          ".github/workflows/test.yml"
+        ],
+        "workflow_files_branch": "main"
+      }
+    ],
+    "runners": null,
+    "has_runners": false,
+    "overview": {
+      "workflows": [
+        {
+          "file_exists": true,
+          "key": "9:github/124:test",
+          "repository": {
+            "key": "github/12",
+            "source": "github",
+            "provider": "github",
+            "id": "12",
+            "owner": "acme",
+            "name": "app",
+            "full_name": "acme/app",
+            "default_branch": "main",
+            "url": "https://github.example.test/acme/app"
+          },
+          "workflow_id": "test",
+          "workflow_url": "",
+          "name": "test",
+          "branch_scope": "main",
+          "runs": [
+            {
+              "id": "1",
+              "workflow_id": "test",
+              "workflow_name": "",
+              "workflow_file": ".github/workflows/test.yml",
+              "title": "",
+              "branch": "main",
+              "event": "",
+              "url": "",
+              "attempt": 0,
+              "state": "success",
+              "terminal": true,
+              "raw_status": "",
+              "raw_conclusion": "",
+              "created_at": "0001-01-01T00:00:00Z",
+              "started_at": null,
+              "finished_at": null,
+              "duration_ms": null,
+              "duration_kind": ""
+            }
+          ],
+          "latest_run": {
+            "id": "1",
+            "workflow_id": "test",
+            "workflow_name": "",
+            "workflow_file": ".github/workflows/test.yml",
+            "title": "",
+            "branch": "main",
+            "event": "",
+            "url": "",
+            "attempt": 0,
+            "state": "success",
+            "terminal": true,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "0001-01-01T00:00:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": null,
+            "duration_kind": ""
+          },
+          "last_completed_duration_ms": null,
+          "duration_kind": "",
+          "success_rate": 1,
+          "eligible_runs": 1,
+          "coverage": {
+            "partial": false,
+            "fetched_runs": 0,
+            "oldest_fetched_at": null
+          },
+          "health": {
+            "state": "healthy",
+            "message": "",
+            "last_attempt_at": "2026-10-14T18:40:00Z",
+            "last_success_at": "2026-10-14T18:40:00Z",
+            "retry_at": null
+          }
+        }
+      ],
+      "sources": [
+        {
+          "name": "github",
+          "provider": "github",
+          "state": "healthy",
+          "repositories": [
+            "github/12"
+          ],
+          "issues": [],
+          "last_discovery_at": null
+        }
+      ],
+      "runners": [],
+      "generated_at": "2026-11-20T12:00:00Z",
+      "poll_interval_seconds": 60
+    }
+  },
+  {
+    "name": "workflow file removed",
+    "history_runs": 30,
+    "branch": "default",
+    "refresh_seconds": 60,
+    "inventory": {
+      "sources": [
+        {
+          "name": "github",
+          "provider": "github",
+          "state": "healthy",
+          "repositories": [
+            "github/12"
+          ],
+          "issues": [],
+          "last_discovery_at": null
+        }
+      ]
+    },
+    "snapshots": [
+      {
+        "repository": {
+          "key": "github/12",
+          "source": "github",
+          "provider": "github",
+          "id": "12",
+          "owner": "acme",
+          "name": "app",
+          "full_name": "acme/app",
+          "default_branch": "main",
+          "url": "https://github.example.test/acme/app"
+        },
+        "runs": [
+          {
+            "id": "1",
+            "workflow_id": "test",
+            "workflow_name": "",
+            "workflow_file": ".github/workflows/check.yml",
+            "title": "",
+            "branch": "main",
+            "event": "",
+            "url": "",
+            "attempt": 0,
+            "state": "success",
+            "terminal": true,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "0001-01-01T00:00:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": null,
+            "duration_kind": ""
+          }
+        ],
+        "coverage": {
+          "partial": false,
+          "fetched_runs": 0,
+          "oldest_fetched_at": null
+        },
+        "health": {
+          "state": "healthy",
+          "message": "",
+          "last_attempt_at": "2026-10-14T18:40:00Z",
+          "last_success_at": "2026-10-14T18:40:00Z",
+          "retry_at": null
+        },
+        "workflow_names": null,
+        "workflow_files": [
+          ".github/workflows/test.yml"
+        ],
+        "workflow_files_branch": "main"
+      }
+    ],
+    "runners": null,
+    "has_runners": false,
+    "overview": {
+      "workflows": [
+        {
+          "file_exists": false,
+          "key": "9:github/124:test",
+          "repository": {
+            "key": "github/12",
+            "source": "github",
+            "provider": "github",
+            "id": "12",
+            "owner": "acme",
+            "name": "app",
+            "full_name": "acme/app",
+            "default_branch": "main",
+            "url": "https://github.example.test/acme/app"
+          },
+          "workflow_id": "test",
+          "workflow_url": "",
+          "name": "test",
+          "branch_scope": "main",
+          "runs": [
+            {
+              "id": "1",
+              "workflow_id": "test",
+              "workflow_name": "",
+              "workflow_file": ".github/workflows/check.yml",
+              "title": "",
+              "branch": "main",
+              "event": "",
+              "url": "",
+              "attempt": 0,
+              "state": "success",
+              "terminal": true,
+              "raw_status": "",
+              "raw_conclusion": "",
+              "created_at": "0001-01-01T00:00:00Z",
+              "started_at": null,
+              "finished_at": null,
+              "duration_ms": null,
+              "duration_kind": ""
+            }
+          ],
+          "latest_run": {
+            "id": "1",
+            "workflow_id": "test",
+            "workflow_name": "",
+            "workflow_file": ".github/workflows/check.yml",
+            "title": "",
+            "branch": "main",
+            "event": "",
+            "url": "",
+            "attempt": 0,
+            "state": "success",
+            "terminal": true,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "0001-01-01T00:00:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": null,
+            "duration_kind": ""
+          },
+          "last_completed_duration_ms": null,
+          "duration_kind": "",
+          "success_rate": 1,
+          "eligible_runs": 1,
+          "coverage": {
+            "partial": false,
+            "fetched_runs": 0,
+            "oldest_fetched_at": null
+          },
+          "health": {
+            "state": "healthy",
+            "message": "",
+            "last_attempt_at": "2026-10-14T18:40:00Z",
+            "last_success_at": "2026-10-14T18:40:00Z",
+            "retry_at": null
+          }
+        }
+      ],
+      "sources": [
+        {
+          "name": "github",
+          "provider": "github",
+          "state": "healthy",
+          "repositories": [
+            "github/12"
+          ],
+          "issues": [],
+          "last_discovery_at": null
+        }
+      ],
+      "runners": [],
+      "generated_at": "2026-11-20T12:00:00Z",
+      "poll_interval_seconds": 60
+    }
+  },
+  {
+    "name": "workflow file unchecked",
+    "history_runs": 30,
+    "branch": "default",
+    "refresh_seconds": 60,
+    "inventory": {
+      "sources": [
+        {
+          "name": "github",
+          "provider": "github",
+          "state": "healthy",
+          "repositories": [
+            "github/12"
+          ],
+          "issues": [],
+          "last_discovery_at": null
+        }
+      ]
+    },
+    "snapshots": [
+      {
+        "repository": {
+          "key": "github/12",
+          "source": "github",
+          "provider": "github",
+          "id": "12",
+          "owner": "acme",
+          "name": "app",
+          "full_name": "acme/app",
+          "default_branch": "main",
+          "url": "https://github.example.test/acme/app"
+        },
+        "runs": [
+          {
+            "id": "1",
+            "workflow_id": "test",
+            "workflow_name": "",
+            "workflow_file": ".github/workflows/check.yml",
+            "title": "",
+            "branch": "main",
+            "event": "",
+            "url": "",
+            "attempt": 0,
+            "state": "success",
+            "terminal": true,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "0001-01-01T00:00:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": null,
+            "duration_kind": ""
+          }
+        ],
+        "coverage": {
+          "partial": false,
+          "fetched_runs": 0,
+          "oldest_fetched_at": null
+        },
+        "health": {
+          "state": "healthy",
+          "message": "",
+          "last_attempt_at": "2026-10-14T18:40:00Z",
+          "last_success_at": "2026-10-14T18:40:00Z",
+          "retry_at": null
+        },
+        "workflow_names": null,
+        "workflow_files": [
+          ".github/workflows/test.yml"
+        ],
+        "workflow_files_branch": ""
+      }
+    ],
+    "runners": null,
+    "has_runners": false,
+    "overview": {
+      "workflows": [
+        {
+          "file_exists": null,
+          "key": "9:github/124:test",
+          "repository": {
+            "key": "github/12",
+            "source": "github",
+            "provider": "github",
+            "id": "12",
+            "owner": "acme",
+            "name": "app",
+            "full_name": "acme/app",
+            "default_branch": "main",
+            "url": "https://github.example.test/acme/app"
+          },
+          "workflow_id": "test",
+          "workflow_url": "",
+          "name": "test",
+          "branch_scope": "main",
+          "runs": [
+            {
+              "id": "1",
+              "workflow_id": "test",
+              "workflow_name": "",
+              "workflow_file": ".github/workflows/check.yml",
+              "title": "",
+              "branch": "main",
+              "event": "",
+              "url": "",
+              "attempt": 0,
+              "state": "success",
+              "terminal": true,
+              "raw_status": "",
+              "raw_conclusion": "",
+              "created_at": "0001-01-01T00:00:00Z",
+              "started_at": null,
+              "finished_at": null,
+              "duration_ms": null,
+              "duration_kind": ""
+            }
+          ],
+          "latest_run": {
+            "id": "1",
+            "workflow_id": "test",
+            "workflow_name": "",
+            "workflow_file": ".github/workflows/check.yml",
+            "title": "",
+            "branch": "main",
+            "event": "",
+            "url": "",
+            "attempt": 0,
+            "state": "success",
+            "terminal": true,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "0001-01-01T00:00:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": null,
+            "duration_kind": ""
+          },
+          "last_completed_duration_ms": null,
+          "duration_kind": "",
+          "success_rate": 1,
+          "eligible_runs": 1,
+          "coverage": {
+            "partial": false,
+            "fetched_runs": 0,
+            "oldest_fetched_at": null
+          },
+          "health": {
+            "state": "healthy",
+            "message": "",
+            "last_attempt_at": "2026-10-14T18:40:00Z",
+            "last_success_at": "2026-10-14T18:40:00Z",
+            "retry_at": null
+          }
+        }
+      ],
+      "sources": [
+        {
+          "name": "github",
+          "provider": "github",
+          "state": "healthy",
+          "repositories": [
+            "github/12"
+          ],
+          "issues": [],
+          "last_discovery_at": null
+        }
+      ],
+      "runners": [],
+      "generated_at": "2026-11-20T12:00:00Z",
+      "poll_interval_seconds": 60
+    }
+  },
+  {
+    "name": "workflow file another branch",
+    "history_runs": 30,
+    "branch": "release",
+    "refresh_seconds": 60,
+    "inventory": {
+      "sources": [
+        {
+          "name": "github",
+          "provider": "github",
+          "state": "healthy",
+          "repositories": [
+            "github/12"
+          ],
+          "issues": [],
+          "last_discovery_at": null
+        }
+      ]
+    },
+    "snapshots": [
+      {
+        "repository": {
+          "key": "github/12",
+          "source": "github",
+          "provider": "github",
+          "id": "12",
+          "owner": "acme",
+          "name": "app",
+          "full_name": "acme/app",
+          "default_branch": "main",
+          "url": "https://github.example.test/acme/app"
+        },
+        "runs": [
+          {
+            "id": "1",
+            "workflow_id": "test",
+            "workflow_name": "",
+            "workflow_file": ".github/workflows/check.yml",
+            "title": "",
+            "branch": "release",
+            "event": "",
+            "url": "",
+            "attempt": 0,
+            "state": "success",
+            "terminal": true,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "0001-01-01T00:00:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": null,
+            "duration_kind": ""
+          }
+        ],
+        "coverage": {
+          "partial": false,
+          "fetched_runs": 0,
+          "oldest_fetched_at": null
+        },
+        "health": {
+          "state": "healthy",
+          "message": "",
+          "last_attempt_at": "2026-10-14T18:40:00Z",
+          "last_success_at": "2026-10-14T18:40:00Z",
+          "retry_at": null
+        },
+        "workflow_names": null,
+        "workflow_files": [
+          ".github/workflows/test.yml"
+        ],
+        "workflow_files_branch": "main"
+      }
+    ],
+    "runners": null,
+    "has_runners": false,
+    "overview": {
+      "workflows": [
+        {
+          "file_exists": null,
+          "key": "9:github/124:test",
+          "repository": {
+            "key": "github/12",
+            "source": "github",
+            "provider": "github",
+            "id": "12",
+            "owner": "acme",
+            "name": "app",
+            "full_name": "acme/app",
+            "default_branch": "main",
+            "url": "https://github.example.test/acme/app"
+          },
+          "workflow_id": "test",
+          "workflow_url": "",
+          "name": "test",
+          "branch_scope": "release",
+          "runs": [
+            {
+              "id": "1",
+              "workflow_id": "test",
+              "workflow_name": "",
+              "workflow_file": ".github/workflows/check.yml",
+              "title": "",
+              "branch": "release",
+              "event": "",
+              "url": "",
+              "attempt": 0,
+              "state": "success",
+              "terminal": true,
+              "raw_status": "",
+              "raw_conclusion": "",
+              "created_at": "0001-01-01T00:00:00Z",
+              "started_at": null,
+              "finished_at": null,
+              "duration_ms": null,
+              "duration_kind": ""
+            }
+          ],
+          "latest_run": {
+            "id": "1",
+            "workflow_id": "test",
+            "workflow_name": "",
+            "workflow_file": ".github/workflows/check.yml",
+            "title": "",
+            "branch": "release",
+            "event": "",
+            "url": "",
+            "attempt": 0,
+            "state": "success",
+            "terminal": true,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "0001-01-01T00:00:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": null,
+            "duration_kind": ""
+          },
+          "last_completed_duration_ms": null,
+          "duration_kind": "",
+          "success_rate": 1,
+          "eligible_runs": 1,
+          "coverage": {
+            "partial": false,
+            "fetched_runs": 0,
+            "oldest_fetched_at": null
+          },
+          "health": {
+            "state": "healthy",
+            "message": "",
+            "last_attempt_at": "2026-10-14T18:40:00Z",
+            "last_success_at": "2026-10-14T18:40:00Z",
+            "retry_at": null
+          }
+        }
+      ],
+      "sources": [
+        {
+          "name": "github",
+          "provider": "github",
+          "state": "healthy",
+          "repositories": [
+            "github/12"
+          ],
+          "issues": [],
+          "last_discovery_at": null
+        }
+      ],
+      "runners": [],
+      "generated_at": "2026-11-20T12:00:00Z",
+      "poll_interval_seconds": 60
+    }
+  },
+  {
+    "name": "workflow file all branches",
+    "history_runs": 30,
+    "branch": "all",
+    "refresh_seconds": 60,
+    "inventory": {
+      "sources": [
+        {
+          "name": "github",
+          "provider": "github",
+          "state": "healthy",
+          "repositories": [
+            "github/12"
+          ],
+          "issues": [],
+          "last_discovery_at": null
+        }
+      ]
+    },
+    "snapshots": [
+      {
+        "repository": {
+          "key": "github/12",
+          "source": "github",
+          "provider": "github",
+          "id": "12",
+          "owner": "acme",
+          "name": "app",
+          "full_name": "acme/app",
+          "default_branch": "main",
+          "url": "https://github.example.test/acme/app"
+        },
+        "runs": [
+          {
+            "id": "1",
+            "workflow_id": "test",
+            "workflow_name": "",
+            "workflow_file": ".github/workflows/check.yml",
+            "title": "",
+            "branch": "main",
+            "event": "",
+            "url": "",
+            "attempt": 0,
+            "state": "success",
+            "terminal": true,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "0001-01-01T00:00:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": null,
+            "duration_kind": ""
+          }
+        ],
+        "coverage": {
+          "partial": false,
+          "fetched_runs": 0,
+          "oldest_fetched_at": null
+        },
+        "health": {
+          "state": "healthy",
+          "message": "",
+          "last_attempt_at": "2026-10-14T18:40:00Z",
+          "last_success_at": "2026-10-14T18:40:00Z",
+          "retry_at": null
+        },
+        "workflow_names": null,
+        "workflow_files": [
+          ".github/workflows/test.yml"
+        ],
+        "workflow_files_branch": "main"
+      }
+    ],
+    "runners": null,
+    "has_runners": false,
+    "overview": {
+      "workflows": [
+        {
+          "file_exists": null,
+          "key": "9:github/124:test",
+          "repository": {
+            "key": "github/12",
+            "source": "github",
+            "provider": "github",
+            "id": "12",
+            "owner": "acme",
+            "name": "app",
+            "full_name": "acme/app",
+            "default_branch": "main",
+            "url": "https://github.example.test/acme/app"
+          },
+          "workflow_id": "test",
+          "workflow_url": "",
+          "name": "test",
+          "branch_scope": "all",
+          "runs": [
+            {
+              "id": "1",
+              "workflow_id": "test",
+              "workflow_name": "",
+              "workflow_file": ".github/workflows/check.yml",
+              "title": "",
+              "branch": "main",
+              "event": "",
+              "url": "",
+              "attempt": 0,
+              "state": "success",
+              "terminal": true,
+              "raw_status": "",
+              "raw_conclusion": "",
+              "created_at": "0001-01-01T00:00:00Z",
+              "started_at": null,
+              "finished_at": null,
+              "duration_ms": null,
+              "duration_kind": ""
+            }
+          ],
+          "latest_run": {
+            "id": "1",
+            "workflow_id": "test",
+            "workflow_name": "",
+            "workflow_file": ".github/workflows/check.yml",
+            "title": "",
+            "branch": "main",
+            "event": "",
+            "url": "",
+            "attempt": 0,
+            "state": "success",
+            "terminal": true,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "0001-01-01T00:00:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": null,
+            "duration_kind": ""
+          },
+          "last_completed_duration_ms": null,
+          "duration_kind": "",
+          "success_rate": 1,
+          "eligible_runs": 1,
+          "coverage": {
+            "partial": false,
+            "fetched_runs": 0,
+            "oldest_fetched_at": null
+          },
+          "health": {
+            "state": "healthy",
+            "message": "",
+            "last_attempt_at": "2026-10-14T18:40:00Z",
+            "last_success_at": "2026-10-14T18:40:00Z",
+            "retry_at": null
+          }
+        }
+      ],
+      "sources": [
+        {
+          "name": "github",
+          "provider": "github",
+          "state": "healthy",
+          "repositories": [
+            "github/12"
+          ],
+          "issues": [],
+          "last_discovery_at": null
+        }
+      ],
+      "runners": [],
+      "generated_at": "2026-11-20T12:00:00Z",
+      "poll_interval_seconds": 60
+    }
+  },
+  {
+    "name": "workflow file generated",
+    "history_runs": 30,
+    "branch": "default",
+    "refresh_seconds": 60,
+    "inventory": {
+      "sources": [
+        {
+          "name": "github",
+          "provider": "github",
+          "state": "healthy",
+          "repositories": [
+            "github/12"
+          ],
+          "issues": [],
+          "last_discovery_at": null
+        }
+      ]
+    },
+    "snapshots": [
+      {
+        "repository": {
+          "key": "github/12",
+          "source": "github",
+          "provider": "github",
+          "id": "12",
+          "owner": "acme",
+          "name": "app",
+          "full_name": "acme/app",
+          "default_branch": "main",
+          "url": "https://github.example.test/acme/app"
+        },
+        "runs": [
+          {
+            "id": "1",
+            "workflow_id": "test",
+            "workflow_name": "",
+            "workflow_file": "dynamic/dependabot/dependabot-updates",
+            "title": "",
+            "branch": "main",
+            "event": "",
+            "url": "",
+            "attempt": 0,
+            "state": "success",
+            "terminal": true,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "0001-01-01T00:00:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": null,
+            "duration_kind": ""
+          }
+        ],
+        "coverage": {
+          "partial": false,
+          "fetched_runs": 0,
+          "oldest_fetched_at": null
+        },
+        "health": {
+          "state": "healthy",
+          "message": "",
+          "last_attempt_at": "2026-10-14T18:40:00Z",
+          "last_success_at": "2026-10-14T18:40:00Z",
+          "retry_at": null
+        },
+        "workflow_names": null,
+        "workflow_files": [
+          ".github/workflows/test.yml"
+        ],
+        "workflow_files_branch": "main"
+      }
+    ],
+    "runners": null,
+    "has_runners": false,
+    "overview": {
+      "workflows": [
+        {
+          "file_exists": null,
+          "key": "9:github/124:test",
+          "repository": {
+            "key": "github/12",
+            "source": "github",
+            "provider": "github",
+            "id": "12",
+            "owner": "acme",
+            "name": "app",
+            "full_name": "acme/app",
+            "default_branch": "main",
+            "url": "https://github.example.test/acme/app"
+          },
+          "workflow_id": "test",
+          "workflow_url": "",
+          "name": "test",
+          "branch_scope": "main",
+          "runs": [
+            {
+              "id": "1",
+              "workflow_id": "test",
+              "workflow_name": "",
+              "workflow_file": "dynamic/dependabot/dependabot-updates",
+              "title": "",
+              "branch": "main",
+              "event": "",
+              "url": "",
+              "attempt": 0,
+              "state": "success",
+              "terminal": true,
+              "raw_status": "",
+              "raw_conclusion": "",
+              "created_at": "0001-01-01T00:00:00Z",
+              "started_at": null,
+              "finished_at": null,
+              "duration_ms": null,
+              "duration_kind": ""
+            }
+          ],
+          "latest_run": {
+            "id": "1",
+            "workflow_id": "test",
+            "workflow_name": "",
+            "workflow_file": "dynamic/dependabot/dependabot-updates",
+            "title": "",
+            "branch": "main",
+            "event": "",
+            "url": "",
+            "attempt": 0,
+            "state": "success",
+            "terminal": true,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "0001-01-01T00:00:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": null,
+            "duration_kind": ""
+          },
+          "last_completed_duration_ms": null,
+          "duration_kind": "",
+          "success_rate": 1,
+          "eligible_runs": 1,
+          "coverage": {
+            "partial": false,
+            "fetched_runs": 0,
+            "oldest_fetched_at": null
+          },
+          "health": {
+            "state": "healthy",
+            "message": "",
+            "last_attempt_at": "2026-10-14T18:40:00Z",
+            "last_success_at": "2026-10-14T18:40:00Z",
+            "retry_at": null
+          }
+        }
+      ],
+      "sources": [
+        {
+          "name": "github",
+          "provider": "github",
+          "state": "healthy",
+          "repositories": [
+            "github/12"
+          ],
+          "issues": [],
+          "last_discovery_at": null
+        }
+      ],
+      "runners": [],
+      "generated_at": "2026-11-20T12:00:00Z",
+      "poll_interval_seconds": 60
+    }
+  },
+  {
+    "name": "workflow file missing identity",
+    "history_runs": 30,
+    "branch": "default",
+    "refresh_seconds": 60,
+    "inventory": {
+      "sources": [
+        {
+          "name": "github",
+          "provider": "github",
+          "state": "healthy",
+          "repositories": [
+            "github/12"
+          ],
+          "issues": [],
+          "last_discovery_at": null
+        }
+      ]
+    },
+    "snapshots": [
+      {
+        "repository": {
+          "key": "github/12",
+          "source": "github",
+          "provider": "github",
+          "id": "12",
+          "owner": "acme",
+          "name": "app",
+          "full_name": "acme/app",
+          "default_branch": "main",
+          "url": "https://github.example.test/acme/app"
+        },
+        "runs": [
+          {
+            "id": "1",
+            "workflow_id": "test",
+            "workflow_name": "",
+            "title": "",
+            "branch": "main",
+            "event": "",
+            "url": "",
+            "attempt": 0,
+            "state": "success",
+            "terminal": true,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "0001-01-01T00:00:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": null,
+            "duration_kind": ""
+          }
+        ],
+        "coverage": {
+          "partial": false,
+          "fetched_runs": 0,
+          "oldest_fetched_at": null
+        },
+        "health": {
+          "state": "healthy",
+          "message": "",
+          "last_attempt_at": "2026-10-14T18:40:00Z",
+          "last_success_at": "2026-10-14T18:40:00Z",
+          "retry_at": null
+        },
+        "workflow_names": null,
+        "workflow_files": [
+          ".github/workflows/test.yml"
+        ],
+        "workflow_files_branch": "main"
+      }
+    ],
+    "runners": null,
+    "has_runners": false,
+    "overview": {
+      "workflows": [
+        {
+          "file_exists": null,
+          "key": "9:github/124:test",
+          "repository": {
+            "key": "github/12",
+            "source": "github",
+            "provider": "github",
+            "id": "12",
+            "owner": "acme",
+            "name": "app",
+            "full_name": "acme/app",
+            "default_branch": "main",
+            "url": "https://github.example.test/acme/app"
+          },
+          "workflow_id": "test",
+          "workflow_url": "",
+          "name": "test",
+          "branch_scope": "main",
+          "runs": [
+            {
+              "id": "1",
+              "workflow_id": "test",
+              "workflow_name": "",
+              "title": "",
+              "branch": "main",
+              "event": "",
+              "url": "",
+              "attempt": 0,
+              "state": "success",
+              "terminal": true,
+              "raw_status": "",
+              "raw_conclusion": "",
+              "created_at": "0001-01-01T00:00:00Z",
+              "started_at": null,
+              "finished_at": null,
+              "duration_ms": null,
+              "duration_kind": ""
+            }
+          ],
+          "latest_run": {
+            "id": "1",
+            "workflow_id": "test",
+            "workflow_name": "",
+            "title": "",
+            "branch": "main",
+            "event": "",
+            "url": "",
+            "attempt": 0,
+            "state": "success",
+            "terminal": true,
+            "raw_status": "",
+            "raw_conclusion": "",
+            "created_at": "0001-01-01T00:00:00Z",
+            "started_at": null,
+            "finished_at": null,
+            "duration_ms": null,
+            "duration_kind": ""
+          },
+          "last_completed_duration_ms": null,
+          "duration_kind": "",
+          "success_rate": 1,
+          "eligible_runs": 1,
+          "coverage": {
+            "partial": false,
+            "fetched_runs": 0,
+            "oldest_fetched_at": null
+          },
+          "health": {
+            "state": "healthy",
+            "message": "",
+            "last_attempt_at": "2026-10-14T18:40:00Z",
+            "last_success_at": "2026-10-14T18:40:00Z",
+            "retry_at": null
+          }
+        }
+      ],
+      "sources": [
+        {
+          "name": "github",
+          "provider": "github",
+          "state": "healthy",
+          "repositories": [
+            "github/12"
+          ],
+          "issues": [],
+          "last_discovery_at": null
+        }
+      ],
+      "runners": [],
+      "generated_at": "2026-11-20T12:00:00Z",
+      "poll_interval_seconds": 60
+    }
+  }
+]

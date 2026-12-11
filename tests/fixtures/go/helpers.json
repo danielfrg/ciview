@@ -1,0 +1,5581 @@
+{
+  "allowed_hosts": [
+    {
+      "in": "",
+      "out": {
+        "hosts": null,
+        "ok": true
+      }
+    },
+    {
+      "in": "  ",
+      "out": {
+        "hosts": null,
+        "ok": true
+      }
+    },
+    {
+      "in": "example.net",
+      "out": {
+        "hosts": [
+          "example.net"
+        ],
+        "ok": true
+      }
+    },
+    {
+      "in": "example.net, [::1]",
+      "out": {
+        "hosts": [
+          "example.net",
+          "::1"
+        ],
+        "ok": true
+      }
+    },
+    {
+      "in": "Example.NET,192.0.2.10",
+      "out": {
+        "hosts": [
+          "example.net",
+          "192.0.2.10"
+        ],
+        "ok": true
+      }
+    },
+    {
+      "in": "https://example.net",
+      "out": {
+        "hosts": null,
+        "ok": false
+      }
+    },
+    {
+      "in": "*.example.net",
+      "out": {
+        "hosts": null,
+        "ok": false
+      }
+    },
+    {
+      "in": "bad:8080",
+      "out": {
+        "hosts": null,
+        "ok": false
+      }
+    },
+    {
+      "in": "a,,b",
+      "out": {
+        "hosts": null,
+        "ok": false
+      }
+    },
+    {
+      "in": "[2001:db8::1]",
+      "out": {
+        "hosts": [
+          "2001:db8::1"
+        ],
+        "ok": true
+      }
+    },
+    {
+      "in": "2001:db8::1",
+      "out": {
+        "hosts": [
+          "2001:db8::1"
+        ],
+        "ok": true
+      }
+    },
+    {
+      "in": "-bad.example",
+      "out": {
+        "hosts": null,
+        "ok": false
+      }
+    },
+    {
+      "in": "a..b",
+      "out": {
+        "hosts": null,
+        "ok": false
+      }
+    },
+    {
+      "in": "exa_mple.net",
+      "out": {
+        "hosts": null,
+        "ok": false
+      }
+    },
+    {
+      "in": "example.net:",
+      "out": {
+        "hosts": null,
+        "ok": false
+      }
+    },
+    {
+      "in": "localhost",
+      "out": {
+        "hosts": [
+          "localhost"
+        ],
+        "ok": true
+      }
+    }
+  ],
+  "branch_scope": [
+    {
+      "in": {
+        "scope": "all",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "github",
+          "id": "42",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "event": "push",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": true
+    },
+    {
+      "in": {
+        "scope": "all",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "github",
+          "id": "42",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "release",
+          "event": "push",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": true
+    },
+    {
+      "in": {
+        "scope": "all",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "github",
+          "id": "42",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "event": "pull_request",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": true
+    },
+    {
+      "in": {
+        "scope": "all",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "github",
+          "id": "42",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "head_repository_id": "42",
+          "event": "pull_request",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": true
+    },
+    {
+      "in": {
+        "scope": "all",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "github",
+          "id": "42",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "head_repository_id": "99",
+          "event": "pull_request_target",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": true
+    },
+    {
+      "in": {
+        "scope": "all",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "github",
+          "id": "42",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "head_repository_id": "99",
+          "event": "push",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": true
+    },
+    {
+      "in": {
+        "scope": "all",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "github",
+          "id": "42",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "event": "pull_request_review",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": true
+    },
+    {
+      "in": {
+        "scope": "all",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "github",
+          "id": "42",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "head_repository_id": "42",
+          "event": "pull_request_review_comment",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": true
+    },
+    {
+      "in": {
+        "scope": "all",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "github",
+          "id": "42",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "event": "",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": true
+    },
+    {
+      "in": {
+        "scope": "all",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "github",
+          "id": "",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "event": "push",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": true
+    },
+    {
+      "in": {
+        "scope": "all",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "github",
+          "id": "",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "release",
+          "event": "push",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": true
+    },
+    {
+      "in": {
+        "scope": "all",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "github",
+          "id": "",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "event": "pull_request",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": true
+    },
+    {
+      "in": {
+        "scope": "all",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "github",
+          "id": "",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "head_repository_id": "42",
+          "event": "pull_request",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": true
+    },
+    {
+      "in": {
+        "scope": "all",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "github",
+          "id": "",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "head_repository_id": "99",
+          "event": "pull_request_target",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": true
+    },
+    {
+      "in": {
+        "scope": "all",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "github",
+          "id": "",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "head_repository_id": "99",
+          "event": "push",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": true
+    },
+    {
+      "in": {
+        "scope": "all",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "github",
+          "id": "",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "event": "pull_request_review",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": true
+    },
+    {
+      "in": {
+        "scope": "all",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "github",
+          "id": "",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "head_repository_id": "42",
+          "event": "pull_request_review_comment",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": true
+    },
+    {
+      "in": {
+        "scope": "all",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "github",
+          "id": "",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "event": "",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": true
+    },
+    {
+      "in": {
+        "scope": "all",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "forgejo",
+          "id": "42",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "event": "push",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": true
+    },
+    {
+      "in": {
+        "scope": "all",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "forgejo",
+          "id": "42",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "release",
+          "event": "push",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": true
+    },
+    {
+      "in": {
+        "scope": "all",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "forgejo",
+          "id": "42",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "event": "pull_request",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": true
+    },
+    {
+      "in": {
+        "scope": "all",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "forgejo",
+          "id": "42",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "head_repository_id": "42",
+          "event": "pull_request",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": true
+    },
+    {
+      "in": {
+        "scope": "all",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "forgejo",
+          "id": "42",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "head_repository_id": "99",
+          "event": "pull_request_target",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": true
+    },
+    {
+      "in": {
+        "scope": "all",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "forgejo",
+          "id": "42",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "head_repository_id": "99",
+          "event": "push",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": true
+    },
+    {
+      "in": {
+        "scope": "all",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "forgejo",
+          "id": "42",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "event": "pull_request_review",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": true
+    },
+    {
+      "in": {
+        "scope": "all",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "forgejo",
+          "id": "42",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "head_repository_id": "42",
+          "event": "pull_request_review_comment",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": true
+    },
+    {
+      "in": {
+        "scope": "all",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "forgejo",
+          "id": "42",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "event": "",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": true
+    },
+    {
+      "in": {
+        "scope": "default",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "github",
+          "id": "42",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "event": "push",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": true
+    },
+    {
+      "in": {
+        "scope": "default",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "github",
+          "id": "42",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "release",
+          "event": "push",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": false
+    },
+    {
+      "in": {
+        "scope": "default",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "github",
+          "id": "42",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "event": "pull_request",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": false
+    },
+    {
+      "in": {
+        "scope": "default",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "github",
+          "id": "42",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "head_repository_id": "42",
+          "event": "pull_request",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": true
+    },
+    {
+      "in": {
+        "scope": "default",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "github",
+          "id": "42",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "head_repository_id": "99",
+          "event": "pull_request_target",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": false
+    },
+    {
+      "in": {
+        "scope": "default",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "github",
+          "id": "42",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "head_repository_id": "99",
+          "event": "push",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": false
+    },
+    {
+      "in": {
+        "scope": "default",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "github",
+          "id": "42",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "event": "pull_request_review",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": false
+    },
+    {
+      "in": {
+        "scope": "default",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "github",
+          "id": "42",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "head_repository_id": "42",
+          "event": "pull_request_review_comment",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": true
+    },
+    {
+      "in": {
+        "scope": "default",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "github",
+          "id": "42",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "event": "",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": true
+    },
+    {
+      "in": {
+        "scope": "default",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "github",
+          "id": "",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "event": "push",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": true
+    },
+    {
+      "in": {
+        "scope": "default",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "github",
+          "id": "",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "release",
+          "event": "push",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": false
+    },
+    {
+      "in": {
+        "scope": "default",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "github",
+          "id": "",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "event": "pull_request",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": false
+    },
+    {
+      "in": {
+        "scope": "default",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "github",
+          "id": "",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "head_repository_id": "42",
+          "event": "pull_request",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": false
+    },
+    {
+      "in": {
+        "scope": "default",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "github",
+          "id": "",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "head_repository_id": "99",
+          "event": "pull_request_target",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": false
+    },
+    {
+      "in": {
+        "scope": "default",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "github",
+          "id": "",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "head_repository_id": "99",
+          "event": "push",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": true
+    },
+    {
+      "in": {
+        "scope": "default",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "github",
+          "id": "",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "event": "pull_request_review",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": false
+    },
+    {
+      "in": {
+        "scope": "default",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "github",
+          "id": "",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "head_repository_id": "42",
+          "event": "pull_request_review_comment",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": false
+    },
+    {
+      "in": {
+        "scope": "default",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "github",
+          "id": "",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "event": "",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": true
+    },
+    {
+      "in": {
+        "scope": "default",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "forgejo",
+          "id": "42",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "event": "push",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": true
+    },
+    {
+      "in": {
+        "scope": "default",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "forgejo",
+          "id": "42",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "release",
+          "event": "push",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": false
+    },
+    {
+      "in": {
+        "scope": "default",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "forgejo",
+          "id": "42",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "event": "pull_request",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": true
+    },
+    {
+      "in": {
+        "scope": "default",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "forgejo",
+          "id": "42",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "head_repository_id": "42",
+          "event": "pull_request",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": true
+    },
+    {
+      "in": {
+        "scope": "default",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "forgejo",
+          "id": "42",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "head_repository_id": "99",
+          "event": "pull_request_target",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": false
+    },
+    {
+      "in": {
+        "scope": "default",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "forgejo",
+          "id": "42",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "head_repository_id": "99",
+          "event": "push",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": false
+    },
+    {
+      "in": {
+        "scope": "default",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "forgejo",
+          "id": "42",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "event": "pull_request_review",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": true
+    },
+    {
+      "in": {
+        "scope": "default",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "forgejo",
+          "id": "42",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "head_repository_id": "42",
+          "event": "pull_request_review_comment",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": true
+    },
+    {
+      "in": {
+        "scope": "default",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "forgejo",
+          "id": "42",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "event": "",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": true
+    },
+    {
+      "in": {
+        "scope": "main",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "github",
+          "id": "42",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "event": "push",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": true
+    },
+    {
+      "in": {
+        "scope": "main",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "github",
+          "id": "42",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "release",
+          "event": "push",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": false
+    },
+    {
+      "in": {
+        "scope": "main",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "github",
+          "id": "42",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "event": "pull_request",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": false
+    },
+    {
+      "in": {
+        "scope": "main",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "github",
+          "id": "42",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "head_repository_id": "42",
+          "event": "pull_request",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": true
+    },
+    {
+      "in": {
+        "scope": "main",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "github",
+          "id": "42",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "head_repository_id": "99",
+          "event": "pull_request_target",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": false
+    },
+    {
+      "in": {
+        "scope": "main",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "github",
+          "id": "42",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "head_repository_id": "99",
+          "event": "push",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": false
+    },
+    {
+      "in": {
+        "scope": "main",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "github",
+          "id": "42",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "event": "pull_request_review",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": false
+    },
+    {
+      "in": {
+        "scope": "main",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "github",
+          "id": "42",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "head_repository_id": "42",
+          "event": "pull_request_review_comment",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": true
+    },
+    {
+      "in": {
+        "scope": "main",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "github",
+          "id": "42",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "event": "",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": true
+    },
+    {
+      "in": {
+        "scope": "main",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "github",
+          "id": "",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "event": "push",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": true
+    },
+    {
+      "in": {
+        "scope": "main",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "github",
+          "id": "",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "release",
+          "event": "push",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": false
+    },
+    {
+      "in": {
+        "scope": "main",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "github",
+          "id": "",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "event": "pull_request",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": false
+    },
+    {
+      "in": {
+        "scope": "main",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "github",
+          "id": "",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "head_repository_id": "42",
+          "event": "pull_request",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": false
+    },
+    {
+      "in": {
+        "scope": "main",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "github",
+          "id": "",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "head_repository_id": "99",
+          "event": "pull_request_target",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": false
+    },
+    {
+      "in": {
+        "scope": "main",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "github",
+          "id": "",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "head_repository_id": "99",
+          "event": "push",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": true
+    },
+    {
+      "in": {
+        "scope": "main",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "github",
+          "id": "",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "event": "pull_request_review",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": false
+    },
+    {
+      "in": {
+        "scope": "main",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "github",
+          "id": "",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "head_repository_id": "42",
+          "event": "pull_request_review_comment",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": false
+    },
+    {
+      "in": {
+        "scope": "main",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "github",
+          "id": "",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "event": "",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": true
+    },
+    {
+      "in": {
+        "scope": "main",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "forgejo",
+          "id": "42",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "event": "push",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": true
+    },
+    {
+      "in": {
+        "scope": "main",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "forgejo",
+          "id": "42",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "release",
+          "event": "push",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": false
+    },
+    {
+      "in": {
+        "scope": "main",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "forgejo",
+          "id": "42",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "event": "pull_request",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": true
+    },
+    {
+      "in": {
+        "scope": "main",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "forgejo",
+          "id": "42",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "head_repository_id": "42",
+          "event": "pull_request",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": true
+    },
+    {
+      "in": {
+        "scope": "main",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "forgejo",
+          "id": "42",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "head_repository_id": "99",
+          "event": "pull_request_target",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": false
+    },
+    {
+      "in": {
+        "scope": "main",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "forgejo",
+          "id": "42",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "head_repository_id": "99",
+          "event": "push",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": false
+    },
+    {
+      "in": {
+        "scope": "main",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "forgejo",
+          "id": "42",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "event": "pull_request_review",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": true
+    },
+    {
+      "in": {
+        "scope": "main",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "forgejo",
+          "id": "42",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "head_repository_id": "42",
+          "event": "pull_request_review_comment",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": true
+    },
+    {
+      "in": {
+        "scope": "main",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "forgejo",
+          "id": "42",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "event": "",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": true
+    },
+    {
+      "in": {
+        "scope": "release",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "github",
+          "id": "42",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "event": "push",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": false
+    },
+    {
+      "in": {
+        "scope": "release",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "github",
+          "id": "42",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "release",
+          "event": "push",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": true
+    },
+    {
+      "in": {
+        "scope": "release",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "github",
+          "id": "42",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "event": "pull_request",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": false
+    },
+    {
+      "in": {
+        "scope": "release",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "github",
+          "id": "42",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "head_repository_id": "42",
+          "event": "pull_request",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": false
+    },
+    {
+      "in": {
+        "scope": "release",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "github",
+          "id": "42",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "head_repository_id": "99",
+          "event": "pull_request_target",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": false
+    },
+    {
+      "in": {
+        "scope": "release",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "github",
+          "id": "42",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "head_repository_id": "99",
+          "event": "push",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": false
+    },
+    {
+      "in": {
+        "scope": "release",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "github",
+          "id": "42",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "event": "pull_request_review",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": false
+    },
+    {
+      "in": {
+        "scope": "release",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "github",
+          "id": "42",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "head_repository_id": "42",
+          "event": "pull_request_review_comment",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": false
+    },
+    {
+      "in": {
+        "scope": "release",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "github",
+          "id": "42",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "event": "",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": false
+    },
+    {
+      "in": {
+        "scope": "release",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "github",
+          "id": "",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "event": "push",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": false
+    },
+    {
+      "in": {
+        "scope": "release",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "github",
+          "id": "",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "release",
+          "event": "push",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": true
+    },
+    {
+      "in": {
+        "scope": "release",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "github",
+          "id": "",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "event": "pull_request",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": false
+    },
+    {
+      "in": {
+        "scope": "release",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "github",
+          "id": "",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "head_repository_id": "42",
+          "event": "pull_request",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": false
+    },
+    {
+      "in": {
+        "scope": "release",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "github",
+          "id": "",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "head_repository_id": "99",
+          "event": "pull_request_target",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": false
+    },
+    {
+      "in": {
+        "scope": "release",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "github",
+          "id": "",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "head_repository_id": "99",
+          "event": "push",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": false
+    },
+    {
+      "in": {
+        "scope": "release",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "github",
+          "id": "",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "event": "pull_request_review",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": false
+    },
+    {
+      "in": {
+        "scope": "release",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "github",
+          "id": "",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "head_repository_id": "42",
+          "event": "pull_request_review_comment",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": false
+    },
+    {
+      "in": {
+        "scope": "release",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "github",
+          "id": "",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "event": "",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": false
+    },
+    {
+      "in": {
+        "scope": "release",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "forgejo",
+          "id": "42",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "event": "push",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": false
+    },
+    {
+      "in": {
+        "scope": "release",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "forgejo",
+          "id": "42",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "release",
+          "event": "push",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": true
+    },
+    {
+      "in": {
+        "scope": "release",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "forgejo",
+          "id": "42",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "event": "pull_request",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": false
+    },
+    {
+      "in": {
+        "scope": "release",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "forgejo",
+          "id": "42",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "head_repository_id": "42",
+          "event": "pull_request",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": false
+    },
+    {
+      "in": {
+        "scope": "release",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "forgejo",
+          "id": "42",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "head_repository_id": "99",
+          "event": "pull_request_target",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": false
+    },
+    {
+      "in": {
+        "scope": "release",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "forgejo",
+          "id": "42",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "head_repository_id": "99",
+          "event": "push",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": false
+    },
+    {
+      "in": {
+        "scope": "release",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "forgejo",
+          "id": "42",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "event": "pull_request_review",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": false
+    },
+    {
+      "in": {
+        "scope": "release",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "forgejo",
+          "id": "42",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "head_repository_id": "42",
+          "event": "pull_request_review_comment",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": false
+    },
+    {
+      "in": {
+        "scope": "release",
+        "repository": {
+          "key": "",
+          "source": "",
+          "provider": "forgejo",
+          "id": "42",
+          "owner": "",
+          "name": "",
+          "full_name": "",
+          "default_branch": "main",
+          "url": ""
+        },
+        "run": {
+          "id": "",
+          "workflow_id": "",
+          "workflow_name": "",
+          "title": "",
+          "branch": "main",
+          "event": "",
+          "url": "",
+          "attempt": 0,
+          "state": "",
+          "terminal": false,
+          "raw_status": "",
+          "raw_conclusion": "",
+          "created_at": "0001-01-01T00:00:00Z",
+          "started_at": null,
+          "finished_at": null,
+          "duration_ms": null,
+          "duration_kind": ""
+        }
+      },
+      "out": false
+    }
+  ],
+  "provider_error": [
+    {
+      "in": "authentication",
+      "out": "provider authentication failed"
+    },
+    {
+      "in": "auth",
+      "out": "provider authentication failed"
+    },
+    {
+      "in": "unauthorized",
+      "out": "provider authentication failed"
+    },
+    {
+      "in": "permission",
+      "out": "provider permission denied"
+    },
+    {
+      "in": "forbidden",
+      "out": "provider permission denied"
+    },
+    {
+      "in": "not_found",
+      "out": "provider repository or run not found"
+    },
+    {
+      "in": "missing",
+      "out": "provider repository or run not found"
+    },
+    {
+      "in": "rate_limit",
+      "out": "provider rate limit reached"
+    },
+    {
+      "in": "rate_limited",
+      "out": "provider rate limit reached"
+    },
+    {
+      "in": "unavailable",
+      "out": "provider unavailable"
+    },
+    {
+      "in": "upstream",
+      "out": "provider unavailable"
+    },
+    {
+      "in": "invalid_data",
+      "out": "provider request failed"
+    },
+    {
+      "in": "unsafe_url",
+      "out": "provider request failed"
+    },
+    {
+      "in": "configuration",
+      "out": "provider request failed"
+    },
+    {
+      "in": "incomplete",
+      "out": "provider request failed"
+    },
+    {
+      "in": "",
+      "out": "provider request failed"
+    }
+  ],
+  "retry_at": [
+    {
+      "in": {},
+      "out": null
+    },
+    {
+      "in": {
+        "Retry-After": "30"
+      },
+      "out": "2026-11-20T12:00:30Z"
+    },
+    {
+      "in": {
+        "Retry-After": "0"
+      },
+      "out": "2026-11-20T12:00:00Z"
+    },
+    {
+      "in": {
+        "Retry-After": "-5"
+      },
+      "out": null
+    },
+    {
+      "in": {
+        "Retry-After": "soon"
+      },
+      "out": null
+    },
+    {
+      "in": {
+        "Retry-After": "Fri, 20 Nov 2026 12:10:00 GMT"
+      },
+      "out": "2026-11-20T12:10:00Z"
+    },
+    {
+      "in": {
+        "Retry-After": "Fri, 20 Nov 2026 11:00:00 GMT"
+      },
+      "out": "2026-11-20T12:00:00Z"
+    },
+    {
+      "in": {
+        "X-RateLimit-Remaining": "0",
+        "X-RateLimit-Reset": "1795176600"
+      },
+      "out": "2026-11-20T12:10:00Z"
+    },
+    {
+      "in": {
+        "X-RateLimit-Remaining": "5",
+        "X-RateLimit-Reset": "1795176600"
+      },
+      "out": null
+    },
+    {
+      "in": {
+        "X-RateLimit-Remaining": "0",
+        "X-RateLimit-Reset": "x"
+      },
+      "out": null
+    },
+    {
+      "in": {
+        "X-RateLimit-Remaining": "0",
+        "X-RateLimit-Reset": "1000"
+      },
+      "out": "2026-11-20T12:00:00Z"
+    },
+    {
+      "in": {
+        "Retry-After": "30",
+        "X-RateLimit-Remaining": "0",
+        "X-RateLimit-Reset": "1795176600"
+      },
+      "out": "2026-11-20T12:10:00Z"
+    },
+    {
+      "in": {
+        "Retry-After": "99999999999"
+      },
+      "out": null
+    },
+    {
+      "in": {
+        "Retry-After": "Friday, 20-Nov-26 12:10:00 GMT"
+      },
+      "out": "2026-11-20T12:10:00Z"
+    },
+    {
+      "in": {
+        "Retry-After": "Fri Nov 20 12:10:00 2026"
+      },
+      "out": "2026-11-20T12:10:00Z"
+    }
+  ],
+  "runner_scope": [
+    {
+      "in": "org:acme",
+      "out": {
+        "ok": true,
+        "org": "acme",
+        "repo": ""
+      }
+    },
+    {
+      "in": "repo:acme/app",
+      "out": {
+        "ok": true,
+        "org": "",
+        "repo": "acme/app"
+      }
+    },
+    {
+      "in": "org:",
+      "out": {
+        "ok": false,
+        "org": "",
+        "repo": ""
+      }
+    },
+    {
+      "in": "org:a/b",
+      "out": {
+        "ok": false,
+        "org": "",
+        "repo": ""
+      }
+    },
+    {
+      "in": "repo:onlyowner",
+      "out": {
+        "ok": false,
+        "org": "",
+        "repo": ""
+      }
+    },
+    {
+      "in": "repo:a/b/c",
+      "out": {
+        "ok": false,
+        "org": "",
+        "repo": ""
+      }
+    },
+    {
+      "in": "repo:../x",
+      "out": {
+        "ok": false,
+        "org": "",
+        "repo": ""
+      }
+    },
+    {
+      "in": "team:x",
+      "out": {
+        "ok": false,
+        "org": "",
+        "repo": ""
+      }
+    },
+    {
+      "in": "acme",
+      "out": {
+        "ok": false,
+        "org": "",
+        "repo": ""
+      }
+    },
+    {
+      "in": "org:a..b",
+      "out": {
+        "ok": false,
+        "org": "",
+        "repo": ""
+      }
+    },
+    {
+      "in": "org:-a",
+      "out": {
+        "ok": false,
+        "org": "",
+        "repo": ""
+      }
+    },
+    {
+      "in": "repo:a/.b",
+      "out": {
+        "ok": false,
+        "org": "",
+        "repo": ""
+      }
+    },
+    {
+      "in": "org:_a.b-c",
+      "out": {
+        "ok": true,
+        "org": "_a.b-c",
+        "repo": ""
+      }
+    },
+    {
+      "in": "ORG:acme",
+      "out": {
+        "ok": false,
+        "org": "",
+        "repo": ""
+      }
+    },
+    {
+      "in": "repo:a/b:c",
+      "out": {
+        "ok": false,
+        "org": "",
+        "repo": ""
+      }
+    }
+  ],
+  "safe_url": [
+    {
+      "in": "https://github.com/acme/app/actions/runs/1",
+      "out": "https://github.com/acme/app/actions/runs/1"
+    },
+    {
+      "in": "http://forgejo.example.test/a b",
+      "out": "http://forgejo.example.test/a%20b"
+    },
+    {
+      "in": "ftp://example.com/x",
+      "out": ""
+    },
+    {
+      "in": "https://user:pw@example.com/x",
+      "out": ""
+    },
+    {
+      "in": "//example.com/x",
+      "out": ""
+    },
+    {
+      "in": "",
+      "out": ""
+    },
+    {
+      "in": "not a url",
+      "out": ""
+    },
+    {
+      "in": "https://example.com",
+      "out": "https://example.com"
+    },
+    {
+      "in": "HTTPS://Example.com/Path?q=1#frag",
+      "out": "https://Example.com/Path?q=1#frag"
+    },
+    {
+      "in": "https://example.com/%zz",
+      "out": ""
+    },
+    {
+      "in": "javascript:alert(1)",
+      "out": ""
+    },
+    {
+      "in": "https://example.com/a%2Fb",
+      "out": "https://example.com/a%2Fb"
+    },
+    {
+      "in": "https://example.com/é",
+      "out": "https://example.com/%C3%A9"
+    }
+  ],
+  "segment": [
+    {
+      "in": "acme",
+      "out": true
+    },
+    {
+      "in": "",
+      "out": false
+    },
+    {
+      "in": ".",
+      "out": false
+    },
+    {
+      "in": "..",
+      "out": false
+    },
+    {
+      "in": "a/b",
+      "out": false
+    },
+    {
+      "in": "a\\b",
+      "out": false
+    },
+    {
+      "in": "a?b",
+      "out": false
+    },
+    {
+      "in": "a#b",
+      "out": false
+    },
+    {
+      "in": "a%b",
+      "out": false
+    },
+    {
+      "in": "a b",
+      "out": true
+    },
+    {
+      "in": "a\nb",
+      "out": false
+    },
+    {
+      "in": "...",
+      "out": true
+    },
+    {
+      "in": "é",
+      "out": true
+    }
+  ],
+  "stable_key": [
+    {
+      "in": [
+        "source",
+        "github",
+        "https://api.github.com",
+        "12"
+      ],
+      "out": "e0dfdbba48be90c2811cb3b565cf36c0b365134d065a8f8987d22844e00d426c"
+    },
+    {
+      "in": [
+        "a",
+        "b"
+      ],
+      "out": "0473ef2dc0d324ab659d3580c1134e9d812035905c4781fdd6d529b0c6860e13"
+    },
+    {
+      "in": [],
+      "out": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "in": [
+        "",
+        ""
+      ],
+      "out": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+    },
+    {
+      "in": [
+        "quote\"d",
+        "é",
+        "\u003c\u0026\u003e"
+      ],
+      "out": "4bbf0a3317401b6ecc91a4dc4bb4b9898951306030e092022c0d1565100e07b8"
+    }
+  ],
+  "timestamp": [
+    {
+      "in": "2026-10-14T12:00:00Z",
+      "out": "2026-10-14T12:00:00Z"
+    },
+    {
+      "in": "2026-10-14T12:00:00.123456789Z",
+      "out": "2026-10-14T12:00:00.123456789Z"
+    },
+    {
+      "in": "2026-10-14T14:00:00+02:00",
+      "out": "2026-10-14T12:00:00Z"
+    },
+    {
+      "in": "2026-10-14T12:00:00.5-07:00",
+      "out": "2026-10-14T19:00:00.5Z"
+    },
+    {
+      "in": "",
+      "out": null
+    },
+    {
+      "in": "0001-01-01T00:00:00Z",
+      "out": null
+    },
+    {
+      "in": "1970-01-01T00:00:00Z",
+      "out": null
+    },
+    {
+      "in": "1970-01-01T00:00:01Z",
+      "out": "1970-01-01T00:00:01Z"
+    },
+    {
+      "in": "2026-10-14",
+      "out": null
+    },
+    {
+      "in": "2026-10-14 12:00:00",
+      "out": null
+    },
+    {
+      "in": "2026-10-14T12:00:00",
+      "out": null
+    },
+    {
+      "in": "not a time",
+      "out": null
+    },
+    {
+      "in": "2026-10-14T12:00:00.1200Z",
+      "out": "2026-10-14T12:00:00.12Z"
+    }
+  ],
+  "transport": [
+    {
+      "in": "http://github.example.test",
+      "out": {
+        "base": "http://github.example.test",
+        "endpoint /a b/c?ref=feature/x y\u0026z=é": {
+          "error": null,
+          "url": "http://github.example.test/a%20b/c?ref=feature%2Fx+y\u0026z=%C3%A9"
+        },
+        "endpoint /a%2Fb?": {
+          "error": null,
+          "url": "http://github.example.test/a%252Fb"
+        },
+        "endpoint /a/../b?": {
+          "error": {
+            "kind": "invalid_data",
+            "message": "Invalid provider resource path",
+            "retry": false
+          },
+          "url": ""
+        },
+        "endpoint /a//b?": {
+          "error": {
+            "kind": "invalid_data",
+            "message": "Invalid provider resource path",
+            "retry": false
+          },
+          "url": ""
+        },
+        "endpoint /a/?": {
+          "error": {
+            "kind": "invalid_data",
+            "message": "Invalid provider resource path",
+            "retry": false
+          },
+          "url": ""
+        },
+        "endpoint /a\\b?": {
+          "error": {
+            "kind": "invalid_data",
+            "message": "Invalid provider resource path",
+            "retry": false
+          },
+          "url": ""
+        },
+        "endpoint /contents/.github/workflows?ref=main": {
+          "error": null,
+          "url": "http://github.example.test/contents/.github/workflows?ref=main"
+        },
+        "endpoint /repos/acme/app/actions/runs?page=2\u0026per_page=100": {
+          "error": null,
+          "url": "http://github.example.test/repos/acme/app/actions/runs?page=2\u0026per_page=100"
+        },
+        "endpoint /repos/acme/app?": {
+          "error": null,
+          "url": "http://github.example.test/repos/acme/app"
+        },
+        "endpoint repos?": {
+          "error": {
+            "kind": "invalid_data",
+            "message": "Invalid provider resource path",
+            "retry": false
+          },
+          "url": ""
+        },
+        "next ": {
+          "error": null,
+          "url": ""
+        },
+        "next \u003c%zz\u003e; rel=\"next\"": {
+          "error": {
+            "kind": "unsafe_url",
+            "message": "Provider pagination URL was rejected",
+            "retry": false
+          },
+          "url": ""
+        },
+        "next \u003c/orgs/acme/repos?page=2\u003e; rel=\"next\", \u003c/x\u003e; rel=\"last\"": {
+          "error": null,
+          "url": "http://github.example.test/orgs/acme/repos?page=2"
+        },
+        "next \u003c?page=3\u003e; rel=\"prev next\"": {
+          "error": null,
+          "url": "http://github.example.test/orgs/acme/repos?page=3"
+        },
+        "next \u003chttp://github.example.test/../x\u003e; rel=next": {
+          "error": null,
+          "url": "http://github.example.test/x"
+        },
+        "next \u003chttp://github.example.test/orgs/acme/repos?page=2\u003e; rel=\"next\"": {
+          "error": null,
+          "url": "http://github.example.test/orgs/acme/repos?page=2"
+        },
+        "next \u003chttp://github.example.test/x#frag\u003e; rel=\"next\"": {
+          "error": {
+            "kind": "unsafe_url",
+            "message": "Provider pagination URL was rejected",
+            "retry": false
+          },
+          "url": ""
+        },
+        "next \u003chttp://github.example.test/x\u003e; rel=\"last\"": {
+          "error": null,
+          "url": ""
+        },
+        "next \u003chttp://other.example.test/x\u003e; rel=\"next\"": {
+          "error": {
+            "kind": "unsafe_url",
+            "message": "Provider pagination URL was rejected",
+            "retry": false
+          },
+          "url": ""
+        },
+        "next http://x; rel=\"next\"": {
+          "error": {
+            "kind": "invalid_data",
+            "message": "Provider pagination was invalid",
+            "retry": false
+          },
+          "url": ""
+        },
+        "ok": true
+      }
+    },
+    {
+      "in": "http://github.example.test/",
+      "out": {
+        "base": "http://github.example.test",
+        "endpoint /a b/c?ref=feature/x y\u0026z=é": {
+          "error": null,
+          "url": "http://github.example.test/a%20b/c?ref=feature%2Fx+y\u0026z=%C3%A9"
+        },
+        "endpoint /a%2Fb?": {
+          "error": null,
+          "url": "http://github.example.test/a%252Fb"
+        },
+        "endpoint /a/../b?": {
+          "error": {
+            "kind": "invalid_data",
+            "message": "Invalid provider resource path",
+            "retry": false
+          },
+          "url": ""
+        },
+        "endpoint /a//b?": {
+          "error": {
+            "kind": "invalid_data",
+            "message": "Invalid provider resource path",
+            "retry": false
+          },
+          "url": ""
+        },
+        "endpoint /a/?": {
+          "error": {
+            "kind": "invalid_data",
+            "message": "Invalid provider resource path",
+            "retry": false
+          },
+          "url": ""
+        },
+        "endpoint /a\\b?": {
+          "error": {
+            "kind": "invalid_data",
+            "message": "Invalid provider resource path",
+            "retry": false
+          },
+          "url": ""
+        },
+        "endpoint /contents/.github/workflows?ref=main": {
+          "error": null,
+          "url": "http://github.example.test/contents/.github/workflows?ref=main"
+        },
+        "endpoint /repos/acme/app/actions/runs?page=2\u0026per_page=100": {
+          "error": null,
+          "url": "http://github.example.test/repos/acme/app/actions/runs?page=2\u0026per_page=100"
+        },
+        "endpoint /repos/acme/app?": {
+          "error": null,
+          "url": "http://github.example.test/repos/acme/app"
+        },
+        "endpoint repos?": {
+          "error": {
+            "kind": "invalid_data",
+            "message": "Invalid provider resource path",
+            "retry": false
+          },
+          "url": ""
+        },
+        "next ": {
+          "error": null,
+          "url": ""
+        },
+        "next \u003c%zz\u003e; rel=\"next\"": {
+          "error": {
+            "kind": "unsafe_url",
+            "message": "Provider pagination URL was rejected",
+            "retry": false
+          },
+          "url": ""
+        },
+        "next \u003c/orgs/acme/repos?page=2\u003e; rel=\"next\", \u003c/x\u003e; rel=\"last\"": {
+          "error": null,
+          "url": "http://github.example.test/orgs/acme/repos?page=2"
+        },
+        "next \u003c?page=3\u003e; rel=\"prev next\"": {
+          "error": null,
+          "url": "http://github.example.test/orgs/acme/repos?page=3"
+        },
+        "next \u003chttp://github.example.test/../x\u003e; rel=next": {
+          "error": null,
+          "url": "http://github.example.test/x"
+        },
+        "next \u003chttp://github.example.test/orgs/acme/repos?page=2\u003e; rel=\"next\"": {
+          "error": null,
+          "url": "http://github.example.test/orgs/acme/repos?page=2"
+        },
+        "next \u003chttp://github.example.test/x#frag\u003e; rel=\"next\"": {
+          "error": {
+            "kind": "unsafe_url",
+            "message": "Provider pagination URL was rejected",
+            "retry": false
+          },
+          "url": ""
+        },
+        "next \u003chttp://github.example.test/x\u003e; rel=\"last\"": {
+          "error": null,
+          "url": ""
+        },
+        "next \u003chttp://other.example.test/x\u003e; rel=\"next\"": {
+          "error": {
+            "kind": "unsafe_url",
+            "message": "Provider pagination URL was rejected",
+            "retry": false
+          },
+          "url": ""
+        },
+        "next http://x; rel=\"next\"": {
+          "error": {
+            "kind": "invalid_data",
+            "message": "Provider pagination was invalid",
+            "retry": false
+          },
+          "url": ""
+        },
+        "ok": true
+      }
+    },
+    {
+      "in": "https://github.example.test/api/v3",
+      "out": {
+        "base": "https://github.example.test/api/v3",
+        "endpoint /a b/c?ref=feature/x y\u0026z=é": {
+          "error": null,
+          "url": "https://github.example.test/api/v3/a%20b/c?ref=feature%2Fx+y\u0026z=%C3%A9"
+        },
+        "endpoint /a%2Fb?": {
+          "error": null,
+          "url": "https://github.example.test/api/v3/a%252Fb"
+        },
+        "endpoint /a/../b?": {
+          "error": {
+            "kind": "invalid_data",
+            "message": "Invalid provider resource path",
+            "retry": false
+          },
+          "url": ""
+        },
+        "endpoint /a//b?": {
+          "error": {
+            "kind": "invalid_data",
+            "message": "Invalid provider resource path",
+            "retry": false
+          },
+          "url": ""
+        },
+        "endpoint /a/?": {
+          "error": {
+            "kind": "invalid_data",
+            "message": "Invalid provider resource path",
+            "retry": false
+          },
+          "url": ""
+        },
+        "endpoint /a\\b?": {
+          "error": {
+            "kind": "invalid_data",
+            "message": "Invalid provider resource path",
+            "retry": false
+          },
+          "url": ""
+        },
+        "endpoint /contents/.github/workflows?ref=main": {
+          "error": null,
+          "url": "https://github.example.test/api/v3/contents/.github/workflows?ref=main"
+        },
+        "endpoint /repos/acme/app/actions/runs?page=2\u0026per_page=100": {
+          "error": null,
+          "url": "https://github.example.test/api/v3/repos/acme/app/actions/runs?page=2\u0026per_page=100"
+        },
+        "endpoint /repos/acme/app?": {
+          "error": null,
+          "url": "https://github.example.test/api/v3/repos/acme/app"
+        },
+        "endpoint repos?": {
+          "error": {
+            "kind": "invalid_data",
+            "message": "Invalid provider resource path",
+            "retry": false
+          },
+          "url": ""
+        },
+        "next ": {
+          "error": null,
+          "url": ""
+        },
+        "next \u003c%zz\u003e; rel=\"next\"": {
+          "error": {
+            "kind": "unsafe_url",
+            "message": "Provider pagination URL was rejected",
+            "retry": false
+          },
+          "url": ""
+        },
+        "next \u003c/orgs/acme/repos?page=2\u003e; rel=\"next\", \u003c/x\u003e; rel=\"last\"": {
+          "error": {
+            "kind": "unsafe_url",
+            "message": "Provider pagination URL was rejected",
+            "retry": false
+          },
+          "url": ""
+        },
+        "next \u003c?page=3\u003e; rel=\"prev next\"": {
+          "error": null,
+          "url": "https://github.example.test/api/v3/orgs/acme/repos?page=3"
+        },
+        "next \u003chttp://other.example.test/x\u003e; rel=\"next\"": {
+          "error": {
+            "kind": "unsafe_url",
+            "message": "Provider pagination URL was rejected",
+            "retry": false
+          },
+          "url": ""
+        },
+        "next \u003chttps://github.example.test/api/v3/../x\u003e; rel=next": {
+          "error": {
+            "kind": "unsafe_url",
+            "message": "Provider pagination URL was rejected",
+            "retry": false
+          },
+          "url": ""
+        },
+        "next \u003chttps://github.example.test/api/v3/orgs/acme/repos?page=2\u003e; rel=\"next\"": {
+          "error": null,
+          "url": "https://github.example.test/api/v3/orgs/acme/repos?page=2"
+        },
+        "next \u003chttps://github.example.test/api/v3/x#frag\u003e; rel=\"next\"": {
+          "error": {
+            "kind": "unsafe_url",
+            "message": "Provider pagination URL was rejected",
+            "retry": false
+          },
+          "url": ""
+        },
+        "next \u003chttps://github.example.test/api/v3/x\u003e; rel=\"last\"": {
+          "error": null,
+          "url": ""
+        },
+        "next http://x; rel=\"next\"": {
+          "error": {
+            "kind": "invalid_data",
+            "message": "Provider pagination was invalid",
+            "retry": false
+          },
+          "url": ""
+        },
+        "ok": true
+      }
+    },
+    {
+      "in": "https://github.example.test/api/v3/",
+      "out": {
+        "base": "https://github.example.test/api/v3",
+        "endpoint /a b/c?ref=feature/x y\u0026z=é": {
+          "error": null,
+          "url": "https://github.example.test/api/v3/a%20b/c?ref=feature%2Fx+y\u0026z=%C3%A9"
+        },
+        "endpoint /a%2Fb?": {
+          "error": null,
+          "url": "https://github.example.test/api/v3/a%252Fb"
+        },
+        "endpoint /a/../b?": {
+          "error": {
+            "kind": "invalid_data",
+            "message": "Invalid provider resource path",
+            "retry": false
+          },
+          "url": ""
+        },
+        "endpoint /a//b?": {
+          "error": {
+            "kind": "invalid_data",
+            "message": "Invalid provider resource path",
+            "retry": false
+          },
+          "url": ""
+        },
+        "endpoint /a/?": {
+          "error": {
+            "kind": "invalid_data",
+            "message": "Invalid provider resource path",
+            "retry": false
+          },
+          "url": ""
+        },
+        "endpoint /a\\b?": {
+          "error": {
+            "kind": "invalid_data",
+            "message": "Invalid provider resource path",
+            "retry": false
+          },
+          "url": ""
+        },
+        "endpoint /contents/.github/workflows?ref=main": {
+          "error": null,
+          "url": "https://github.example.test/api/v3/contents/.github/workflows?ref=main"
+        },
+        "endpoint /repos/acme/app/actions/runs?page=2\u0026per_page=100": {
+          "error": null,
+          "url": "https://github.example.test/api/v3/repos/acme/app/actions/runs?page=2\u0026per_page=100"
+        },
+        "endpoint /repos/acme/app?": {
+          "error": null,
+          "url": "https://github.example.test/api/v3/repos/acme/app"
+        },
+        "endpoint repos?": {
+          "error": {
+            "kind": "invalid_data",
+            "message": "Invalid provider resource path",
+            "retry": false
+          },
+          "url": ""
+        },
+        "next ": {
+          "error": null,
+          "url": ""
+        },
+        "next \u003c%zz\u003e; rel=\"next\"": {
+          "error": {
+            "kind": "unsafe_url",
+            "message": "Provider pagination URL was rejected",
+            "retry": false
+          },
+          "url": ""
+        },
+        "next \u003c/orgs/acme/repos?page=2\u003e; rel=\"next\", \u003c/x\u003e; rel=\"last\"": {
+          "error": {
+            "kind": "unsafe_url",
+            "message": "Provider pagination URL was rejected",
+            "retry": false
+          },
+          "url": ""
+        },
+        "next \u003c?page=3\u003e; rel=\"prev next\"": {
+          "error": null,
+          "url": "https://github.example.test/api/v3/orgs/acme/repos?page=3"
+        },
+        "next \u003chttp://other.example.test/x\u003e; rel=\"next\"": {
+          "error": {
+            "kind": "unsafe_url",
+            "message": "Provider pagination URL was rejected",
+            "retry": false
+          },
+          "url": ""
+        },
+        "next \u003chttps://github.example.test/api/v3/../x\u003e; rel=next": {
+          "error": {
+            "kind": "unsafe_url",
+            "message": "Provider pagination URL was rejected",
+            "retry": false
+          },
+          "url": ""
+        },
+        "next \u003chttps://github.example.test/api/v3/orgs/acme/repos?page=2\u003e; rel=\"next\"": {
+          "error": null,
+          "url": "https://github.example.test/api/v3/orgs/acme/repos?page=2"
+        },
+        "next \u003chttps://github.example.test/api/v3/x#frag\u003e; rel=\"next\"": {
+          "error": {
+            "kind": "unsafe_url",
+            "message": "Provider pagination URL was rejected",
+            "retry": false
+          },
+          "url": ""
+        },
+        "next \u003chttps://github.example.test/api/v3/x\u003e; rel=\"last\"": {
+          "error": null,
+          "url": ""
+        },
+        "next http://x; rel=\"next\"": {
+          "error": {
+            "kind": "invalid_data",
+            "message": "Provider pagination was invalid",
+            "retry": false
+          },
+          "url": ""
+        },
+        "ok": true
+      }
+    },
+    {
+      "in": "ftp://github.example.test",
+      "out": {
+        "error": {
+          "kind": "configuration",
+          "message": "Invalid provider base URL",
+          "retry": false
+        },
+        "ok": false
+      }
+    },
+    {
+      "in": "http://user@github.example.test",
+      "out": {
+        "error": {
+          "kind": "configuration",
+          "message": "Invalid provider base URL",
+          "retry": false
+        },
+        "ok": false
+      }
+    },
+    {
+      "in": "http://github.example.test?x=1",
+      "out": {
+        "error": {
+          "kind": "configuration",
+          "message": "Invalid provider base URL",
+          "retry": false
+        },
+        "ok": false
+      }
+    },
+    {
+      "in": "http://github.example.test#x",
+      "out": {
+        "error": {
+          "kind": "configuration",
+          "message": "Invalid provider base URL",
+          "retry": false
+        },
+        "ok": false
+      }
+    },
+    {
+      "in": "http://github.example.test/a/../b",
+      "out": {
+        "error": {
+          "kind": "configuration",
+          "message": "Invalid provider base URL",
+          "retry": false
+        },
+        "ok": false
+      }
+    },
+    {
+      "in": "http://github.example.test/a%2Fb",
+      "out": {
+        "error": {
+          "kind": "configuration",
+          "message": "Invalid provider base URL",
+          "retry": false
+        },
+        "ok": false
+      }
+    },
+    {
+      "in": "github.example.test",
+      "out": {
+        "error": {
+          "kind": "configuration",
+          "message": "Invalid provider base URL",
+          "retry": false
+        },
+        "ok": false
+      }
+    },
+    {
+      "in": "",
+      "out": {
+        "error": {
+          "kind": "configuration",
+          "message": "Invalid provider base URL",
+          "retry": false
+        },
+        "ok": false
+      }
+    },
+    {
+      "in": "http://github.example.test//",
+      "out": {
+        "base": "http://github.example.test/",
+        "endpoint /a b/c?ref=feature/x y\u0026z=é": {
+          "error": {
+            "kind": "unsafe_url",
+            "message": "Provider request URL was rejected",
+            "retry": false
+          },
+          "url": ""
+        },
+        "endpoint /a%2Fb?": {
+          "error": {
+            "kind": "unsafe_url",
+            "message": "Provider request URL was rejected",
+            "retry": false
+          },
+          "url": ""
+        },
+        "endpoint /a/../b?": {
+          "error": {
+            "kind": "invalid_data",
+            "message": "Invalid provider resource path",
+            "retry": false
+          },
+          "url": ""
+        },
+        "endpoint /a//b?": {
+          "error": {
+            "kind": "invalid_data",
+            "message": "Invalid provider resource path",
+            "retry": false
+          },
+          "url": ""
+        },
+        "endpoint /a/?": {
+          "error": {
+            "kind": "invalid_data",
+            "message": "Invalid provider resource path",
+            "retry": false
+          },
+          "url": ""
+        },
+        "endpoint /a\\b?": {
+          "error": {
+            "kind": "invalid_data",
+            "message": "Invalid provider resource path",
+            "retry": false
+          },
+          "url": ""
+        },
+        "endpoint /contents/.github/workflows?ref=main": {
+          "error": {
+            "kind": "unsafe_url",
+            "message": "Provider request URL was rejected",
+            "retry": false
+          },
+          "url": ""
+        },
+        "endpoint /repos/acme/app/actions/runs?page=2\u0026per_page=100": {
+          "error": {
+            "kind": "unsafe_url",
+            "message": "Provider request URL was rejected",
+            "retry": false
+          },
+          "url": ""
+        },
+        "endpoint /repos/acme/app?": {
+          "error": {
+            "kind": "unsafe_url",
+            "message": "Provider request URL was rejected",
+            "retry": false
+          },
+          "url": ""
+        },
+        "endpoint repos?": {
+          "error": {
+            "kind": "invalid_data",
+            "message": "Invalid provider resource path",
+            "retry": false
+          },
+          "url": ""
+        },
+        "next ": {
+          "error": null,
+          "url": ""
+        },
+        "next \u003c%zz\u003e; rel=\"next\"": {
+          "error": {
+            "kind": "unsafe_url",
+            "message": "Provider pagination URL was rejected",
+            "retry": false
+          },
+          "url": ""
+        },
+        "next \u003c/orgs/acme/repos?page=2\u003e; rel=\"next\", \u003c/x\u003e; rel=\"last\"": {
+          "error": {
+            "kind": "unsafe_url",
+            "message": "Provider pagination URL was rejected",
+            "retry": false
+          },
+          "url": ""
+        },
+        "next \u003c?page=3\u003e; rel=\"prev next\"": {
+          "error": {
+            "kind": "unsafe_url",
+            "message": "Provider pagination URL was rejected",
+            "retry": false
+          },
+          "url": ""
+        },
+        "next \u003chttp://github.example.test//../x\u003e; rel=next": {
+          "error": {
+            "kind": "unsafe_url",
+            "message": "Provider pagination URL was rejected",
+            "retry": false
+          },
+          "url": ""
+        },
+        "next \u003chttp://github.example.test//orgs/acme/repos?page=2\u003e; rel=\"next\"": {
+          "error": {
+            "kind": "unsafe_url",
+            "message": "Provider pagination URL was rejected",
+            "retry": false
+          },
+          "url": ""
+        },
+        "next \u003chttp://github.example.test//x#frag\u003e; rel=\"next\"": {
+          "error": {
+            "kind": "unsafe_url",
+            "message": "Provider pagination URL was rejected",
+            "retry": false
+          },
+          "url": ""
+        },
+        "next \u003chttp://github.example.test//x\u003e; rel=\"last\"": {
+          "error": null,
+          "url": ""
+        },
+        "next \u003chttp://other.example.test/x\u003e; rel=\"next\"": {
+          "error": {
+            "kind": "unsafe_url",
+            "message": "Provider pagination URL was rejected",
+            "retry": false
+          },
+          "url": ""
+        },
+        "next http://x; rel=\"next\"": {
+          "error": {
+            "kind": "invalid_data",
+            "message": "Provider pagination was invalid",
+            "retry": false
+          },
+          "url": ""
+        },
+        "ok": true
+      }
+    },
+    {
+      "in": "http://GitHub.Example.test:8080/x",
+      "out": {
+        "base": "http://GitHub.Example.test:8080/x",
+        "endpoint /a b/c?ref=feature/x y\u0026z=é": {
+          "error": null,
+          "url": "http://GitHub.Example.test:8080/x/a%20b/c?ref=feature%2Fx+y\u0026z=%C3%A9"
+        },
+        "endpoint /a%2Fb?": {
+          "error": null,
+          "url": "http://GitHub.Example.test:8080/x/a%252Fb"
+        },
+        "endpoint /a/../b?": {
+          "error": {
+            "kind": "invalid_data",
+            "message": "Invalid provider resource path",
+            "retry": false
+          },
+          "url": ""
+        },
+        "endpoint /a//b?": {
+          "error": {
+            "kind": "invalid_data",
+            "message": "Invalid provider resource path",
+            "retry": false
+          },
+          "url": ""
+        },
+        "endpoint /a/?": {
+          "error": {
+            "kind": "invalid_data",
+            "message": "Invalid provider resource path",
+            "retry": false
+          },
+          "url": ""
+        },
+        "endpoint /a\\b?": {
+          "error": {
+            "kind": "invalid_data",
+            "message": "Invalid provider resource path",
+            "retry": false
+          },
+          "url": ""
+        },
+        "endpoint /contents/.github/workflows?ref=main": {
+          "error": null,
+          "url": "http://GitHub.Example.test:8080/x/contents/.github/workflows?ref=main"
+        },
+        "endpoint /repos/acme/app/actions/runs?page=2\u0026per_page=100": {
+          "error": null,
+          "url": "http://GitHub.Example.test:8080/x/repos/acme/app/actions/runs?page=2\u0026per_page=100"
+        },
+        "endpoint /repos/acme/app?": {
+          "error": null,
+          "url": "http://GitHub.Example.test:8080/x/repos/acme/app"
+        },
+        "endpoint repos?": {
+          "error": {
+            "kind": "invalid_data",
+            "message": "Invalid provider resource path",
+            "retry": false
+          },
+          "url": ""
+        },
+        "next ": {
+          "error": null,
+          "url": ""
+        },
+        "next \u003c%zz\u003e; rel=\"next\"": {
+          "error": {
+            "kind": "unsafe_url",
+            "message": "Provider pagination URL was rejected",
+            "retry": false
+          },
+          "url": ""
+        },
+        "next \u003c/orgs/acme/repos?page=2\u003e; rel=\"next\", \u003c/x\u003e; rel=\"last\"": {
+          "error": {
+            "kind": "unsafe_url",
+            "message": "Provider pagination URL was rejected",
+            "retry": false
+          },
+          "url": ""
+        },
+        "next \u003c?page=3\u003e; rel=\"prev next\"": {
+          "error": null,
+          "url": "http://GitHub.Example.test:8080/x/orgs/acme/repos?page=3"
+        },
+        "next \u003chttp://GitHub.Example.test:8080/x/../x\u003e; rel=next": {
+          "error": null,
+          "url": "http://GitHub.Example.test:8080/x"
+        },
+        "next \u003chttp://GitHub.Example.test:8080/x/orgs/acme/repos?page=2\u003e; rel=\"next\"": {
+          "error": null,
+          "url": "http://GitHub.Example.test:8080/x/orgs/acme/repos?page=2"
+        },
+        "next \u003chttp://GitHub.Example.test:8080/x/x#frag\u003e; rel=\"next\"": {
+          "error": {
+            "kind": "unsafe_url",
+            "message": "Provider pagination URL was rejected",
+            "retry": false
+          },
+          "url": ""
+        },
+        "next \u003chttp://GitHub.Example.test:8080/x/x\u003e; rel=\"last\"": {
+          "error": null,
+          "url": ""
+        },
+        "next \u003chttp://other.example.test/x\u003e; rel=\"next\"": {
+          "error": {
+            "kind": "unsafe_url",
+            "message": "Provider pagination URL was rejected",
+            "retry": false
+          },
+          "url": ""
+        },
+        "next http://x; rel=\"next\"": {
+          "error": {
+            "kind": "invalid_data",
+            "message": "Provider pagination was invalid",
+            "retry": false
+          },
+          "url": ""
+        },
+        "ok": true
+      }
+    }
+  ],
+  "workflow_url": [
+    {
+      "in": [
+        "https://github.com/acme/app",
+        "github",
+        ".github/workflows/ci.yml"
+      ],
+      "out": "https://github.com/acme/app/actions/workflows/ci.yml"
+    },
+    {
+      "in": [
+        "https://github.com/acme/app/",
+        "github",
+        ".github/workflows/release build.yaml"
+      ],
+      "out": "https://github.com/acme/app/actions/workflows/release%20build.yaml"
+    },
+    {
+      "in": [
+        "https://github.com/acme/app",
+        "github",
+        "ci.yml"
+      ],
+      "out": ""
+    },
+    {
+      "in": [
+        "https://github.com/acme/app",
+        "github",
+        ".github/workflows/nested/ci.yml"
+      ],
+      "out": ""
+    },
+    {
+      "in": [
+        "https://github.com/acme/app",
+        "github",
+        ".github/workflows/ci.txt"
+      ],
+      "out": ""
+    },
+    {
+      "in": [
+        "https://github.com/acme/app",
+        "github",
+        "dynamic/dependabot/dependabot-updates"
+      ],
+      "out": ""
+    },
+    {
+      "in": [
+        "https://github.com/acme/app?tab=1#x",
+        "github",
+        ".github/workflows/ci.yml"
+      ],
+      "out": "https://github.com/acme/app/actions/workflows/ci.yml"
+    },
+    {
+      "in": [
+        "https://user@github.com/acme/app",
+        "github",
+        ".github/workflows/ci.yml"
+      ],
+      "out": ""
+    },
+    {
+      "in": [
+        "https://github.com",
+        "github",
+        ".github/workflows/ci.yml"
+      ],
+      "out": ""
+    },
+    {
+      "in": [
+        "https://github.com/acme/../app",
+        "github",
+        ".github/workflows/ci.yml"
+      ],
+      "out": ""
+    },
+    {
+      "in": [
+        "https://github.com/acme%2Fapp",
+        "github",
+        ".github/workflows/ci.yml"
+      ],
+      "out": ""
+    },
+    {
+      "in": [
+        "ftp://github.com/acme/app",
+        "github",
+        ".github/workflows/ci.yml"
+      ],
+      "out": ""
+    },
+    {
+      "in": [
+        "http://forgejo.example.test/org/site",
+        "forgejo",
+        "docker.yml"
+      ],
+      "out": "http://forgejo.example.test/org/site/actions?workflow=docker.yml"
+    },
+    {
+      "in": [
+        "http://forgejo.example.test/sub/org/site/",
+        "forgejo",
+        "build \u0026 test.yaml"
+      ],
+      "out": "http://forgejo.example.test/sub/org/site/actions?workflow=build+%26+test.yaml"
+    },
+    {
+      "in": [
+        "http://forgejo.example.test/org/site",
+        "forgejo",
+        "dir/docker.yml"
+      ],
+      "out": ""
+    },
+    {
+      "in": [
+        "http://forgejo.example.test/org/site",
+        "forgejo",
+        ""
+      ],
+      "out": ""
+    },
+    {
+      "in": [
+        "http://forgejo.example.test/org/site",
+        "gitlab",
+        "docker.yml"
+      ],
+      "out": ""
+    },
+    {
+      "in": [
+        "",
+        "forgejo",
+        "docker.yml"
+      ],
+      "out": ""
+    }
+  ]
+}

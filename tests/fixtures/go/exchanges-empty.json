@@ -1,0 +1,125 @@
+[
+  {
+    "name": "GET /api/overview",
+    "method": "GET",
+    "path": "/api/overview",
+    "host": "localhost:8080",
+    "headers": {},
+    "body": "",
+    "status": 200,
+    "response_headers": {
+      "cache-control": "no-store",
+      "content-type": "application/json",
+      "x-content-type-options": "nosniff"
+    },
+    "response_body": "{\"workflows\":[],\"sources\":[],\"runners\":[],\"generated_at\":\"2026-11-20T12:00:00Z\",\"poll_interval_seconds\":600}\n"
+  },
+  {
+    "name": "mcp list_workflows everything",
+    "method": "POST",
+    "path": "/mcp",
+    "host": "localhost:8080",
+    "headers": {
+      "Accept": "application/json, text/event-stream",
+      "Content-Type": "application/json"
+    },
+    "body": "{\"jsonrpc\":\"2.0\",\"id\":7,\"method\":\"tools/call\",\"params\":{\"name\":\"list_workflows\",\"arguments\":{}}}",
+    "status": 200,
+    "response_headers": {
+      "cache-control": "no-cache, no-transform",
+      "content-type": "application/json",
+      "x-content-type-options": "nosniff"
+    },
+    "response_body": "{\"jsonrpc\":\"2.0\",\"id\":7,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"generated_at\\\":\\\"2026-11-20T12:00:00Z\\\",\\\"next_offset\\\":null,\\\"poll_interval_seconds\\\":600,\\\"total\\\":0,\\\"workflows\\\":[]}\"}],\"structuredContent\":{\"generated_at\":\"2026-11-20T12:00:00Z\",\"next_offset\":null,\"poll_interval_seconds\":600,\"total\":0,\"workflows\":[]}}}"
+  },
+  {
+    "name": "mcp get_source_status everything",
+    "method": "POST",
+    "path": "/mcp",
+    "host": "localhost:8080",
+    "headers": {
+      "Accept": "application/json, text/event-stream",
+      "Content-Type": "application/json"
+    },
+    "body": "{\"jsonrpc\":\"2.0\",\"id\":7,\"method\":\"tools/call\",\"params\":{\"name\":\"get_source_status\",\"arguments\":{}}}",
+    "status": 200,
+    "response_headers": {
+      "cache-control": "no-cache, no-transform",
+      "content-type": "application/json",
+      "x-content-type-options": "nosniff"
+    },
+    "response_body": "{\"jsonrpc\":\"2.0\",\"id\":7,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"generated_at\\\":\\\"2026-11-20T12:00:00Z\\\",\\\"next_offset\\\":null,\\\"poll_interval_seconds\\\":600,\\\"sources\\\":[],\\\"total\\\":0}\"}],\"structuredContent\":{\"generated_at\":\"2026-11-20T12:00:00Z\",\"next_offset\":null,\"poll_interval_seconds\":600,\"sources\":[],\"total\":0}}}"
+  },
+  {
+    "name": "mcp list_runners everything",
+    "method": "POST",
+    "path": "/mcp",
+    "host": "localhost:8080",
+    "headers": {
+      "Accept": "application/json, text/event-stream",
+      "Content-Type": "application/json"
+    },
+    "body": "{\"jsonrpc\":\"2.0\",\"id\":7,\"method\":\"tools/call\",\"params\":{\"name\":\"list_runners\",\"arguments\":{}}}",
+    "status": 200,
+    "response_headers": {
+      "cache-control": "no-cache, no-transform",
+      "content-type": "application/json",
+      "x-content-type-options": "nosniff"
+    },
+    "response_body": "{\"jsonrpc\":\"2.0\",\"id\":7,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"generated_at\\\":\\\"2026-11-20T12:00:00Z\\\",\\\"next_offset\\\":null,\\\"poll_interval_seconds\\\":600,\\\"runners\\\":[],\\\"scopes\\\":[],\\\"total\\\":0}\"}],\"structuredContent\":{\"generated_at\":\"2026-11-20T12:00:00Z\",\"next_offset\":null,\"poll_interval_seconds\":600,\"runners\":[],\"scopes\":[],\"total\":0}}}"
+  },
+  {
+    "name": "mcp get_workflow any",
+    "method": "POST",
+    "path": "/mcp",
+    "host": "localhost:8080",
+    "headers": {
+      "Accept": "application/json, text/event-stream",
+      "Content-Type": "application/json"
+    },
+    "body": "{\"jsonrpc\":\"2.0\",\"id\":7,\"method\":\"tools/call\",\"params\":{\"name\":\"get_workflow\",\"arguments\":{\"workflow_key\":\"x\"}}}",
+    "status": 200,
+    "response_headers": {
+      "cache-control": "no-cache, no-transform",
+      "content-type": "application/json",
+      "x-content-type-options": "nosniff"
+    },
+    "response_body": "{\"jsonrpc\":\"2.0\",\"id\":7,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Workflow not found\"}],\"isError\":true}}"
+  },
+  {
+    "name": "mcp get_source_status unknown source",
+    "method": "POST",
+    "path": "/mcp",
+    "host": "localhost:8080",
+    "headers": {
+      "Accept": "application/json, text/event-stream",
+      "Content-Type": "application/json"
+    },
+    "body": "{\"jsonrpc\":\"2.0\",\"id\":7,\"method\":\"tools/call\",\"params\":{\"name\":\"get_source_status\",\"arguments\":{\"source\":\"x\"}}}",
+    "status": 200,
+    "response_headers": {
+      "cache-control": "no-cache, no-transform",
+      "content-type": "application/json",
+      "x-content-type-options": "nosniff"
+    },
+    "response_body": "{\"jsonrpc\":\"2.0\",\"id\":7,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Source not found\"}],\"isError\":true}}"
+  },
+  {
+    "name": "mcp list_runners unknown scope",
+    "method": "POST",
+    "path": "/mcp",
+    "host": "localhost:8080",
+    "headers": {
+      "Accept": "application/json, text/event-stream",
+      "Content-Type": "application/json"
+    },
+    "body": "{\"jsonrpc\":\"2.0\",\"id\":7,\"method\":\"tools/call\",\"params\":{\"name\":\"list_runners\",\"arguments\":{\"scope\":\"x\"}}}",
+    "status": 200,
+    "response_headers": {
+      "cache-control": "no-cache, no-transform",
+      "content-type": "application/json",
+      "x-content-type-options": "nosniff"
+    },
+    "response_body": "{\"jsonrpc\":\"2.0\",\"id\":7,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Runner scope not found\"}],\"isError\":true}}"
+  }
+]

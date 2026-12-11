@@ -1,0 +1,36 @@
+[package]
+name = "ciview"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+publish = false
+
+# Keep `app` as the library name when renaming the package.
+[lib]
+name = "app"
+
+[dependencies]
+base64 = "0.22"
+futures-util = { version = "0.3", default-features = false, features = ["std"] }
+http = "1"
+httpdate = "1"
+laravel-rust = "0.3"
+mimalloc = "0.1"
+reqwest = { version = "0.13", default-features = false, features = ["rustls", "system-proxy"] }
+saphyr-parser = "0.4"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+tokio = { version = "1", features = ["macros", "rt", "sync", "time"] }
+toml = "0.9"
+tracing = "0.1"
+
+# Line tables keep panic and backtrace locations while making builds faster and binaries smaller.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
+
+[dev-dependencies]
+tokio = { version = "1", features = ["io-util", "net", "rt", "test-util"] }
