@@ -157,7 +157,11 @@ impl Transport {
             }
             attempt.follow()
         });
-        let mut builder = reqwest::Client::builder().timeout(http.timeout).redirect(redirects);
+        let mut builder = reqwest::Client::builder()
+            // GitHub answers 403 to a request without a User-Agent.
+            .user_agent(concat!(env!("CARGO_PKG_NAME"), "/", env!("CARGO_PKG_VERSION")))
+            .timeout(http.timeout)
+            .redirect(redirects);
         if let Some(proxy) = &http.proxy {
             builder = builder.proxy(reqwest::Proxy::all(proxy).map_err(|_| invalid())?);
         }
