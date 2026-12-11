@@ -1,0 +1,302 @@
+[
+  {
+    "name": "GET /api/overview",
+    "method": "GET",
+    "path": "/api/overview",
+    "host": "localhost:8080",
+    "headers": {},
+    "body": "",
+    "status": 503,
+    "response_headers": {
+      "cache-control": "no-store",
+      "content-type": "application/problem+json",
+      "x-content-type-options": "nosniff"
+    },
+    "response_body": "{\"title\":\"Service Unavailable\",\"status\":503,\"detail\":\"Cached overview unavailable\"}\n"
+  },
+  {
+    "name": "HEAD /api/overview",
+    "method": "HEAD",
+    "path": "/api/overview",
+    "host": "localhost:8080",
+    "headers": {},
+    "body": "",
+    "status": 503,
+    "response_headers": {
+      "cache-control": "no-store",
+      "content-type": "application/problem+json",
+      "x-content-type-options": "nosniff"
+    },
+    "response_body": "{\"title\":\"Service Unavailable\",\"status\":503,\"detail\":\"Cached overview unavailable\"}\n"
+  },
+  {
+    "name": "GET /healthz",
+    "method": "GET",
+    "path": "/healthz",
+    "host": "localhost:8080",
+    "headers": {},
+    "body": "",
+    "status": 200,
+    "response_headers": {
+      "cache-control": "no-store",
+      "content-type": "application/json",
+      "x-content-type-options": "nosniff"
+    },
+    "response_body": "{\"status\":\"ok\"}\n"
+  },
+  {
+    "name": "GET /readyz",
+    "method": "GET",
+    "path": "/readyz",
+    "host": "localhost:8080",
+    "headers": {},
+    "body": "",
+    "status": 200,
+    "response_headers": {
+      "cache-control": "no-store",
+      "content-type": "text/plain; charset=utf-8",
+      "x-content-type-options": "nosniff"
+    },
+    "response_body": "ok\n"
+  },
+  {
+    "name": "GET /",
+    "method": "GET",
+    "path": "/",
+    "host": "localhost:8080",
+    "headers": {},
+    "body": "",
+    "status": 503,
+    "response_headers": {
+      "content-type": "text/plain; charset=utf-8",
+      "x-content-type-options": "nosniff"
+    },
+    "response_body": "Frontend assets unavailable; run just build\n"
+  },
+  {
+    "name": "GET /workflows",
+    "method": "GET",
+    "path": "/workflows",
+    "host": "localhost:8080",
+    "headers": {},
+    "body": "",
+    "status": 404,
+    "response_headers": {
+      "content-type": "text/plain; charset=utf-8",
+      "x-content-type-options": "nosniff"
+    },
+    "response_body": "404 page not found\n"
+  },
+  {
+    "name": "GET /missing",
+    "method": "GET",
+    "path": "/missing",
+    "host": "localhost:8080",
+    "headers": {},
+    "body": "",
+    "status": 404,
+    "response_headers": {
+      "content-type": "text/plain; charset=utf-8",
+      "x-content-type-options": "nosniff"
+    },
+    "response_body": "404 page not found\n"
+  },
+  {
+    "name": "mcp ping host ci.example.net",
+    "method": "POST",
+    "path": "/mcp",
+    "host": "ci.example.net",
+    "headers": {
+      "Accept": "application/json, text/event-stream",
+      "Content-Type": "application/json"
+    },
+    "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"ping\"}",
+    "status": 403,
+    "response_headers": {
+      "cache-control": "no-store",
+      "content-type": "text/plain; charset=utf-8",
+      "x-content-type-options": "nosniff"
+    },
+    "response_body": "MCP host is not allowed\n"
+  },
+  {
+    "name": "mcp tools/list",
+    "method": "POST",
+    "path": "/mcp",
+    "host": "localhost:8080",
+    "headers": {
+      "Accept": "application/json, text/event-stream",
+      "Content-Type": "application/json"
+    },
+    "body": "{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/list\"}",
+    "status": 200,
+    "response_headers": {
+      "cache-control": "no-cache, no-transform",
+      "content-type": "application/json",
+      "x-content-type-options": "nosniff"
+    },
+    "response_body": "{\"jsonrpc\":\"2.0\",\"id\":2,\"result\":{\"ttlMs\":0,\"cacheScope\":\"public\",\"tools\":[{\"annotations\":{\"destructiveHint\":false,\"idempotentHint\":true,\"openWorldHint\":false,\"readOnlyHint\":true},\"description\":\"Read source discovery state and freshness with at most 20 sanitized issues per source. No refresh is triggered.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"limit\":{\"type\":[\"null\",\"integer\"],\"description\":\"Maximum results, 1 to 100 (default 20)\"},\"offset\":{\"type\":\"integer\",\"description\":\"Zero-based result offset\"},\"source\":{\"type\":\"string\"}},\"additionalProperties\":false},\"name\":\"get_source_status\",\"outputSchema\":{\"type\":\"object\",\"properties\":{\"generated_at\":{\"type\":\"string\"},\"poll_interval_seconds\":{\"type\":\"integer\"},\"sources\":{\"type\":[\"null\",\"array\"],\"items\":{\"type\":\"object\",\"properties\":{\"name\":{\"type\":\"string\"},\"provider\":{\"type\":\"string\"},\"state\":{\"type\":\"string\"},\"repository_count\":{\"type\":\"integer\"},\"issues\":{\"type\":[\"null\",\"array\"],\"items\":{\"type\":\"object\",\"properties\":{\"repository\":{\"type\":\"string\"},\"kind\":{\"type\":\"string\"},\"message\":{\"type\":\"string\"}},\"required\":[\"repository\",\"kind\",\"message\"],\"additionalProperties\":false}},\"issues_truncated\":{\"type\":\"boolean\"},\"last_discovery_at\":{\"type\":[\"null\",\"string\"]}},\"required\":[\"name\",\"provider\",\"state\",\"repository_count\",\"issues\",\"issues_truncated\",\"last_discovery_at\"],\"additionalProperties\":false}},\"total\":{\"type\":\"integer\"},\"next_offset\":{\"type\":[\"null\",\"integer\"]}},\"required\":[\"generated_at\",\"poll_interval_seconds\",\"sources\",\"total\",\"next_offset\"],\"additionalProperties\":false}},{\"annotations\":{\"destructiveHint\":false,\"idempotentHint\":true,\"openWorldHint\":false,\"readOnlyHint\":true},\"description\":\"Get cached workflow identity, latest run, metrics, partial-history coverage and source health. Does not fetch providers.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"workflow_key\":{\"type\":\"string\"}},\"required\":[\"workflow_key\"],\"additionalProperties\":false},\"name\":\"get_workflow\",\"outputSchema\":{\"type\":\"object\",\"properties\":{\"generated_at\":{\"type\":\"string\"},\"poll_interval_seconds\":{\"type\":\"integer\"},\"workflow\":{\"type\":\"object\",\"properties\":{\"key\":{\"type\":\"string\"},\"repository\":{\"type\":\"object\",\"properties\":{\"key\":{\"type\":\"string\"},\"source\":{\"type\":\"string\"},\"provider\":{\"type\":\"string\"},\"id\":{\"type\":\"string\"},\"owner\":{\"type\":\"string\"},\"name\":{\"type\":\"string\"},\"full_name\":{\"type\":\"string\"},\"default_branch\":{\"type\":\"string\"},\"url\":{\"type\":\"string\"}},\"required\":[\"key\",\"source\",\"provider\",\"id\",\"owner\",\"name\",\"full_name\",\"default_branch\",\"url\"],\"additionalProperties\":false},\"workflow_id\":{\"type\":\"string\"},\"workflow_url\":{\"type\":\"string\"},\"name\":{\"type\":\"string\"},\"branch_scope\":{\"type\":\"string\"},\"file_exists\":{\"type\":[\"null\",\"boolean\"]},\"latest_run\":{\"type\":[\"null\",\"object\"],\"properties\":{\"id\":{\"type\":\"string\"},\"workflow_id\":{\"type\":\"string\"},\"workflow_name\":{\"type\":\"string\"},\"workflow_file\":{\"type\":\"string\"},\"workflow_url\":{\"type\":\"string\"},\"title\":{\"type\":\"string\"},\"branch\":{\"type\":\"string\"},\"head_repository_id\":{\"type\":\"string\"},\"event\":{\"type\":\"string\"},\"url\":{\"type\":\"string\"},\"attempt\":{\"type\":\"integer\"},\"state\":{\"type\":\"string\"},\"terminal\":{\"type\":\"boolean\"},\"raw_status\":{\"type\":\"string\"},\"raw_conclusion\":{\"type\":\"string\"},\"created_at\":{\"type\":\"string\"},\"started_at\":{\"type\":[\"null\",\"string\"]},\"finished_at\":{\"type\":[\"null\",\"string\"]},\"duration_ms\":{\"type\":[\"null\",\"integer\"]},\"duration_kind\":{\"type\":\"string\"}},\"required\":[\"id\",\"workflow_id\",\"workflow_name\",\"title\",\"branch\",\"event\",\"url\",\"attempt\",\"state\",\"terminal\",\"raw_status\",\"raw_conclusion\",\"created_at\",\"started_at\",\"finished_at\",\"duration_ms\",\"duration_kind\"],\"additionalProperties\":false},\"last_completed_duration_ms\":{\"type\":[\"null\",\"integer\"]},\"duration_kind\":{\"type\":\"string\"},\"success_rate\":{\"type\":[\"null\",\"number\"]},\"eligible_runs\":{\"type\":\"integer\"},\"coverage\":{\"type\":\"object\",\"properties\":{\"partial\":{\"type\":\"boolean\"},\"fetched_runs\":{\"type\":\"integer\"},\"oldest_fetched_at\":{\"type\":[\"null\",\"string\"]}},\"required\":[\"partial\",\"fetched_runs\",\"oldest_fetched_at\"],\"additionalProperties\":false},\"health\":{\"type\":\"object\",\"properties\":{\"state\":{\"type\":\"string\"},\"message\":{\"type\":\"string\"},\"last_attempt_at\":{\"type\":\"string\"},\"last_success_at\":{\"type\":[\"null\",\"string\"]},\"retry_at\":{\"type\":[\"null\",\"string\"]}},\"required\":[\"state\",\"message\",\"last_attempt_at\",\"last_success_at\",\"retry_at\"],\"additionalProperties\":false}},\"required\":[\"key\",\"repository\",\"workflow_id\",\"workflow_url\",\"name\",\"branch_scope\",\"file_exists\",\"latest_run\",\"last_completed_duration_ms\",\"duration_kind\",\"success_rate\",\"eligible_runs\",\"coverage\",\"health\"],\"additionalProperties\":false}},\"required\":[\"generated_at\",\"poll_interval_seconds\",\"workflow\"],\"additionalProperties\":false}},{\"annotations\":{\"destructiveHint\":false,\"idempotentHint\":true,\"openWorldHint\":false,\"readOnlyHint\":true},\"description\":\"Read cached self-hosted runner status: online or offline, busy, labels and version, with per-scope freshness. State stale means the last read failed and rows are from an earlier read; unavailable means no read has succeeded. Does not contact the provider.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"limit\":{\"type\":[\"null\",\"integer\"],\"description\":\"Maximum results, 1 to 100 (default 20)\"},\"offset\":{\"type\":\"integer\",\"description\":\"Zero-based result offset\"},\"scope\":{\"type\":\"string\",\"description\":\"Exact runner scope, such as org:name or repo:owner/name\"},\"status\":{\"type\":\"string\",\"description\":\"online or offline\"}},\"additionalProperties\":false},\"name\":\"list_runners\",\"outputSchema\":{\"type\":\"object\",\"properties\":{\"generated_at\":{\"type\":\"string\"},\"poll_interval_seconds\":{\"type\":\"integer\"},\"runners\":{\"type\":[\"null\",\"array\"],\"items\":{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"string\"},\"name\":{\"type\":\"string\"},\"os\":{\"type\":\"string\"},\"status\":{\"type\":\"string\"},\"busy\":{\"type\":\"boolean\"},\"labels\":{\"type\":[\"null\",\"array\"],\"items\":{\"type\":\"string\"}},\"version\":{\"type\":\"string\"},\"scope\":{\"type\":\"string\"},\"scope_state\":{\"type\":\"string\"},\"as_of\":{\"type\":[\"null\",\"string\"]}},\"required\":[\"id\",\"name\",\"os\",\"status\",\"busy\",\"labels\",\"version\",\"scope\",\"scope_state\",\"as_of\"],\"additionalProperties\":false}},\"scopes\":{\"type\":[\"null\",\"array\"],\"items\":{\"type\":\"object\",\"properties\":{\"scope\":{\"type\":\"string\"},\"source\":{\"type\":\"string\"},\"state\":{\"type\":\"string\"},\"kind\":{\"type\":\"string\"},\"message\":{\"type\":\"string\"},\"as_of\":{\"type\":[\"null\",\"string\"]},\"runner_count\":{\"type\":\"integer\"}},\"required\":[\"scope\",\"source\",\"state\",\"kind\",\"message\",\"as_of\",\"runner_count\"],\"additionalProperties\":false}},\"total\":{\"type\":\"integer\"},\"next_offset\":{\"type\":[\"null\",\"integer\"]}},\"required\":[\"generated_at\",\"poll_interval_seconds\",\"runners\",\"scopes\",\"total\",\"next_offset\"],\"additionalProperties\":false}},{\"annotations\":{\"destructiveHint\":false,\"idempotentHint\":true,\"openWorldHint\":false,\"readOnlyHint\":true},\"description\":\"Read bounded cached history, newest first. Missing duration remains null; coverage may be partial.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"limit\":{\"type\":[\"null\",\"integer\"],\"description\":\"Maximum results, 1 to 100 (default 20)\"},\"offset\":{\"type\":\"integer\",\"description\":\"Zero-based result offset\"},\"workflow_key\":{\"type\":\"string\"}},\"required\":[\"workflow_key\"],\"additionalProperties\":false},\"name\":\"list_runs\",\"outputSchema\":{\"type\":\"object\",\"properties\":{\"generated_at\":{\"type\":\"string\"},\"poll_interval_seconds\":{\"type\":\"integer\"},\"workflow_key\":{\"type\":\"string\"},\"runs\":{\"type\":[\"null\",\"array\"],\"items\":{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"string\"},\"workflow_id\":{\"type\":\"string\"},\"workflow_name\":{\"type\":\"string\"},\"workflow_file\":{\"type\":\"string\"},\"workflow_url\":{\"type\":\"string\"},\"title\":{\"type\":\"string\"},\"branch\":{\"type\":\"string\"},\"head_repository_id\":{\"type\":\"string\"},\"event\":{\"type\":\"string\"},\"url\":{\"type\":\"string\"},\"attempt\":{\"type\":\"integer\"},\"state\":{\"type\":\"string\"},\"terminal\":{\"type\":\"boolean\"},\"raw_status\":{\"type\":\"string\"},\"raw_conclusion\":{\"type\":\"string\"},\"created_at\":{\"type\":\"string\"},\"started_at\":{\"type\":[\"null\",\"string\"]},\"finished_at\":{\"type\":[\"null\",\"string\"]},\"duration_ms\":{\"type\":[\"null\",\"integer\"]},\"duration_kind\":{\"type\":\"string\"}},\"required\":[\"id\",\"workflow_id\",\"workflow_name\",\"title\",\"branch\",\"event\",\"url\",\"attempt\",\"state\",\"terminal\",\"raw_status\",\"raw_conclusion\",\"created_at\",\"started_at\",\"finished_at\",\"duration_ms\",\"duration_kind\"],\"additionalProperties\":false}},\"coverage\":{\"type\":\"object\",\"properties\":{\"partial\":{\"type\":\"boolean\"},\"fetched_runs\":{\"type\":\"integer\"},\"oldest_fetched_at\":{\"type\":[\"null\",\"string\"]}},\"required\":[\"partial\",\"fetched_runs\",\"oldest_fetched_at\"],\"additionalProperties\":false},\"health\":{\"type\":\"object\",\"properties\":{\"state\":{\"type\":\"string\"},\"message\":{\"type\":\"string\"},\"last_attempt_at\":{\"type\":\"string\"},\"last_success_at\":{\"type\":[\"null\",\"string\"]},\"retry_at\":{\"type\":[\"null\",\"string\"]}},\"required\":[\"state\",\"message\",\"last_attempt_at\",\"last_success_at\",\"retry_at\"],\"additionalProperties\":false},\"total\":{\"type\":\"integer\"},\"next_offset\":{\"type\":[\"null\",\"integer\"]}},\"required\":[\"generated_at\",\"poll_interval_seconds\",\"workflow_key\",\"runs\",\"coverage\",\"health\",\"total\",\"next_offset\"],\"additionalProperties\":false}},{\"annotations\":{\"destructiveHint\":false,\"idempotentHint\":true,\"openWorldHint\":false,\"readOnlyHint\":true},\"description\":\"Search cached workflow summaries. Filters combine; repository matches its exact key or full name, status matches the latest normalized run state.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"limit\":{\"type\":[\"null\",\"integer\"],\"description\":\"Maximum results, 1 to 100 (default 20)\"},\"offset\":{\"type\":\"integer\",\"description\":\"Zero-based result offset\"},\"query\":{\"type\":\"string\"},\"provider\":{\"type\":\"string\"},\"source\":{\"type\":\"string\"},\"repository\":{\"type\":\"string\"},\"status\":{\"type\":\"string\"}},\"additionalProperties\":false},\"name\":\"list_workflows\",\"outputSchema\":{\"type\":\"object\",\"properties\":{\"generated_at\":{\"type\":\"string\"},\"poll_interval_seconds\":{\"type\":\"integer\"},\"workflows\":{\"type\":[\"null\",\"array\"],\"items\":{\"type\":\"object\",\"properties\":{\"key\":{\"type\":\"string\"},\"repository\":{\"type\":\"object\",\"properties\":{\"key\":{\"type\":\"string\"},\"source\":{\"type\":\"string\"},\"provider\":{\"type\":\"string\"},\"id\":{\"type\":\"string\"},\"owner\":{\"type\":\"string\"},\"name\":{\"type\":\"string\"},\"full_name\":{\"type\":\"string\"},\"default_branch\":{\"type\":\"string\"},\"url\":{\"type\":\"string\"}},\"required\":[\"key\",\"source\",\"provider\",\"id\",\"owner\",\"name\",\"full_name\",\"default_branch\",\"url\"],\"additionalProperties\":false},\"workflow_id\":{\"type\":\"string\"},\"workflow_url\":{\"type\":\"string\"},\"name\":{\"type\":\"string\"},\"branch_scope\":{\"type\":\"string\"},\"file_exists\":{\"type\":[\"null\",\"boolean\"]},\"latest_run\":{\"type\":[\"null\",\"object\"],\"properties\":{\"id\":{\"type\":\"string\"},\"workflow_id\":{\"type\":\"string\"},\"workflow_name\":{\"type\":\"string\"},\"workflow_file\":{\"type\":\"string\"},\"workflow_url\":{\"type\":\"string\"},\"title\":{\"type\":\"string\"},\"branch\":{\"type\":\"string\"},\"head_repository_id\":{\"type\":\"string\"},\"event\":{\"type\":\"string\"},\"url\":{\"type\":\"string\"},\"attempt\":{\"type\":\"integer\"},\"state\":{\"type\":\"string\"},\"terminal\":{\"type\":\"boolean\"},\"raw_status\":{\"type\":\"string\"},\"raw_conclusion\":{\"type\":\"string\"},\"created_at\":{\"type\":\"string\"},\"started_at\":{\"type\":[\"null\",\"string\"]},\"finished_at\":{\"type\":[\"null\",\"string\"]},\"duration_ms\":{\"type\":[\"null\",\"integer\"]},\"duration_kind\":{\"type\":\"string\"}},\"required\":[\"id\",\"workflow_id\",\"workflow_name\",\"title\",\"branch\",\"event\",\"url\",\"attempt\",\"state\",\"terminal\",\"raw_status\",\"raw_conclusion\",\"created_at\",\"started_at\",\"finished_at\",\"duration_ms\",\"duration_kind\"],\"additionalProperties\":false},\"last_completed_duration_ms\":{\"type\":[\"null\",\"integer\"]},\"duration_kind\":{\"type\":\"string\"},\"success_rate\":{\"type\":[\"null\",\"number\"]},\"eligible_runs\":{\"type\":\"integer\"},\"coverage\":{\"type\":\"object\",\"properties\":{\"partial\":{\"type\":\"boolean\"},\"fetched_runs\":{\"type\":\"integer\"},\"oldest_fetched_at\":{\"type\":[\"null\",\"string\"]}},\"required\":[\"partial\",\"fetched_runs\",\"oldest_fetched_at\"],\"additionalProperties\":false},\"health\":{\"type\":\"object\",\"properties\":{\"state\":{\"type\":\"string\"},\"message\":{\"type\":\"string\"},\"last_attempt_at\":{\"type\":\"string\"},\"last_success_at\":{\"type\":[\"null\",\"string\"]},\"retry_at\":{\"type\":[\"null\",\"string\"]}},\"required\":[\"state\",\"message\",\"last_attempt_at\",\"last_success_at\",\"retry_at\"],\"additionalProperties\":false}},\"required\":[\"key\",\"repository\",\"workflow_id\",\"workflow_url\",\"name\",\"branch_scope\",\"file_exists\",\"latest_run\",\"last_completed_duration_ms\",\"duration_kind\",\"success_rate\",\"eligible_runs\",\"coverage\",\"health\"],\"additionalProperties\":false}},\"total\":{\"type\":\"integer\"},\"next_offset\":{\"type\":[\"null\",\"integer\"]}},\"required\":[\"generated_at\",\"poll_interval_seconds\",\"workflows\",\"total\",\"next_offset\"],\"additionalProperties\":false}}]}}"
+  },
+  {
+    "name": "mcp list_workflows everything",
+    "method": "POST",
+    "path": "/mcp",
+    "host": "localhost:8080",
+    "headers": {
+      "Accept": "application/json, text/event-stream",
+      "Content-Type": "application/json"
+    },
+    "body": "{\"jsonrpc\":\"2.0\",\"id\":7,\"method\":\"tools/call\",\"params\":{\"name\":\"list_workflows\",\"arguments\":{}}}",
+    "status": 200,
+    "response_headers": {
+      "cache-control": "no-cache, no-transform",
+      "content-type": "application/json",
+      "x-content-type-options": "nosniff"
+    },
+    "response_body": "{\"jsonrpc\":\"2.0\",\"id\":7,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Cached overview unavailable; try again\"}],\"isError\":true}}"
+  },
+  {
+    "name": "mcp list_workflows bad limit",
+    "method": "POST",
+    "path": "/mcp",
+    "host": "localhost:8080",
+    "headers": {
+      "Accept": "application/json, text/event-stream",
+      "Content-Type": "application/json"
+    },
+    "body": "{\"jsonrpc\":\"2.0\",\"id\":7,\"method\":\"tools/call\",\"params\":{\"name\":\"list_workflows\",\"arguments\":{\"limit\":0}}}",
+    "status": 200,
+    "response_headers": {
+      "cache-control": "no-cache, no-transform",
+      "content-type": "application/json",
+      "x-content-type-options": "nosniff"
+    },
+    "response_body": "{\"jsonrpc\":\"2.0\",\"id\":7,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"limit must be 1 to 100 and offset must be nonnegative\"}],\"isError\":true}}"
+  },
+  {
+    "name": "mcp get_source_status everything",
+    "method": "POST",
+    "path": "/mcp",
+    "host": "localhost:8080",
+    "headers": {
+      "Accept": "application/json, text/event-stream",
+      "Content-Type": "application/json"
+    },
+    "body": "{\"jsonrpc\":\"2.0\",\"id\":7,\"method\":\"tools/call\",\"params\":{\"name\":\"get_source_status\",\"arguments\":{}}}",
+    "status": 200,
+    "response_headers": {
+      "cache-control": "no-cache, no-transform",
+      "content-type": "application/json",
+      "x-content-type-options": "nosniff"
+    },
+    "response_body": "{\"jsonrpc\":\"2.0\",\"id\":7,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Cached overview unavailable; try again\"}],\"isError\":true}}"
+  },
+  {
+    "name": "mcp get_source_status bad limit",
+    "method": "POST",
+    "path": "/mcp",
+    "host": "localhost:8080",
+    "headers": {
+      "Accept": "application/json, text/event-stream",
+      "Content-Type": "application/json"
+    },
+    "body": "{\"jsonrpc\":\"2.0\",\"id\":7,\"method\":\"tools/call\",\"params\":{\"name\":\"get_source_status\",\"arguments\":{\"limit\":0}}}",
+    "status": 200,
+    "response_headers": {
+      "cache-control": "no-cache, no-transform",
+      "content-type": "application/json",
+      "x-content-type-options": "nosniff"
+    },
+    "response_body": "{\"jsonrpc\":\"2.0\",\"id\":7,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"limit must be 1 to 100 and offset must be nonnegative\"}],\"isError\":true}}"
+  },
+  {
+    "name": "mcp list_runners everything",
+    "method": "POST",
+    "path": "/mcp",
+    "host": "localhost:8080",
+    "headers": {
+      "Accept": "application/json, text/event-stream",
+      "Content-Type": "application/json"
+    },
+    "body": "{\"jsonrpc\":\"2.0\",\"id\":7,\"method\":\"tools/call\",\"params\":{\"name\":\"list_runners\",\"arguments\":{}}}",
+    "status": 200,
+    "response_headers": {
+      "cache-control": "no-cache, no-transform",
+      "content-type": "application/json",
+      "x-content-type-options": "nosniff"
+    },
+    "response_body": "{\"jsonrpc\":\"2.0\",\"id\":7,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Cached overview unavailable; try again\"}],\"isError\":true}}"
+  },
+  {
+    "name": "mcp list_runners bad limit",
+    "method": "POST",
+    "path": "/mcp",
+    "host": "localhost:8080",
+    "headers": {
+      "Accept": "application/json, text/event-stream",
+      "Content-Type": "application/json"
+    },
+    "body": "{\"jsonrpc\":\"2.0\",\"id\":7,\"method\":\"tools/call\",\"params\":{\"name\":\"list_runners\",\"arguments\":{\"limit\":0}}}",
+    "status": 200,
+    "response_headers": {
+      "cache-control": "no-cache, no-transform",
+      "content-type": "application/json",
+      "x-content-type-options": "nosniff"
+    },
+    "response_body": "{\"jsonrpc\":\"2.0\",\"id\":7,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"limit must be 1 to 100 and offset must be nonnegative\"}],\"isError\":true}}"
+  },
+  {
+    "name": "mcp get_workflow any",
+    "method": "POST",
+    "path": "/mcp",
+    "host": "localhost:8080",
+    "headers": {
+      "Accept": "application/json, text/event-stream",
+      "Content-Type": "application/json"
+    },
+    "body": "{\"jsonrpc\":\"2.0\",\"id\":7,\"method\":\"tools/call\",\"params\":{\"name\":\"get_workflow\",\"arguments\":{\"workflow_key\":\"x\"}}}",
+    "status": 200,
+    "response_headers": {
+      "cache-control": "no-cache, no-transform",
+      "content-type": "application/json",
+      "x-content-type-options": "nosniff"
+    },
+    "response_body": "{\"jsonrpc\":\"2.0\",\"id\":7,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Cached overview unavailable; try again\"}],\"isError\":true}}"
+  },
+  {
+    "name": "mcp list_runs any",
+    "method": "POST",
+    "path": "/mcp",
+    "host": "localhost:8080",
+    "headers": {
+      "Accept": "application/json, text/event-stream",
+      "Content-Type": "application/json"
+    },
+    "body": "{\"jsonrpc\":\"2.0\",\"id\":7,\"method\":\"tools/call\",\"params\":{\"name\":\"list_runs\",\"arguments\":{\"workflow_key\":\"x\"}}}",
+    "status": 200,
+    "response_headers": {
+      "cache-control": "no-cache, no-transform",
+      "content-type": "application/json",
+      "x-content-type-options": "nosniff"
+    },
+    "response_body": "{\"jsonrpc\":\"2.0\",\"id\":7,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Cached overview unavailable; try again\"}],\"isError\":true}}"
+  },
+  {
+    "name": "mcp list_runners bad status",
+    "method": "POST",
+    "path": "/mcp",
+    "host": "localhost:8080",
+    "headers": {
+      "Accept": "application/json, text/event-stream",
+      "Content-Type": "application/json"
+    },
+    "body": "{\"jsonrpc\":\"2.0\",\"id\":7,\"method\":\"tools/call\",\"params\":{\"name\":\"list_runners\",\"arguments\":{\"status\":\"busy\"}}}",
+    "status": 200,
+    "response_headers": {
+      "cache-control": "no-cache, no-transform",
+      "content-type": "application/json",
+      "x-content-type-options": "nosniff"
+    },
+    "response_body": "{\"jsonrpc\":\"2.0\",\"id\":7,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"status must be online or offline\"}],\"isError\":true}}"
+  }
+]
