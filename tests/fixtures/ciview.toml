@@ -1,0 +1,7 @@
+# The configuration tests start the app with. No provider is contacted: collection only runs in
+# the server, and the address is a documentation one.
+[[sources]]
+name = "github"
+provider = "github"
+base_url = "http://192.0.2.1"
+repos = ["acme/app"]

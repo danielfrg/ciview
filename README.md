@@ -32,15 +32,16 @@ Published images support Linux AMD64 and ARM64. `latest` tracks `main`.
 
 ### Standalone
 
-Build a single executable with `just build` (see [Development](#development)),
-then run:
+Build the frontend assets and the release binary with `just build` (see
+[Development](#development)), then run it from the project directory:
 
 ```zsh
+cp .env.example .env
 cp ciview.example.toml ciview.toml
-./ciview
+./target/release/ciview
 ```
 
-Open [http://127.0.0.1:8080](http://127.0.0.1:8080).
+Open [http://127.0.0.1:8000](http://127.0.0.1:8000).
 
 ## Usage
 
@@ -59,7 +60,7 @@ when it was last read. See [Runners](#runners).
 
 Provider failures retain useful rows and identify stale or incomplete data.
 Source notices explain collection issues. CI View does not trigger or cancel
-runs. API documentation is at `/api/docs`.
+runs. The page reads the cached overview from `GET /api/overview`.
 
 ### Runners
 
@@ -99,7 +100,8 @@ hostnames or IP addresses (no schemes, ports, or wildcards).
 There is no authentication: anyone who can reach the service can see the
 configured CI data, so run it on a trusted network or behind an authenticated
 proxy. Credential references are resolved on the server; tokens never reach
-the browser.
+the browser. The API sends no CORS headers, so pages of other sites cannot
+read it.
 
 ## Configuration
 
@@ -158,12 +160,16 @@ access to verify workflow files. Forgejo tokens need Repository, User, and
 Organization read access. Forgejo rows use the selected branch's workflow
 `name:` when available and fall back to the workflow filename.
 
-| Variable                   | Default                                      |
-| -------------------------- | -------------------------------------------- |
-| `CIVIEW_CONFIG`            | `ciview.toml`                                |
-| `CIVIEW_ADDR`              | `127.0.0.1:8080`                             |
-| `CIVIEW_MCP_ALLOWED_HOSTS` | unset (MCP allows localhost only)            |
-| `CIVIEW_API_TARGET`        | `http://127.0.0.1:8080` (frontend dev proxy) |
+| Variable                      | Default                                              |
+| ----------------------------- | ---------------------------------------------------- |
+| `CIVIEW_CONFIG`               | `ciview.toml`                                        |
+| `CIVIEW_MCP_ALLOWED_HOSTS`    | unset (MCP allows localhost only)                    |
+| `SERVER_HOST` / `SERVER_PORT` | `127.0.0.1` / `8000` (the image: `0.0.0.0` / `8080`) |
+| `APP_KEY`                     | unset (a key is made at startup)                     |
+
+The variables that `token_env` settings name are read from the environment.
+An invalid configuration, a token reference that cannot be read, or allowed
+hosts that are not exact names stop the app from starting.
 
 Liveness is `/healthz`; readiness is `/readyz`. Both check the running HTTP
 service without depending on provider availability, so upstream outages do
@@ -171,26 +177,32 @@ not remove access to cached data.
 
 ## Development
 
-Requires Go 1.27, Node 26, pnpm 10, and just.
+Requires Rust, Node 26, pnpm 10, and just.
 
-The frontend uses `@ui-sdk/svelte` with the shared Cadence theme. `frontend/src/design-system/`
+The frontend uses `@ui-sdk/svelte` with the shared Cadence theme. `resources/js/design-system/`
 is synced from the `design-system` repository and is never edited by hand.
 
-Start the API and Frontend in two terminals:
+Copy `.env.example` to `.env` (ignored by Git) and the example configuration to
+`ciview.toml`. If another project uses the default port, or a source needs a
+token, set them in `.env`:
 
-```shell
-# Terminal 1:
-just install
-cp ciview.example.toml ciview.toml
-just api
-
-# Terminal 2:
-just frontend
+```dotenv
+SERVER_PORT=8081
+CIVIEW_GITHUB_TOKEN=...
 ```
 
-Open [http://127.0.0.1:5173](http://127.0.0.1:5173). Vite proxies API requests
-to the Go server. Run `just check` before sending changes. See `AGENTS.md` for
-project structure and conventions.
+Start the app server and the Vite dev server together:
+
+```shell
+just install
+cp .env.example .env
+cp ciview.example.toml ciview.toml
+just dev
+```
+
+Open [http://127.0.0.1:8000](http://127.0.0.1:8000). Both restart on changes.
+Run `just check` before sending changes. See `AGENTS.md` for project structure
+and conventions.
 
 ## Build
 
@@ -198,6 +210,8 @@ project structure and conventions.
 just build
 ```
 
+Build the container image and check it end to end against a fake provider API:
+
 ```zsh
-just image-check
+just smoke
 ```
